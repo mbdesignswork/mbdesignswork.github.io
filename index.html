@@ -117,8 +117,8 @@
           {
             "@type": "Offer",
             "name": "Monthly design support in 10-hour blocks",
-            "description": "Choose 10, 20 or 30 hours at CAD $750, CAD $1,500 or CAD $2,250 per month respectively. Approved clients set the quantity in Stripe at enrollment.",
-            "eligibleQuantity": { "@type": "QuantitativeValue", "minValue": 1, "maxValue": 3, "unitText": "10-hour block" },
+            "description": "Choose 10, 20, 30 or 40 hours at CAD $750, CAD $1,500, CAD $2,250 or CAD $3,000 per month respectively. Approved clients set the quantity in Stripe at enrollment.",
+            "eligibleQuantity": { "@type": "QuantitativeValue", "minValue": 1, "maxValue": 4, "unitText": "10-hour block" },
             "url": "https://mbdesignswork.com/#monthly-support",
             "priceSpecification": {
               "@type": "UnitPriceSpecification",
@@ -355,7 +355,7 @@
         <div class="monthly-copy">
           <p class="eyebrow">MB Monthly Design Support</p>
           <h2>Keep your product line buildable</h2>
-          <p class="lead-text">Reserve 10, 20 or 30 hours a month with Michael Bradshaw. Use them to keep an existing product buildable, move a new design forward, or split the time between both.</p>
+          <p class="lead-text">Reserve 10, 20, 30 or 40 hours a month with Michael Bradshaw. Use them to keep an existing product buildable, move a new design forward, or split the time between both.</p>
           <p>We agree which products and parts to watch and how often to check them. I review your bill of materials (BOM) for availability changes, manufacturer notices and end-of-life parts. When a part is at risk, I flag the affected boards and recommend what to change before your next build.</p>
           <div class="monthly-use-cases">
             <div><strong>Keep the current line buildable</strong><span>I check possible replacements against the circuit and footprint, then update the BOM, Altium files and assembly notes for changes you approve.</span></div>
@@ -366,26 +366,27 @@
         <article class="monthly-plan" id="monthly-hours" aria-labelledby="monthly-plan-title">
           <p class="plan-label">Monthly design support</p>
           <h3 id="monthly-plan-title">Choose your monthly hours</h3>
-          <p class="plan-intro">Adjust the quantity at Stripe checkout. Each block reserves 10 hours and renews monthly.</p>
+          <p class="plan-intro">Adjust the quantity in Stripe. Each 10-hour block renews monthly.</p>
           <table class="plan-options" aria-label="Monthly hours, quantity to select in Stripe and recurring price">
             <thead>
-              <tr><th scope="col">Hours</th><th scope="col">Quantity</th><th scope="col">Monthly total</th></tr>
+              <tr><th scope="col">Hours</th><th scope="col">Stripe quantity</th><th scope="col">Monthly total</th></tr>
             </thead>
             <tbody>
               <tr><th scope="row">10 hours</th><td>1</td><td>CAD $750</td></tr>
               <tr><th scope="row">20 hours</th><td>2</td><td>CAD $1,500</td></tr>
               <tr><th scope="row">30 hours</th><td>3</td><td>CAD $2,250</td></tr>
+              <tr><th scope="row">40 hours</th><td>4</td><td>CAD $3,000</td></tr>
             </tbody>
           </table>
-          <a class="btn btn-primary monthly-cta" href="mailto:michael@mbdesignswork.com?subject=Monthly%20Design%20Support%20Inquiry&amp;body=Hi%20Michael%2C%0A%0AI%20am%20interested%20in%20MB%20Monthly%20Design%20Support.%0A%0AMonthly%20options%0A10%20hours%20%E2%80%94%20CAD%20%24750/month%0A20%20hours%20%E2%80%94%20CAD%20%241%2C500/month%0A30%20hours%20%E2%80%94%20CAD%20%242%2C250/month%0A%0APreferred%20hours%20per%20month%3A%0A%0ACompany%20and%20location%3A%0A%0AProduct%20line%20or%20new%20design%3A%0A%0ACurrent%20revision%20and%20available%20files%3A%0A%0AParts%20to%20monitor%2C%20build%20issues%20or%20design%20and%20bring-up%20work%3A%0A%0ATop%20priorities%20and%20target%20timing%3A%0A%0AConfidentiality%20requirements%20before%20sharing%20files%3A%0A%0AThanks%2C">Discuss monthly support</a>
-          <p class="plan-note">We confirm <a href="#scope">scope</a>, availability, start date and terms before enrollment.</p>
+          <a class="btn btn-primary monthly-cta" href="mailto:michael@mbdesignswork.com?subject=Monthly%20Design%20Support%20Inquiry&amp;body=Hi%20Michael%2C%0A%0AI%20am%20interested%20in%20MB%20Monthly%20Design%20Support.%0A%0AMonthly%20options%0A10%20hours%20%E2%80%94%20CAD%20%24750/month%0A20%20hours%20%E2%80%94%20CAD%20%241%2C500/month%0A30%20hours%20%E2%80%94%20CAD%20%242%2C250/month%0A40%20hours%20%E2%80%94%20CAD%20%243%2C000/month%0A%0APreferred%20hours%20per%20month%3A%0A%0ACompany%20and%20location%3A%0A%0AProduct%20line%20or%20new%20design%3A%0A%0ACurrent%20revision%20and%20available%20files%3A%0A%0AParts%20to%20monitor%2C%20build%20issues%20or%20design%20and%20bring-up%20work%3A%0A%0ATop%20priorities%20and%20target%20timing%3A%0A%0AConfidentiality%20requirements%20before%20sharing%20files%3A%0A%0AThanks%2C">Discuss monthly support</a>
+          <p class="plan-note">We confirm <a href="#scope">scope</a>, schedule and terms before you subscribe.</p>
           <div class="approved-enrollment">
             <a href="https://buy.stripe.com/3cIeVc9gJ9QPe2Te79aZi0c">Approved clients: activate subscription</a>
             <p>Select the quantity in your signed agreement. Already subscribed? <a href="#contact">Contact Michael to change your hours</a> so you don’t start a second subscription.</p>
           </div>
           <div class="plan-details">
             <p>We agree on a watchlist and priorities. Monitoring, design, calls, testing and documentation all count toward your hours. You get a monthly summary of time, progress and recommended next steps.</p>
-            <p>Materials, fabrication, shipping and extra hours require a separate quote and approval. For more than 30 hours a month, ask about availability.</p>
+            <p>Materials, fabrication, shipping and extra hours require a separate quote and approval. For more than 40 hours a month, ask about availability.</p>
           </div>
         </article>
       </div>
@@ -771,7 +772,7 @@
               <p class="rate-label">Ongoing support</p>
               <h3 id="monthly-rate-heading">Monthly design support</h3>
               <p class="rate-price">CAD $750 <span>/ 10-hour block</span></p>
-              <p class="rate-allocation">Reserve 10, 20 or 30 hours per month. Adjust the quantity in Stripe at checkout.</p>
+              <p class="rate-allocation">Reserve 10, 20, 30 or 40 hours per month. Adjust the quantity in Stripe at checkout.</p>
             </div>
             <div class="rate-card-content">
               <h4>What you get</h4>
@@ -1045,11 +1046,11 @@
         <div class="faq-list">
           <details>
             <summary>What does the monthly subscription include?</summary>
-            <p>Each CAD $750 block reserves 10 hours a month. You can book up to three blocks at checkout. I can monitor your agreed BOM for shortage or obsolescence risks, research replacements, troubleshoot build issues and update approved files. You can also use the hours for new PCB design, firmware, CAD, prototype bring-up and testing. We agree the priorities and review hours and progress each month. Calls and documentation count toward those hours. Materials and outside costs are separate.</p>
+            <p>Each CAD $750 block reserves 10 hours a month. You can book up to four blocks at checkout. I can monitor your agreed BOM for shortage or obsolescence risks, research replacements, troubleshoot build issues and update approved files. You can also use the hours for new PCB design, firmware, CAD, prototype bring-up and testing. We agree the priorities and review hours and progress each month. Calls and documentation count toward those hours. Materials and outside costs are separate.</p>
           </details>
           <details>
             <summary>How do I choose or change my monthly hours?</summary>
-            <p>After we confirm availability and sign the agreement, set the quantity in Stripe to 1 for 10 hours, 2 for 20 hours or 3 for 30 hours. The total shown at checkout recurs every month. Review the <a href="#monthly-hours">monthly prices</a> before subscribing.</p>
+            <p>After we confirm availability and sign the agreement, set the quantity in Stripe to 1 for 10 hours, 2 for 20 hours, 3 for 30 hours or 4 for 40 hours. The total shown at checkout recurs every month. Review the <a href="#monthly-hours">monthly prices</a> before subscribing.</p>
             <p>If you already subscribe, <a href="#contact">contact me</a> to agree on the new hours and start date. Keep your existing subscription until we confirm the change.</p>
           </details>
           <details>
@@ -1187,11 +1188,11 @@
             Discuss your project
           </a>
 
-          <a class="btn btn-secondary" href="mailto:michael@mbdesignswork.com?subject=Monthly%20Design%20Support%20Inquiry&amp;body=Hi%20Michael%2C%0A%0AI%20am%20interested%20in%20MB%20Monthly%20Design%20Support.%0A%0AMonthly%20options%0A10%20hours%20%E2%80%94%20CAD%20%24750/month%0A20%20hours%20%E2%80%94%20CAD%20%241%2C500/month%0A30%20hours%20%E2%80%94%20CAD%20%242%2C250/month%0A%0APreferred%20hours%20per%20month%3A%0A%0ACompany%20and%20location%3A%0A%0AProduct%20line%20or%20new%20design%3A%0A%0ACurrent%20revision%20and%20available%20files%3A%0A%0AParts%20to%20monitor%2C%20build%20issues%20or%20design%20and%20bring-up%20work%3A%0A%0ATop%20priorities%20and%20target%20timing%3A%0A%0AConfidentiality%20requirements%20before%20sharing%20files%3A%0A%0AThanks%2C">Discuss monthly support</a>
+          <a class="btn btn-secondary" href="mailto:michael@mbdesignswork.com?subject=Monthly%20Design%20Support%20Inquiry&amp;body=Hi%20Michael%2C%0A%0AI%20am%20interested%20in%20MB%20Monthly%20Design%20Support.%0A%0AMonthly%20options%0A10%20hours%20%E2%80%94%20CAD%20%24750/month%0A20%20hours%20%E2%80%94%20CAD%20%241%2C500/month%0A30%20hours%20%E2%80%94%20CAD%20%242%2C250/month%0A40%20hours%20%E2%80%94%20CAD%20%243%2C000/month%0A%0APreferred%20hours%20per%20month%3A%0A%0ACompany%20and%20location%3A%0A%0AProduct%20line%20or%20new%20design%3A%0A%0ACurrent%20revision%20and%20available%20files%3A%0A%0AParts%20to%20monitor%2C%20build%20issues%20or%20design%20and%20bring-up%20work%3A%0A%0ATop%20priorities%20and%20target%20timing%3A%0A%0AConfidentiality%20requirements%20before%20sharing%20files%3A%0A%0AThanks%2C">Discuss monthly support</a>
           <a class="btn btn-secondary" id="on-site-visit" href="mailto:michael@mbdesignswork.com?subject=Client-site%20visit%20request&amp;body=Hi%20Michael%2C%0A%0ACompany%20and%20city%3A%0A%0ABoard%20or%20product%3A%0A%0AWhat%20I%27d%20like%20to%20review%20at%20our%20site%3A%0A%0APreferred%20dates%3A">Request a visit to your site</a>
           <p class="contact-email"><a href="mailto:michael@mbdesignswork.com">michael@mbdesignswork.com</a></p>
           <p class="small-text">
-            Monthly support is available in 10-hour blocks at CAD $750 each. <a href="#monthly-hours">Compare 10, 20 and 30 hours</a>. The standard hourly rate for new clients is CAD $75/hour, with a 2-hour prepaid minimum of CAD $150 after agreement.
+            Monthly support is available in 10-hour blocks at CAD $750 each. <a href="#monthly-hours">Compare 10, 20, 30 and 40 hours</a>. The standard hourly rate for new clients is CAD $75/hour, with a 2-hour prepaid minimum of CAD $150 after agreement.
             A scoped Electronics &amp; Prototype Consultation is CAD $150. Materials, manufacturing, and outside
             services are quoted separately. See <a href="#pricing">Rates &amp; billing</a> and
             <a href="#scope">Capabilities &amp; service limits</a> before requesting work.

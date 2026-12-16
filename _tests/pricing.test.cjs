@@ -38,13 +38,14 @@ test('fixed services and monthly design support retain their separate prices', (
   const fixedServices = services.filter((card) => !starters.includes(card));
   assert.equal(fixedServices.length, 2);
   for (const card of fixedServices) assert.match(textOf(card), /CAD \$150/);
-  assert.match(textOf(home), /CAD \$750 \/ 10-hour block Reserve 10, 20 or 30 hours per month/);
+  assert.match(textOf(home), /CAD \$750 \/ 10-hour block Reserve 10, 20, 30 or 40 hours per month/);
 });
 
 const monthlyOptions = [
   { blocks: 1, hours: 10, amount: 'CAD $750' },
   { blocks: 2, hours: 20, amount: 'CAD $1,500' },
   { blocks: 3, hours: 30, amount: 'CAD $2,250' },
+  { blocks: 4, hours: 40, amount: 'CAD $3,000' },
 ];
 
 test('the checkout guide matches the approved quantities and recurring CAD offer', () => {
@@ -54,7 +55,7 @@ test('the checkout guide matches the approved quantities and recurring CAD offer
   const graph = JSON.parse(home.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
   const catalog = graph.find(node => node['@type'] === 'Organization').hasOfferCatalog;
   const plan = catalog.itemListElement.find(offer => offer.url?.endsWith('#monthly-support'));
-  assert.deepEqual(plan.eligibleQuantity, { '@type': 'QuantitativeValue', minValue: 1, maxValue: 3, unitText: '10-hour block' });
+  assert.deepEqual(plan.eligibleQuantity, { '@type': 'QuantitativeValue', minValue: 1, maxValue: 4, unitText: '10-hour block' });
   assert.equal(plan.priceSpecification.priceCurrency, 'CAD');
   assert.equal(plan.priceSpecification.price, 750);
   assert.equal(plan.priceSpecification.referenceQuantity.unitCode, 'MON');
@@ -86,7 +87,7 @@ for (const service of ['pcb-design', 'electronics-prototyping', 'embedded-firmwa
   test(service + ' shows CAD prices and protects agreed rates', () => {
     const page = readPage(path.join(service, 'index.html'));
     assert.match(textOf(page), /New-client hourly rate CAD \$75\/hour Initial prepaid credit for new clients CAD \$150 for 2 hours/);
-    assert.match(textOf(page), /Monthly design support CAD \$750 per 10-hour block Compare 10, 20 or 30 hours a month/);
+    assert.match(textOf(page), /Monthly design support CAD \$750 per 10-hour block Compare 10, 20, 30 or 40 hours a month/);
     assert.match(textOf(page), /Existing clients keep their individually agreed rates/);
     assert.match(page, /href="\/#contact">Request a project quote/);
     assert.doesNotMatch(page, /buy\.stripe\.com/);
