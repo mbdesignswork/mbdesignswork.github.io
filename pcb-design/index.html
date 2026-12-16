@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-CA">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -14,10 +14,12 @@
   <meta property="og:image" content="https://mbdesignswork.com/assets/pcb-render.png" />
   <meta property="og:image:alt" content="Altium 3D render of a Bluetooth preamp PCB prototype" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" type="image/png" href="/assets/logo-192.png" />
-  <link rel="apple-touch-icon" href="/assets/logo-192.png" />
-  <link rel="stylesheet" href="/style.css?v=20" />
-  <link rel="stylesheet" href="/service-pages.css?v=2" />
+  <link rel="icon" type="image/png" href="/assets/logo-192.png?v=2" />
+  <link rel="apple-touch-icon" href="/assets/logo-192.png?v=2" />
+  <link rel="preload" href="/assets/geist.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/style.css?v=21" />
+  <script defer src="/navigation.js"></script>
+  <link rel="stylesheet" href="/service-pages.css?v=4" />
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -34,6 +36,7 @@
         "@type": "Organization",
         "@id": "https://mbdesignswork.com/#business",
         "name": "MB Designs Work",
+        "address": { "@type": "PostalAddress", "addressLocality": "Hamilton", "addressRegion": "Ontario", "addressCountry": "CA" },
         "url": "https://mbdesignswork.com/"
       }
     },
@@ -62,28 +65,47 @@
   <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="site-header">
     <div class="site-width nav">
-      <a href="/" class="brand"><img src="/assets/logo-192.png" width="192" height="192" alt="MB Designs Work logo" class="logo" /><span>MB Designs Work</span></a>
-      <nav class="nav-links" aria-label="Main navigation">
-        <a href="/#monthly-support">Monthly support</a><a href="/#services">Services</a><a href="/#projects">Projects</a><a href="/#models">3D models</a><a href="/#about">About</a>
+      <a href="/" class="brand">
+        <img src="/assets/mb.png" width="300" height="147" alt="" />
+        MB Designs Work
+      </a>
+      <button type="button" id="menu" hidden aria-label="Menu" aria-controls="main-nav" aria-expanded="false">
+        <svg width="20" height="20" aria-hidden="true"><use href="/assets/icons.svg#Menu"></use></svg><svg width="20" height="20" aria-hidden="true"><use href="/assets/icons.svg#X"></use></svg>
+      </button>
+      <nav class="nav-links" id="main-nav" aria-label="Main navigation">
+        <a href="/#services">Services</a>
+        <a href="/#monthly-support">Monthly support</a>
+        <a href="/#projects">Projects</a>
+        <a href="/#models">3D models</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="/#about">About</a>
       </nav>
-      <a href="/#contact" class="nav-cta">Request quote</a>
+      <a href="/#contact" class="nav-cta"><span><span>Request a </span>quote</span> <svg width="20" height="20" aria-hidden="true"><use href="/assets/icons.svg#ArrowUpRight"></use></svg></a>
     </div>
   </header>
   <main id="main-content">
     <section class="hero detail-hero" id="service">
       <div class="site-width">
         <nav class="detail-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">PCB design</span></nav>
-        <h1>Custom PCB design services</h1>
-        <p class="hero-text">Work directly with Michael Bradshaw to turn a circuit idea or breadboard prototype into an Altium schematic and PCB layout. For a board revision, start with the existing files and the changes you need.</p>
-        <div class="hero-buttons"><a class="btn btn-primary" href="/#contact">Discuss your project</a><a class="btn btn-secondary" href="/#pricing">View rates</a></div>
-        <p class="hero-location">Client-site appointments in the Hamilton area, Ontario, Canada. Remote projects worldwide.</p>
+        <div class="case-intro">
+          <div>
+            <h1>Custom PCB design services</h1>
+            <p class="hero-text">Work directly with Michael Bradshaw to turn a circuit idea or breadboard prototype into an Altium schematic and PCB layout. For a board revision, start with the existing files and the changes you need.</p>
+            <div class="hero-buttons"><a class="btn btn-primary" href="/#contact">Discuss your project</a><a class="btn btn-secondary" href="/#pricing">View rates</a></div>
+            <p class="hero-location">Client-site appointments in the Hamilton area, Ontario, Canada. Remote projects worldwide.</p>
+          </div>
+          <a class="preview" href="/#interface-model">
+            <img src="/assets/models/interface.webp" width="900" height="600" alt="USB interface concept" />
+            <span><svg width="20" height="20" aria-hidden="true"><use href="/assets/icons.svg#Box"></use></svg> View in 3D</span>
+          </a>
+        </div>
       </div>
     </section>
     <div class="site-width detail-layout">
       <div class="detail-content">
-          <section class="detail-section"><h2>Start with the board you need</h2><p>A useful PCB design starts with the application: what the board must do, how it is powered, what connects to it and where it needs to fit. Work can begin with a functional description, a rough circuit, a development-module prototype or existing design files.</p><p>Support covers analog and control circuits, sensors, audio, lighting, displays, motor-control hardware and microcontroller-based prototypes. Board complexity, testing requirements and project suitability are reviewed before accepting the work.</p></section>
+          <section class="detail-section"><h2>Start with the board you need</h2><p>A useful PCB design starts with the application: what the board must do, how it is powered, what connects to it and where it needs to fit. Work can begin with a functional description, a rough circuit, a development-module prototype or existing design files.</p><p>Support covers analog and control circuits, sensors, audio, lighting, displays, non-safety-critical motor prototypes and microcontroller-based prototypes. Board complexity, testing requirements and project suitability are reviewed before accepting the work.</p></section>
           <section class="detail-section"><h2>From schematic to fabrication files</h2><ul><li><strong>Circuit planning:</strong> block diagrams, power rails, interfaces, connector planning and component selection.</li><li><strong>Altium schematic capture:</strong> organized schematics, part information and documented design decisions.</li><li><strong>PCB layout:</strong> footprints, component placement, board outlines, mounting holes, stack-up planning and routing.</li><li><strong>Design checks:</strong> electrical and layout checks, footprint verification and review against the agreed manufacturing requirements.</li><li><strong>Build preparation:</strong> BOM preparation, Gerbers, drill files and agreed assembly documentation.</li></ul><p>Source files and manufacturing outputs are defined in the project scope. Fabrication and assembly are separate costs; preparing a board for a prototype build does not establish that the finished product has passed every required test.</p></section>
-          <section class="detail-section"><h2>Existing boards and next revisions</h2><p>If you already have a design, the work can focus on a specific problem: a connector change, a component replacement, layout cleanup or a revision after bring-up. Send the available source files and explain what should change so the existing work can be assessed first.</p><p>A schematic or PCB review can also be scoped separately. Findings identify suggested corrections, open questions and checks needed before the next build.</p></section>
+          <section class="detail-section"><h2>Existing boards and next revisions</h2><p>If you already have a design, the work can focus on a specific problem: a connector change, a component replacement, layout cleanup or a revision after bring-up. Describe the changes and which source files are available. We can review the files after signing.</p><p>A schematic or PCB review can also be scoped separately. Findings identify suggested corrections, open questions and checks needed before the next build.</p></section>
           <section class="detail-section"><h2>What to send</h2><p>Start with the intended use, required inputs and outputs, supply voltage and expected loads, approximate board size, connector requirements and target timing. Mention the existing CAD tool, available files and whether you need design-only work or help with prototype bring-up.</p><p>For the next stage, see <a href="/electronics-prototyping/">electronics prototyping and debugging</a>. If the starting point is an undocumented physical board, see <a href="/legacy-pcb-recreation/">legacy PCB recreation</a>.</p></section>
         <section class="detail-section" id="client-site-reviews">
           <h2>PCB design reviews at your site</h2>
@@ -92,7 +114,7 @@
         </section>
         <section class="detail-section" id="remote-pcb-design">
           <h2>Working remotely with your board manufacturer</h2>
-          <p>You can use a fabricator or assembly shop in your own country. If you have chosen a shop, send its layer stack-up, layout rules and file checklist before routing starts. An enclosure drawing or 3D model helps us review connector access and mounting holes together.</p>
+          <p>You can use a fabricator or assembly shop in your own country. Before routing, we review the chosen shop’s layer stack-up, layout rules and file requirements. An enclosure drawing or 3D model helps us review connector access and mounting holes together.</p>
           <p>For fabrication, the agreed handoff can include Gerber and drill files. For assembly, it can include a bill of materials and assembly notes. If you plan to power up the prototype at your own bench, include the checks you need in the project brief.</p>
         </section>
         <section class="detail-section detail-example" id="bluetooth-preamp" aria-labelledby="preamp-heading">
@@ -110,7 +132,7 @@
         <p class="eyebrow">Work directly with the designer</p>
         <h2>A defined next step.</h2>
         <p>Work with Michael Bradshaw on a complete project or a defined phase. <a href="/#monthly-support">Monthly support</a> can cover BOM monitoring, component replacements, design and prototype bring-up.</p>
-        <p>Start with a non-confidential overview, your location, target timing and the output you need.</p>
+        <p>Start with a non-confidential overview, location, timing and desired outcome. Share files only after we both sign the agreement and you confirm permission to share them.</p>
         <a class="btn btn-primary" href="/#contact">Request a project quote</a>
         <dl class="detail-rates"><dt>New-client hourly rate</dt><dd>CAD $75/hour</dd><dt>Initial prepaid credit for new clients</dt><dd>CAD $150 for 2 hours</dd><dt>Monthly design support</dt><dd>CAD $750 for 10 hours</dd></dl>
         <p class="detail-small">All prices are CAD. Initial credit and monthly hours are allocations of time, not a fixed price for a completed project. Materials, fabrication, shipping and outside services are separate unless included in a written quote.</p>
@@ -124,7 +146,7 @@
           <a href="/legacy-pcb-recreation/">Legacy PCB recreation <span aria-hidden="true">→</span></a>
           <a href="/embedded-firmware/">Embedded firmware <span aria-hidden="true">→</span></a>
           <a href="/cad-enclosures-fixtures/">CAD, enclosures &amp; fixtures <span aria-hidden="true">→</span></a>
-      </nav><p class="detail-scope">Work is subject to the agreed scope, testing requirements and <a href="/#scope">capabilities and service limits</a>. Services do not include product certification, professional engineering seals or independent safety sign-offs.</p></div>
+      </nav><p class="detail-scope">Our <a href="/#scope">service limits</a> apply to all projects and monthly support. MB Designs Work does not offer regulated professional engineering, product certification, safety sign-off or production release approval.</p></div>
     </section>
   </main>
   <footer class="site-footer">

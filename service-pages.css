@@ -1,80 +1,45 @@
-/* Homepage additions only target new links; existing layout rules stay in style.css. */
-.service-detail-link {
-  display: inline-block;
-  margin-top: 16px;
-  padding-block: 4px;
-  color: #1d4ed8;
-  font-size: .88rem;
-  font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 4px;
+/* Five service pages and the Bluetooth preamp case study */
+.detail-hero, .detail-related { background: var(--mist); }
+.detail-hero { padding: 32px 0 clamp(40px,5vw,80px); }
+.detail-breadcrumb { display: flex; flex-wrap: wrap; gap: 8px; font-size: .9rem; margin-bottom: 38px; }
+.detail-breadcrumb a { text-decoration: none; font-weight: 550; }
+.case-intro { display: grid; grid-template-columns: 1.08fr .92fr; align-items: center; gap: var(--grid-gap); }
+.case-intro h1 { font-size: clamp(2.45rem,4.4vw,4.5rem); }
+.case-intro .hero-text { max-width: 54ch; }
+.case-intro .hero-location { font-size: .9rem; margin-top: 20px; }
+.case-intro > div > .btn { margin-top: 24px; }
+.case-intro img, .case-diagram img, .board-example img { width: 100%; object-fit: contain; max-height: 490px; border-radius: var(--radius); }
+.preview { display: grid; justify-items: center; text-decoration: none; border: 1px solid var(--rule); border-radius: var(--radius); padding-bottom: 16px; background: #f7f9fc; }
+.preview:hover { border-color: var(--blue); }
+.preview span { display: flex; gap: 8px; align-items: center; font-size: .9rem; font-weight: 620; }
+.detail-layout { padding-block: var(--spacing); display: grid; grid-template-columns: 1.8fr 1fr; gap: var(--grid-gap); align-items: start; }
+.detail-content { font-size: 1.05rem; }
+.detail-section + .detail-section { margin-top: 36px; border-top: 1px solid var(--rule); padding-top: 36px; }
+.detail-section :is(h2,h3), .detail-sidebar h2, .detail-related h2 { font-size: clamp(1.48rem,2.2vw,2rem); letter-spacing: -.04em; line-height: 1.18; }
+.detail-section ul { margin-block: 20px; }
+.detail-section li + li { margin-top: 14px; }
+.board-example, .case-diagram { margin-top: 32px; }
+.board-example figcaption, .case-diagram figcaption { margin-top: 16px; font-size: .91rem; }
+.detail-sidebar { padding: clamp(22px,2.5vw,40px); background: var(--mist); border-radius: var(--radius); font-size: .96rem; }
+.detail-sidebar .btn { margin-block: 24px 8px; width: 100%; }
+.detail-rates { margin-block: 22px; border-bottom: 1px solid var(--rule); }
+.detail-rates dt { border-top: 1px solid var(--rule); padding-top: 14px; font-size: .9rem; }
+.detail-rates dd { margin: 0 0 14px; color: var(--ink); font-size: 1.18rem; font-weight: 620; }
+.detail-small, .detail-scope { font-size: .89rem; }
+.detail-intro-link { display: inline-block; margin-top: 18px; font-weight: 580; }
+.detail-related { padding-block: 56px; }
+.detail-related-links { display: grid; grid-template-columns: repeat(4,1fr); gap: 15px; margin: 24px 0; }
+.detail-related-links a { background: white; border: 1px solid var(--rule); border-radius: 10px; padding: 19px; display: flex; gap: 8px; justify-content: space-between; align-items: center; font-weight: 570; text-decoration: none; }
+.detail-related-links a:hover { border-color: var(--blue); }
+@media (max-width: 980px) {
+  .case-intro, .detail-layout { grid-template-columns: 1.3fr 1fr; }
+  .detail-related-links { grid-template-columns: 1fr 1fr; }
 }
-.service-detail-link:hover { color: #153da5; }
-.service-page-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px 24px;
-  padding-bottom: 22px;
-  margin-bottom: 22px;
-  border-bottom: 1px solid rgba(255,255,255,.14);
-  font-size: .88rem;
-}
-.service-page-links a { padding-block: 5px; color: #bfdbfe; }
-.service-page-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
-
-/* Dedicated service pages share the site's existing branding and header. */
-.detail-page .detail-hero { padding-block: 36px 56px; }
-.detail-page .detail-hero h1 { max-width: 900px; font-size: clamp(2.3rem, 4.8vw, 4rem); line-height: 1.04; }
-.detail-page .detail-hero .hero-text { max-width: 800px; }
-.detail-page .detail-hero .hero-location { margin-bottom: 0; }
-.detail-page .detail-breadcrumb { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 34px; color: #cbd5e1; font-size: .84rem; }
-.detail-page .detail-breadcrumb a { text-decoration: underline; text-underline-offset: 4px; }
-.detail-page .detail-layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: clamp(32px, 5vw, 70px); align-items: start; padding-block: 60px; }
-.detail-page .detail-content { min-width: 0; }
-.detail-page .detail-section { margin-bottom: 38px; }
-.detail-page .detail-section:last-child { margin-bottom: 0; }
-.detail-page .detail-section h2 { font-size: clamp(1.65rem, 2.5vw, 2rem); line-height: 1.15; letter-spacing: -.035em; }
-.detail-page .detail-section p, .detail-page .detail-section li { color: #475569; line-height: 1.75; }
-.detail-page .detail-section ul { padding-left: 22px; }
-.detail-page .detail-section li { padding-left: 4px; margin-bottom: 12px; }
-.detail-page .detail-section strong { color: #1e293b; }
-.detail-page .detail-content a, .detail-page .detail-sidebar p a, .detail-page .detail-scope a, .detail-page .detail-intro-link { color: #1d4ed8; text-decoration: underline; text-underline-offset: 3px; }
-.detail-page .detail-sidebar { padding: 26px; border-radius: 24px; border: 1px solid #cbd9ee; background: white; box-shadow: var(--shadow-soft); }
-.detail-page .detail-sidebar .eyebrow { color: #1d4ed8; font-size: .67rem; }
-.detail-page .detail-sidebar h2 { font-size: 1.8rem; }
-.detail-page .detail-sidebar p { color: #475569; }
-.detail-page .detail-sidebar .btn { width: 100%; font-size: .9rem; padding-inline: 14px; }
-.detail-page .detail-rates { margin-block: 24px; border-block: 1px solid var(--line); padding-block: 20px; }
-.detail-page .detail-rates dt { font-size: .8rem; color: #64748b; }
-.detail-page .detail-rates dd { margin: 0 0 14px; font-weight: 700; }
-.detail-page .detail-rates dd:last-child { margin-bottom: 0; }
-.detail-page .detail-small { font-size: .83rem; line-height: 1.65; }
-.detail-page .detail-intro-link { display: inline-block; font-size: .86rem; font-weight: 700; }
-.detail-page .detail-example { padding: 26px; background: #eaf0f8; border-radius: 20px; }
-.board-example { margin: 1.25rem 0; }
-.board-example img { display: block; width: min(100%, 28rem); height: auto; }
-.board-example figcaption { margin-top: .5rem; color: #475569; font-size: .9rem; }
-.case-intro { display: grid; grid-template-columns: 1.4fr minmax(0, .7fr); align-items: center; gap: clamp(24px, 5vw, 64px); }
-.case-intro img { display: block; width: min(100%, 360px); height: auto; margin-inline: auto; }
-.case-intro .hero-location { margin-top: 20px; }
-.case-diagram { margin: 24px 0; }
-.case-diagram img { display: block; width: 100%; height: auto; }
-.case-diagram figcaption { margin-top: 8px; color: #475569; font-size: .9rem; }
-.detail-page .detail-related { background: #eaf0f8; }
-.detail-page .detail-related h2 { font-size: 2rem; }
-.detail-page .detail-related-links { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin-block: 24px; }
-.detail-page .detail-related-links a { display: flex; justify-content: space-between; gap: 16px; padding: 18px 20px; background: white; color: #1e40af; border: 1px solid var(--line); border-radius: 14px; font-weight: 700; }
-.detail-page .detail-related-links a:hover { border-color: #2563eb; }
-.detail-page .detail-scope { max-width: 850px; color: #475569; font-size: .88rem; margin-bottom: 0; }
-@media (max-width: 900px) {
-  .detail-page .detail-layout { grid-template-columns: 1fr; }
-  .detail-page .detail-sidebar { max-width: 720px; }
-}
-@media (max-width: 680px) {
-  .case-intro { grid-template-columns: 1fr; }
-  .case-intro img { width: min(100%, 260px); }
-  .detail-page .detail-hero { padding-block: 28px 40px; }
-  .detail-page .detail-layout { padding-block: 38px; }
-  .detail-page .detail-related-links { grid-template-columns: 1fr; }
-  .service-page-links { gap: 10px 20px; }
+@media (max-width: 760px) {
+  .case-intro, .detail-layout { grid-template-columns: minmax(0,1fr); }
+  .case-intro h1 { font-size: clamp(2.15rem,9.2vw,3.25rem); }
+  .detail-breadcrumb { margin-bottom: 24px; }
+  .detail-content { font-size: 1rem; }
+  .detail-related-links { grid-template-columns: 1fr; gap: 10px; }
+  .preview img { max-height: 280px; }
 }
