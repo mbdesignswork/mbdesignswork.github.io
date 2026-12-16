@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-CA">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -14,9 +14,11 @@
   <meta property="og:image" content="https://mbdesignswork.com/assets/pcb-render.png" />
   <meta property="og:image:alt" content="Component-side view of the Bluetooth preamp PCB with its stepped outline and edge connectors" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" type="image/png" href="/assets/logo-192.png" />
-  <link rel="stylesheet" href="/style.css?v=20" />
-  <link rel="stylesheet" href="/service-pages.css?v=3" />
+  <link rel="icon" type="image/png" href="/assets/logo-192.png?v=2" />
+  <link rel="preload" href="/assets/geist.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/style.css?v=21" />
+  <script defer src="/navigation.js"></script>
+  <link rel="stylesheet" href="/service-pages.css?v=4" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -47,11 +49,22 @@
   <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="site-header">
     <div class="site-width nav">
-      <a href="/" class="brand"><img src="/assets/logo-192.png" width="192" height="192" class="logo" alt="MB Designs Work logo" /><span>MB Designs Work</span></a>
-      <nav class="nav-links" aria-label="Main navigation">
-        <a href="/#monthly-support">Monthly support</a><a href="/#services">Services</a><a href="/#projects">Projects</a><a href="/#models">3D models</a><a href="/#about">About</a>
+      <a href="/" class="brand">
+        <img src="/assets/mb.png" width="300" height="147" alt="" />
+        MB Designs Work
+      </a>
+      <button type="button" id="menu" hidden aria-label="Menu" aria-controls="main-nav" aria-expanded="false">
+        <svg width="20" height="20" aria-hidden="true"><use href="/assets/icons.svg#Menu"></use></svg><svg width="20" height="20" aria-hidden="true"><use href="/assets/icons.svg#X"></use></svg>
+      </button>
+      <nav class="nav-links" id="main-nav" aria-label="Main navigation">
+        <a href="/#services">Services</a>
+        <a href="/#monthly-support">Monthly support</a>
+        <a href="/#projects">Projects</a>
+        <a href="/#models">3D models</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="/#about">About</a>
       </nav>
-      <a href="/#contact" class="nav-cta">Request quote</a>
+      <a href="/#contact" class="nav-cta"><span><span>Request a </span>quote</span> <svg width="20" height="20" aria-hidden="true"><use href="/assets/icons.svg#ArrowUpRight"></use></svg></a>
     </div>
   </header>
   <main id="main-content">
@@ -94,7 +107,7 @@
           <dt>Below the solder side</dt><dd>4.5 mm</dd>
           <dt>Overall assembly height</dt><dd>45.3 mm</dd>
         </dl>
-        <p>Planning your own enclosure? Send the available board model, enclosure drawing and connector details.</p>
+        <p>Planning your own enclosure? Describe the board, connectors and available drawings in a non-confidential message. We’ll agree on the scope and sign before exchanging files.</p>
         <a class="btn btn-primary" href="/#contact">Discuss a board fit review</a>
         <p class="detail-small">Explore <a href="/pcb-design/">PCB design</a> and <a href="/cad-enclosures-fixtures/">enclosure design</a>. Client-site appointments are available near Hamilton, Ontario, with remote reviews worldwide.</p>
       </aside>

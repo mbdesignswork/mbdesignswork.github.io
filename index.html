@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-CA">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -36,6 +36,7 @@
       "description": "PCB design, electronics prototyping, firmware, CAD and monthly hardware support. Meet at your site in the Hamilton area, Ontario, Canada, or work remotely worldwide.",
       "address": {
         "@type": "PostalAddress",
+        "addressLocality": "Hamilton",
         "addressRegion": "Ontario",
         "addressCountry": "CA"
       },
@@ -136,11 +137,11 @@
     {
       "@type": "Offer",
       "@id": "https://mbdesignswork.com/#new-client-hourly-credit",
-      "name": "Prepaid engineering hours for new clients",
+      "name": "Prepaid design hours for new clients",
       "description": "New clients pay CAD $75 per hour after scope and agreement approval. The two-hour prepaid minimum is CAD $150. Existing clients keep their individually agreed rates.",
       "url": "https://mbdesignswork.com/#pricing",
       "seller": { "@id": "https://mbdesignswork.com/#business" },
-      "itemOffered": { "@type": "Service", "name": "Hourly engineering project work" },
+      "itemOffered": { "@type": "Service", "name": "Hourly design and development work", "provider": { "@id": "https://mbdesignswork.com/#business" } },
       "eligibleQuantity": { "@type": "QuantitativeValue", "minValue": 2, "unitCode": "HUR" },
       "priceSpecification": {
         "@type": "UnitPriceSpecification",
@@ -174,144 +175,176 @@
   </script>
 
   <!-- Favicon / browser tab icon -->
-  <link rel="icon" type="image/png" href="assets/logo-192.png" />
-  <link rel="shortcut icon" href="assets/logo-192.png" />
-  <link rel="apple-touch-icon" href="assets/logo-192.png" />
+  <link rel="icon" type="image/png" href="assets/logo-192.png?v=2" />
+  <link rel="shortcut icon" href="assets/logo-192.png?v=2" />
+  <link rel="apple-touch-icon" href="assets/logo-192.png?v=2" />
 
-  <link rel="stylesheet" href="style.css?v=20" />
-  <link rel="stylesheet" href="service-pages.css?v=2" />
+  <link rel="preload" href="/assets/geist.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/style.css?v=21" />
+  <script defer src="/navigation.js"></script>
+  <link rel="preload" href="/assets/pcb-macro.webp" as="image" fetchpriority="high" />
+  <script defer src="/gallery.js"></script>
 
-  <style>
-    .hero-intro-call {
-      max-width: 780px;
-      margin: 28px 0 34px;
-      padding: 16px 18px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.045);
-      color: rgba(255, 255, 255, 0.78);
-      font-size: clamp(1rem, 1.2vw, 1.125rem);
-      line-height: 1.65;
-    }
-
-    .hero-intro-call strong {
-      color: rgba(255, 255, 255, 0.92);
-      font-weight: 700;
-    }
-
-    .hero-intro-call a {
-      color: #93c5fd;
-      font-size: inherit;
-      font-weight: 800;
-      line-height: inherit;
-      text-decoration: none;
-    }
-
-    .hero-intro-call a:hover,
-    .hero-intro-call a:focus-visible {
-      text-decoration: underline;
-      text-underline-offset: 4px;
-    }
-
-    @media (max-width: 700px) {
-      .hero-intro-call {
-        margin: 22px 0 28px;
-        padding: 14px 16px;
-        font-size: 1rem;
-        line-height: 1.6;
-      }
-    }
-  </style>
-
-  <script
-    type="module"
-    src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"
-  ></script>
 </head>
 
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="site-header">
     <div class="site-width nav">
-      <a href="#" class="brand">
-        <img src="assets/logo-192.png" width="192" height="192" alt="MB Designs Work logo" class="logo" />
-        <span>MB Designs Work</span>
+      <a href="/" class="brand">
+        <img src="/assets/mb.png" width="300" height="147" alt="" />
+        MB Designs Work
       </a>
-
-      <nav class="nav-links" aria-label="Main navigation">
-        <a href="#monthly-support">Monthly support</a>
+      <button type="button" id="menu" hidden aria-label="Menu" aria-controls="main-nav" aria-expanded="false">
+        <svg width="20" height="20" aria-hidden="true"><use href="/assets/icons.svg#Menu"></use></svg><svg width="20" height="20" aria-hidden="true"><use href="/assets/icons.svg#X"></use></svg>
+      </button>
+      <nav class="nav-links" id="main-nav" aria-label="Main navigation">
         <a href="#services">Services</a>
+        <a href="#monthly-support">Monthly support</a>
         <a href="#projects">Projects</a>
         <a href="#models">3D models</a>
+        <a href="#pricing">Pricing</a>
         <a href="#about">About</a>
       </nav>
-
-      <a href="#contact" class="nav-cta">Request quote</a>
+      <a href="#contact" class="nav-cta"><span><span>Request a </span>quote</span> <svg width="20" height="20" aria-hidden="true"><use href="/assets/icons.svg#ArrowUpRight"></use></svg></a>
     </div>
   </header>
 
   <main id="main-content">
-    <section class="hero screen-section" id="business">
-      <div class="site-width hero-grid">
-        <div class="hero-content">
-          <p class="eyebrow">Project work &amp; monthly design support</p>
+    <section class="hero" id="business">
+      <div class="site-width">
+        <p class="eyebrow">Hamilton, Ontario <span>·</span> Worldwide service</p>
+        <h1>PCB design &amp;<br /> electronics<br /> prototyping<span>.</span></h1>
+        <p class="hero-text">Work directly with Michael Bradshaw on PCB layout, firmware and enclosures, from the first prototype to <a href="#monthly-support">ongoing product support</a>.</p>
+        <div class="hero-buttons">
+          <a href="#contact" class="btn btn-primary">Discuss a project <svg width="20" height="20" aria-hidden="true"><use href="/assets/icons.svg#ArrowRight"></use></svg></a>
+          <a href="#models" class="btn btn-secondary"><svg width="20" height="20" aria-hidden="true"><use href="/assets/icons.svg#Box"></use></svg> Explore 3D models</a>
+        </div>
+      </div>
+    </section>
 
-          <h1>PCB design and electronics prototyping.</h1>
+    <nav class="disciplines" id="catalog" aria-label="Design services">
+      <div class="site-width">
+        <a href="/pcb-design/">
+          <svg width="20" height="20" aria-hidden="true"><use href="/assets/icons.svg#CircuitBoard"></use></svg>
+          <span><strong>PCB design</strong>Altium schematics &amp; layout</span>
+        </a>
+        <a href="/electronics-prototyping/">
+          <svg width="20" height="20" aria-hidden="true"><use href="/assets/icons.svg#Activity"></use></svg>
+          <span><strong>Prototyping</strong>Bring-up &amp; debugging</span>
+        </a>
+        <a href="/embedded-firmware/">
+          <svg width="20" height="20" aria-hidden="true"><use href="/assets/icons.svg#Cpu"></use></svg>
+          <span><strong>Embedded firmware</strong>Embedded C &amp; integration</span>
+        </a>
+        <a href="/cad-enclosures-fixtures/">
+          <svg width="20" height="20" aria-hidden="true"><use href="/assets/icons.svg#Box"></use></svg>
+          <span><strong>Mechanical CAD</strong>Enclosures &amp; fixtures</span>
+        </a>
+        <a href="/legacy-pcb-recreation/">
+          <svg width="20" height="20" aria-hidden="true"><use href="/assets/icons.svg#ScanLine"></use></svg>
+          <span><strong>Board recreation</strong>Legacy PCBs &amp; tracing</span>
+        </a>
+        <a href="#monthly-support">
+          <svg width="20" height="20" aria-hidden="true"><use href="/assets/icons.svg#RefreshCw"></use></svg>
+          <span><strong>Monthly support</strong>Product upkeep</span>
+        </a>
+      </div>
+    </nav>
 
-          <p class="hero-text">
-            Work directly with Michael Bradshaw on Altium schematics and PCB layout, embedded firmware
-            and prototype enclosures. Bring a new board design, a prototype that needs debugging,
-            or an existing product line that needs component monitoring and design updates.
-          </p>
-
-          <div class="hero-buttons">
-            <a href="#monthly-support" class="btn btn-primary">Explore monthly support</a>
-            <a href="#contact" class="btn btn-secondary">Discuss a project</a>
+    <section class="section models-section" id="models" aria-labelledby="models-title">
+      <div class="site-width">
+        <div class="models-header">
+          <div>
+            <p class="eyebrow">Interactive portfolio</p>
+            <h2 id="models-title">Explore the hardware in 3D</h2>
           </div>
-
-          <p class="hero-location">Client-site appointments in the Hamilton area, Ontario, Canada. Remote projects worldwide.</p>
-
-          <p class="hero-intro-call">
-            <strong>Not ready for a quote?</strong>
-            <a href="#contact">Request a free 20-minute intro call</a>
-            to briefly discuss your project and see whether MB Designs Work is a good fit.
-          </p>
-
-          <div class="hero-points">
-            <span>Consumer electronics</span>
-            <span>PCB design</span>
-            <span>Embedded firmware</span>
-            <span>Bluetooth / IoT</span>
-            <span>Reverse engineering</span>
-            <span>3D printing</span>
-          </div>
+          <p>Rotate a board, follow the traces or check the fit of an enclosure. Models marked as concepts are design illustrations.</p>
         </div>
 
-        <aside class="hero-panel">
-          <p class="panel-label">Services at a glance</p>
-
-          <div class="capability-list">
-            <div class="capability-item">
-              <strong>Custom electronics for products</strong>
-              <span>Circuits and boards for product ideas, prototypes, repairs, sensors, audio, displays, buttons, lighting, motors, wiring, and custom hardware.</span>
+        <div class="showcase">
+          <span class="model-target" id="interface-model" aria-hidden="true"></span>
+          <span class="model-target" id="assembly-model" aria-hidden="true"></span>
+          <span class="model-target" id="halo-model" aria-hidden="true"></span>
+          <span class="model-target" id="pcb-model" aria-hidden="true"></span>
+          <span class="model-target" id="cad-fixture-model" aria-hidden="true"></span>
+          <span class="model-target" id="enclosure-model" aria-hidden="true"></span>
+          <nav class="picker" aria-label="Choose a 3D model">
+            <a href="#interface-model" aria-current="true" data-src="/assets/models/interface.glb" data-orbit="-28deg 45deg 86%" data-exposure="1.01">
+              <img src="/assets/models/interface.webp" alt="" width="96" height="64" loading="lazy" />
+              <span><strong>USB interface</strong><small>PCB concept</small></span>
+              <svg width="20" height="20" aria-hidden="true"><use href="/assets/icons.svg#ChevronRight"></use></svg>
+            </a>
+            <a href="#assembly-model" data-src="/assets/models/interface-assembly.glb" data-orbit="-25deg 65deg 115%" data-exposure="0.91">
+              <img src="/assets/models/interface-assembly.webp" alt="" width="96" height="64" loading="lazy" />
+              <span><strong>Exploded assembly</strong><small>CAD concept</small></span>
+              <svg width="20" height="20" aria-hidden="true"><use href="/assets/icons.svg#ChevronRight"></use></svg>
+            </a>
+            <a href="#halo-model" data-src="/assets/models/halo.glb" data-orbit="29deg 43deg 105%" data-exposure="0.96">
+              <img src="/assets/models/halo.webp" alt="" width="96" height="64" loading="lazy" />
+              <span><strong>LED ring</strong><small>PCB concept</small></span>
+              <svg width="20" height="20" aria-hidden="true"><use href="/assets/icons.svg#ChevronRight"></use></svg>
+            </a>
+            <a href="#pcb-model" data-src="/assets/models/pcb-board.glb?v=5" data-orbit="-135deg 50deg 103%" data-exposure="0.7">
+              <img src="/assets/models/pcb-board.webp" alt="" width="96" height="64" loading="lazy" />
+              <span><strong>Bluetooth preamp</strong><small>Independent project</small></span>
+              <svg width="20" height="20" aria-hidden="true"><use href="/assets/icons.svg#ChevronRight"></use></svg>
+            </a>
+            <a href="#cad-fixture-model" data-src="/assets/models/autodesk-fixture.glb?v=4" data-orbit="45deg 60deg 110%" data-exposure="0.7">
+              <img src="/assets/models/autodesk-fixture.webp" alt="" width="96" height="64" loading="lazy" />
+              <span><strong>Bench fixture</strong><small>Autodesk CAD</small></span>
+              <svg width="20" height="20" aria-hidden="true"><use href="/assets/icons.svg#ChevronRight"></use></svg>
+            </a>
+            <a href="#enclosure-model" data-src="/assets/models/enclosure-concept.glb?v=4" data-orbit="45deg 60deg 110%" data-exposure="0.7">
+              <img src="/assets/models/enclosure-concept.webp" alt="" width="96" height="64" loading="lazy" />
+              <span><strong>Prototype housing</strong><small>CAD concept</small></span>
+              <svg width="20" height="20" aria-hidden="true"><use href="/assets/icons.svg#ChevronRight"></use></svg>
+            </a>
+          </nav>
+          <div class="stage">
+            <div class="viewport">
+              <img id="poster" src="/assets/models/interface.webp" alt="Blue USB interface board with routed traces and two rows of pins" width="1350" height="900" loading="lazy" />
+              <div class="views" role="group" aria-label="Camera angle" hidden>
+                <button type="button" data-view="">ISO</button>
+                <button type="button" data-view="0deg 0deg">Top</button>
+                <button type="button" data-view="180deg 180deg">Bottom</button>
+                <button type="button" data-view="0deg 90deg">Front</button>
+                <button type="button" data-view="180deg 90deg">Back</button>
+                <button type="button" data-view="-90deg 90deg">Left</button>
+                <button type="button" data-view="90deg 90deg">Right</button>
+              </div>
+              <button type="button" class="expand" aria-label="Expand model" hidden><svg width="20" height="20" aria-hidden="true"><use href="/assets/icons.svg#Maximize2"></use></svg><svg width="20" height="20" aria-hidden="true"><use href="/assets/icons.svg#X"></use></svg></button>
+              <p class="viewer-status" role="status"></p>
             </div>
-
-            <div class="capability-item">
-              <strong>Schematic, PCB &amp; bench testing</strong>
-              <span>Altium schematic capture and PCB layout, component selection, fabrication files, breadboard-to-PCB development, measurements and troubleshooting.</span>
-            </div>
-
-            <div class="capability-item">
-              <strong>Embedded firmware &amp; integration</strong>
-              <span>Embedded C, microcontroller peripherals, motor control, sensor interfaces, serial communication, Bluetooth modules and hardware-firmware integration.</span>
-            </div>
-
-            <div class="capability-item">
-              <strong>CAD, fixtures & 3D printing</strong>
-              <span>Autodesk CAD, enclosures, brackets, test fixtures, PCB holders, prototype parts, and STEP/STL files for fabrication or 3D printing.</span>
+            <div class="notes" aria-live="polite">
+          <article data-caption="interface-model" class="model-notes">
+            <h3>USB interface board</h3>
+            <p>Follow the pale blue traces from the central chip to the plated vias. Switch to the bottom view to see the second routing layer. <a href="/pcb-design/">Explore PCB design →</a></p>
+          </article>
+          <article data-caption="assembly-model" class="model-notes">
+            <h3>Inside the USB enclosure</h3>
+            <p>Turn the assembly sideways to line up the vented lid, board, mounting posts and connector opening. The layers are separated to show the fit. <a href="/cad-enclosures-fixtures/">Explore enclosure design →</a></p>
+          </article>
+          <article data-caption="halo-model" class="model-notes">
+            <h3>Circular LED board</h3>
+            <p>Twenty LEDs follow the perimeter of this round board. Zoom in to compare the curved layout with the straight traces around the controller. <a href="/electronics-prototyping/">Explore prototyping →</a></p>
+          </article>
+          <article data-caption="pcb-model" class="model-notes">
+            <h3>Bluetooth preamp PCB</h3>
+            <p>Check the audio connectors along the edge and the six tall film capacitors that set the clearance under the lid. <a href="/projects/bluetooth-preamp-pcb/">See the clearance measurements →</a></p>
+          </article>
+          <article data-caption="cad-fixture-model" class="model-notes">
+            <h3>Assembly fixture</h3>
+            <p>Rotate the jig to inspect its locating features, stiffening ribs and access holes for holding parts during assembly or testing. <a href="/cad-enclosures-fixtures/">Explore fixture design →</a></p>
+          </article>
+          <article data-caption="enclosure-model" class="model-notes">
+            <h3>Enclosure and lid</h3>
+            <p>Look inside the case to see the mounting bosses, ventilation slots and openings for connectors. <a href="/cad-enclosures-fixtures/">Explore prototype enclosures →</a></p>
+          </article>
             </div>
           </div>
-        </aside>
+        </div>
+        <dialog id="inspection" aria-label="Expanded 3D model"></dialog>
       </div>
     </section>
 
@@ -319,9 +352,9 @@
       <div class="site-width monthly-layout">
         <div class="monthly-copy">
           <p class="eyebrow">MB Monthly Design Support</p>
-          <h2>Monthly support for the hardware you sell and the boards you’re building.</h2>
+          <h2>Keep your product line buildable</h2>
           <p class="lead-text">Reserve 10 hours each month with Michael Bradshaw. Use them to keep an existing product buildable, move a new design forward, or split the time between both.</p>
-          <p>We agree which products and parts to watch. I review your bill of materials (BOM) for availability changes, manufacturer notices and end-of-life parts. When a part is at risk, I flag the affected boards and recommend what to change before your next build.</p>
+          <p>We agree which products and parts to watch and how often to check them. I review your bill of materials (BOM) for availability changes, manufacturer notices and end-of-life parts. When a part is at risk, I flag the affected boards and recommend what to change before your next build.</p>
           <div class="monthly-use-cases">
             <div><strong>Keep the current line buildable</strong><span>I check possible replacements against the circuit and footprint, then update the BOM, Altium files and assembly notes for changes you approve.</span></div>
             <div><strong>Design the next revision</strong><span>Use the same hours for circuit design, schematics, PCB layout, embedded firmware, enclosures or test fixtures.</span></div>
@@ -340,7 +373,7 @@
             <li>Recommendations and next steps directly from Michael</li>
           </ul>
           <a class="btn btn-primary monthly-cta" href="mailto:michael@mbdesignswork.com?subject=Monthly%20Design%20Support%20Inquiry&amp;body=Hi%20Michael%2C%0A%0AI%20am%20interested%20in%20MB%20Monthly%20Design%20Support%20%28CAD%20%24750/month%20for%2010%20hours%29.%0A%0ACompany%20and%20location%3A%0A%0AProduct%20line%20or%20new%20design%3A%0A%0ACurrent%20revision%20and%20available%20files%3A%0A%0AParts%20to%20monitor%2C%20build%20issues%20or%20design%20and%20bring-up%20work%3A%0A%0ATop%20priorities%20and%20target%20timing%3A%0A%0AConfidentiality%20requirements%20before%20sharing%20files%3A%0A%0AThanks%2C">Discuss monthly support</a>
-          <p class="plan-note">Scope, availability and subscription terms are agreed before enrollment.</p>
+          <p class="plan-note"><a href="#scope">Scope</a>, availability and subscription terms are agreed before enrollment.</p>
           <div class="approved-enrollment">
             <a href="https://buy.stripe.com/3cIeVc9gJ9QPe2Te79aZi0c">Approved clients: activate subscription</a>
             <p>Use this checkout only after your scope, start date and agreement have been confirmed. CAD $750 recurs monthly.</p>
@@ -353,328 +386,11 @@
       </div>
     </section>
 
-    <section class="section catalog-section" id="catalog">
-      <div class="site-width">
-        <div class="section-heading centered">
-          <p class="eyebrow">Project catalog</p>
-          <h2>Electronics, PCB, CAD, firmware, and prototype services.</h2>
-          <p>
-            Use these capabilities for a complete project, a defined development phase or an ongoing monthly task list.
-            Send your requirements, files or current prototype to plan the next step.
-          </p>
-        </div>
-
-        <div class="catalog-grid">
-          <article class="catalog-card">
-            <span class="catalog-tag">Electronics</span>
-            <h3>Custom electronics for prototypes</h3>
-            <p>Circuits and boards for product ideas, prototypes, repairs, sensors, audio, displays, buttons, lighting, motors, wiring, and custom hardware.</p>
-            <a class="service-detail-link" href="/electronics-prototyping/">Explore electronics prototyping <span aria-hidden="true">→</span></a>
-          </article>
-
-          <article class="catalog-card">
-            <span class="catalog-tag">PCB</span>
-            <h3>Schematic and PCB design</h3>
-            <p>Altium schematic capture, PCB layout, component selection, connector planning, technical feedback, and prototype fabrication files.</p>
-            <a class="service-detail-link" href="/pcb-design/">Explore PCB design <span aria-hidden="true">→</span></a>
-          </article>
-
-          <article class="catalog-card">
-            <span class="catalog-tag">Prototype</span>
-            <h3>Breadboarding and bench debug</h3>
-            <p>Bring-up checks, power-rail measurements, signal tracing, noise troubleshooting, continuity checks, and practical debug plans.</p>
-            <a class="service-detail-link" href="/electronics-prototyping/">Explore prototype debugging <span aria-hidden="true">→</span></a>
-          </article>
-
-          <article class="catalog-card">
-            <span class="catalog-tag">Embedded</span>
-            <h3>Embedded firmware and integration</h3>
-            <p>Embedded C, peripheral configuration, sensor interfaces, motor-control logic, serial protocols, Bluetooth module integration and hardware-firmware testing.</p>
-            <a class="service-detail-link" href="/embedded-firmware/">Explore embedded firmware <span aria-hidden="true">→</span></a>
-          </article>
-
-          <article class="catalog-card">
-            <span class="catalog-tag">CAD / 3D Print</span>
-            <h3>Enclosures, fixtures and prototype parts</h3>
-            <p>Autodesk CAD, 3D-printable enclosures, brackets, clips, PCB holders, programming fixtures, test jigs, STL/STEP files, and small printed parts.</p>
-            <a class="service-detail-link" href="/cad-enclosures-fixtures/">Explore CAD and fixtures <span aria-hidden="true">→</span></a>
-          </article>
-
-          <article class="catalog-card">
-            <span class="catalog-tag">Legacy</span>
-            <h3>Reverse engineering and board recreation</h3>
-            <p>Legacy PCB recreation, board tracing, connector/wire documentation, redesign support, and practical replacement-board planning.</p>
-            <a class="service-detail-link" href="/legacy-pcb-recreation/">Explore board recreation <span aria-hidden="true">→</span></a>
-          </article>
-
-          <article class="catalog-card">
-            <span class="catalog-tag">Bench tools</span>
-            <h3>Fixtures and test adapters</h3>
-            <p>Programming fixtures, wiring aids, test adapters, sensor interfaces, and prototype boards for defined bench and development tasks.</p>
-            <a class="service-detail-link" href="/cad-enclosures-fixtures/">Explore fixture design <span aria-hidden="true">→</span></a>
-          </article>
-
-          <article class="catalog-card">
-            <span class="catalog-tag">Files</span>
-            <h3>Manufacturing and design files</h3>
-            <p>Gerbers, drill and assembly outputs, BOM preparation, component availability checks, CAD files, STEP/STL exports and documentation for your next build.</p>
-            <a class="service-detail-link" href="/pcb-design/">Explore PCB deliverables <span aria-hidden="true">→</span></a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section models-section" id="models">
-      <div class="site-width">
-        <div class="models-header">
-          <div>
-            <p class="eyebrow">Interactive 3D models</p>
-            <h2>Inspect prototype work like a CAD viewer.</h2>
-          </div>
-
-          <p>
-            Rotate, pan, and zoom each model directly in the browser. Use the view buttons
-            for ISO, top, bottom, front, back, left, and right views, or open the larger preview.
-          </p>
-        </div>
-
-        <div class="model-showcase" aria-label="Interactive 3D model gallery">
-          <button class="model-arrow model-arrow-left" type="button" data-model-prev aria-label="Previous 3D model">
-            ‹
-          </button>
-
-          <div class="model-stage">
-            <article class="model-slide is-active" id="pcb-model" data-model-slide data-model-title="PCB model">
-              <div class="model-viewer-shell">
-                <div class="model-view-toolbar" aria-label="PCB model view controls">
-                  <button type="button" class="model-view-button is-active" data-view="iso">ISO</button>
-                  <button type="button" class="model-view-button" data-view="top">Top</button>
-                  <button type="button" class="model-view-button" data-view="bottom">Bot</button>
-                  <button type="button" class="model-view-button" data-view="front">Front</button>
-                  <button type="button" class="model-view-button" data-view="back">Back</button>
-                  <button type="button" class="model-view-button" data-view="left">Left</button>
-                  <button type="button" class="model-view-button" data-view="right">Right</button>
-                  <button
-                    type="button"
-                    class="model-view-button model-full-button"
-                    data-model-open
-                    data-model-src="assets/models/pcb-board.glb?v=5"
-                    data-model-title="Bluetooth preamp / PCB development"
-                    data-model-type="PCB model"
-                    data-model-alt="Expanded 3D model of a Bluetooth preamp PCB prototype"
-                    aria-label="Open PCB model larger"
-                  >
-                    ⛶
-                  </button>
-                </div>
-
-                <model-viewer
-                  class="standard-model-viewer"
-                  src="assets/models/pcb-board.glb?v=5"
-                  alt="Interactive 3D model of a Bluetooth preamp PCB prototype"
-                  camera-controls
-                  touch-action="pan-y"
-                  interaction-prompt="none"
-                  camera-orbit="45deg 60deg 135%"
-                  camera-target="auto auto auto"
-                  field-of-view="28deg"
-                  min-field-of-view="10deg"
-                  max-field-of-view="60deg"
-                  shadow-intensity="0.55"
-                  shadow-softness="0.85"
-                  exposure="0.7"
-                  tone-mapping="neutral"
-                  environment-image="neutral"
-                ></model-viewer>
-              </div>
-
-              <div class="model-copy">
-                <span class="model-type-pill">PCB model</span>
-                <h3>Bluetooth preamp / PCB development</h3>
-                <p>
-                  Interactive board model showing component placement, PCB layout and power/audio routing.
-                </p>
-                <a href="/projects/bluetooth-preamp-pcb/" class="service-detail-link">See how the preamp PCB fits its enclosure</a>
-                <p class="model-controls-help">
-                  Left-drag to rotate. Scroll to zoom. Right-click drag, Shift-drag, or two-finger drag to pan.
-                  Use the view buttons for quick CAD-style angles.
-                </p>
-              </div>
-            </article>
-
-            <article class="model-slide" id="cad-fixture-model" data-model-slide data-model-title="Autodesk fixture">
-              <div class="model-viewer-shell">
-                <div class="model-view-toolbar" aria-label="Autodesk fixture view controls">
-                  <button type="button" class="model-view-button is-active" data-view="iso">ISO</button>
-                  <button type="button" class="model-view-button" data-view="top">Top</button>
-                  <button type="button" class="model-view-button" data-view="bottom">Bot</button>
-                  <button type="button" class="model-view-button" data-view="front">Front</button>
-                  <button type="button" class="model-view-button" data-view="back">Back</button>
-                  <button type="button" class="model-view-button" data-view="left">Left</button>
-                  <button type="button" class="model-view-button" data-view="right">Right</button>
-                  <button
-                    type="button"
-                    class="model-view-button model-full-button"
-                    data-model-open
-                    data-model-src="assets/models/autodesk-fixture.glb?v=4"
-                    data-model-title="Autodesk CAD fixture / jig example"
-                    data-model-type="CAD fixture"
-                    data-model-alt="Expanded 3D model of an Autodesk CAD fixture or jig"
-                    aria-label="Open Autodesk fixture model larger"
-                  >
-                    ⛶
-                  </button>
-                </div>
-
-                <model-viewer
-                  class="standard-model-viewer"
-                  src="assets/models/autodesk-fixture.glb?v=4"
-                  alt="Interactive 3D model of an Autodesk CAD fixture or jig"
-                  camera-controls
-                  touch-action="pan-y"
-                  interaction-prompt="none"
-                  camera-orbit="45deg 60deg 135%"
-                  camera-target="auto auto auto"
-                  field-of-view="28deg"
-                  min-field-of-view="10deg"
-                  max-field-of-view="60deg"
-                  shadow-intensity="0.55"
-                  shadow-softness="0.85"
-                  exposure="0.7"
-                  tone-mapping="neutral"
-                  environment-image="neutral"
-                ></model-viewer>
-              </div>
-
-              <div class="model-copy">
-                <span class="model-type-pill">CAD fixture</span>
-                <h3>Autodesk CAD fixture / jig example</h3>
-                <p>
-                  Example CAD work for PCB holders, test fixtures, brackets, assembly aids,
-                  and 3D-printable support parts.
-                </p>
-                <p class="model-controls-help">
-                  Use the view buttons to inspect the model from standard CAD-style angles.
-                </p>
-              </div>
-            </article>
-
-            <article class="model-slide" id="enclosure-model" data-model-slide data-model-title="Enclosure concept">
-              <div class="model-viewer-shell">
-                <div class="model-view-toolbar" aria-label="Enclosure concept view controls">
-                  <button type="button" class="model-view-button is-active" data-view="iso">ISO</button>
-                  <button type="button" class="model-view-button" data-view="top">Top</button>
-                  <button type="button" class="model-view-button" data-view="bottom">Bot</button>
-                  <button type="button" class="model-view-button" data-view="front">Front</button>
-                  <button type="button" class="model-view-button" data-view="back">Back</button>
-                  <button type="button" class="model-view-button" data-view="left">Left</button>
-                  <button type="button" class="model-view-button" data-view="right">Right</button>
-                  <button
-                    type="button"
-                    class="model-view-button model-full-button"
-                    data-model-open
-                    data-model-src="assets/models/enclosure-concept.glb?v=4"
-                    data-model-title="Enclosure / bracket concept"
-                    data-model-type="CAD concept"
-                    data-model-alt="Expanded 3D model of an enclosure or bracket concept"
-                    aria-label="Open enclosure model larger"
-                  >
-                    ⛶
-                  </button>
-                </div>
-
-                <model-viewer
-                  class="standard-model-viewer"
-                  src="assets/models/enclosure-concept.glb?v=4"
-                  alt="Interactive 3D model of an enclosure or bracket concept"
-                  camera-controls
-                  touch-action="pan-y"
-                  interaction-prompt="none"
-                  camera-orbit="45deg 60deg 135%"
-                  camera-target="auto auto auto"
-                  field-of-view="28deg"
-                  min-field-of-view="10deg"
-                  max-field-of-view="60deg"
-                  shadow-intensity="0.55"
-                  shadow-softness="0.85"
-                  exposure="0.7"
-                  tone-mapping="neutral"
-                  environment-image="neutral"
-                ></model-viewer>
-              </div>
-
-              <div class="model-copy">
-                <span class="model-type-pill">CAD concept</span>
-                <h3>Enclosure / bracket concept</h3>
-                <p>
-                  Example mechanical support work for electronic prototypes, enclosures,
-                  mounting parts, brackets, and small hardware pieces.
-                </p>
-                <p class="model-controls-help">
-                  Same CAD-style controls. Use ISO for the home view, or jump to top, bottom,
-                  front, back, left, and right.
-                </p>
-              </div>
-            </article>
-          </div>
-
-          <button class="model-arrow model-arrow-right" type="button" data-model-next aria-label="Next 3D model">
-            ›
-          </button>
-        </div>
-
-        <div class="model-dots" data-model-dots aria-label="3D model slide controls"></div>
-      </div>
-
-      <div class="model-lightbox" data-model-lightbox aria-hidden="true">
-        <button class="model-lightbox-backdrop" type="button" data-close-model aria-label="Close 3D preview"></button>
-
-        <div class="model-lightbox-content">
-          <button class="model-lightbox-close" type="button" data-close-model aria-label="Close 3D preview">
-            ×
-          </button>
-
-          <div class="model-view-toolbar model-lightbox-toolbar" aria-label="Expanded model view controls">
-            <button type="button" class="model-view-button is-active" data-expanded-view="iso">ISO</button>
-            <button type="button" class="model-view-button" data-expanded-view="top">Top</button>
-            <button type="button" class="model-view-button" data-expanded-view="bottom">Bot</button>
-            <button type="button" class="model-view-button" data-expanded-view="front">Front</button>
-            <button type="button" class="model-view-button" data-expanded-view="back">Back</button>
-            <button type="button" class="model-view-button" data-expanded-view="left">Left</button>
-            <button type="button" class="model-view-button" data-expanded-view="right">Right</button>
-          </div>
-
-          <model-viewer
-            id="expanded-model-viewer"
-            class="expanded-model-viewer standard-model-viewer"
-            camera-controls
-            touch-action="pan-y"
-            interaction-prompt="none"
-            camera-orbit="45deg 60deg 135%"
-            camera-target="auto auto auto"
-            field-of-view="28deg"
-            min-field-of-view="8deg"
-            max-field-of-view="70deg"
-            shadow-intensity="0.55"
-            shadow-softness="0.85"
-            exposure="0.7"
-            tone-mapping="neutral"
-            environment-image="neutral"
-          ></model-viewer>
-
-          <div class="expanded-model-info">
-            <span id="expanded-model-type">Interactive model</span>
-            <strong id="expanded-model-title">3D model preview</strong>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <section class="section projects-section" id="projects">
       <div class="site-width">
         <div class="section-heading centered">
-          <p class="eyebrow">Selected project work</p>
-          <h2>Selected electronics and development work.</h2>
+          <p class="eyebrow">Project experience</p>
+          <h2>From the schematic to the bench</h2>
           <p>
             Hands-on circuit development, embedded software, PCB design and tools used at the bench.
             Independent builds and ongoing client work are identified below, with their development status.
@@ -703,12 +419,12 @@
             </div>
           </article>
 
-          <aside class="project-side-card">
+          <aside class="project-side-card" aria-label="Design and test software">
             <span class="project-status soft">Selected project experience</span>
             <h3>Design and test software</h3>
             <p>Custom Python test automation, component-sourcing integrations, Altium library workflows and PCB/CAD 3D exporters support the work from bench measurements to design review.</p>
             <p class="project-note">
-              Sensitive technical and customer information remains private.
+              Client files and project details stay private.
             </p>
           </aside>
         </div>
@@ -741,22 +457,13 @@
       <div class="site-width">
         <div class="section-heading">
           <p class="eyebrow">Services &amp; rates</p>
-          <h2>Complete projects. Defined phases. Ongoing support.</h2>
+          <h2>Choose a starting point</h2>
           <p>
-            Browse the services below, then send a project inquiry. Scope, suitability, availability,
-            and pricing are confirmed before a project is accepted.
+            Start with a consultation, a design review or a specific part of your project. Each quote sets out the deliverables and checks.
           </p>
 
-          <div class="hero-buttons">
-            <a href="#contact" class="btn btn-primary">Discuss your project</a>
-            <a href="#pricing" class="btn btn-secondary">View rates</a>
-          </div>
-
           <p class="services-billing-note">
-            Once a proposal is accepted, the terms are confirmed in a short project-specific services agreement
-            before payment or technical work begins. Choose <a href="#monthly-support">monthly support</a>, a scoped service,
-            or hourly work. New clients prepay CAD $150 for the first two hours of hourly work.
-            See <a href="#pricing">Rates &amp; billing</a> for credit, top-up, and separate-cost details.
+            For new clients, a CAD $150 credit covers the first two hours of hourly work. The consultation and review have their own scope. See <a href="#pricing">rates and billing</a> and <a href="#scope">service limits</a>.
           </p>
         </div>
 
@@ -776,19 +483,20 @@
                 A scoped technical consultation to discuss an idea, circuit, board, firmware issue, CAD part, or prototype and identify the next practical step.
               </p>
 
-              <h4>Includes</h4>
-              <ul>
-                <li>A call of up to 60 minutes on Microsoft Teams, Zoom or Google Meet</li>
-                <li>Review of your idea, photos, sketches, files, symptoms, or board notes</li>
-                <li>Written summary of findings, open questions, and next steps within the agreed scope</li>
-              </ul>
+              <details>
+                <summary>What’s included</summary>
+                <ul>
+                  <li>A call of up to 60 minutes on Microsoft Teams, Zoom or Google Meet</li>
+                  <li>Review of your idea, photos, sketches, files, symptoms, or board notes</li>
+                  <li>Written summary of findings, open questions, and next steps within the agreed scope</li>
+                </ul>
+              </details>
             </div>
 
             <div class="service-action">
               <div class="native-pay-wrap">
                 <a class="btn btn-primary service-pay-btn" href="#contact">Discuss a consultation</a>
               </div>
-              <a href="#process" class="service-secondary-link">How projects start</a>
             </div>
           </article>
 
@@ -806,19 +514,20 @@
                 Electronics development from circuit planning and breadboarding through integration, bench testing and prototype revisions. Full projects are scoped in phases.
               </p>
 
-              <h4>Good for</h4>
-              <ul>
-                <li>Consumer product circuits, lighting, audio, sensors, toys, and motor-control prototypes</li>
-                <li>Circuit planning, component selection and development from breadboard to prototype</li>
-                <li>Bench measurements, wiring checks, revision planning, and prototype improvements</li>
-              </ul>
+              <details>
+                <summary>When to use this service</summary>
+                <ul>
+                  <li>Consumer product circuits, lighting, audio, sensors, toys, and motor-control prototypes</li>
+                  <li>Circuit planning, component selection and development from breadboard to prototype</li>
+                  <li>Bench measurements, wiring checks, revision planning, and prototype improvements</li>
+                </ul>
+              </details>
             </div>
 
             <div class="service-action">
               <div class="native-pay-wrap">
                 <a class="btn btn-primary service-pay-btn" href="#contact">Discuss electronics support</a>
               </div>
-              <a href="#process" class="service-secondary-link">How projects start</a>
             </div>
           </article>
 
@@ -836,19 +545,20 @@
                 Circuit architecture, Altium schematic design, component selection and interface planning for a new board or a revision of an existing design.
               </p>
 
-              <h4>Can include</h4>
-              <ul>
-                <li>Altium schematic capture, circuit block planning, and component selection</li>
-                <li>Power, signal, connector, sensor, audio, and control-circuit planning</li>
-                <li>Documented interfaces and design decisions for the PCB layout and prototype build</li>
-              </ul>
+              <details>
+                <summary>What we can cover</summary>
+                <ul>
+                  <li>Altium schematic capture, circuit block planning, and component selection</li>
+                  <li>Power, signal, connector, sensor, audio, and control-circuit planning</li>
+                  <li>Documented interfaces and design decisions for the PCB layout and prototype build</li>
+                </ul>
+              </details>
             </div>
 
             <div class="service-action">
               <div class="native-pay-wrap">
                 <a class="btn btn-primary service-pay-btn" href="#contact">Discuss schematic design</a>
               </div>
-              <a href="#process" class="service-secondary-link">How projects start</a>
             </div>
           </article>
 
@@ -866,19 +576,20 @@
                 Altium PCB design from footprints and placement through routing, design-rule checks and fabrication outputs. Complete boards and layout revisions are scoped to your requirements.
               </p>
 
-              <h4>Can include</h4>
-              <ul>
-                <li>PCB placement and routing, footprint verification, stack-up planning and board organization</li>
-                <li>Connector placement, mounting holes, board outline, design-rule checks and Gerber generation</li>
-                <li>Prototype fabrication and assembly files within the agreed scope</li>
-              </ul>
+              <details>
+                <summary>What we can cover</summary>
+                <ul>
+                  <li>PCB placement and routing, footprint verification, stack-up planning and board organization</li>
+                  <li>Connector placement, mounting holes, board outline, design-rule checks and Gerber generation</li>
+                  <li>Prototype fabrication and assembly files within the agreed scope</li>
+                </ul>
+              </details>
             </div>
 
             <div class="service-action">
               <div class="native-pay-wrap">
                 <a class="btn btn-primary service-pay-btn" href="#contact">Discuss PCB design</a>
               </div>
-              <a href="#process" class="service-secondary-link">How projects start</a>
             </div>
           </article>
 
@@ -896,19 +607,20 @@
                 A scoped initial review of schematic, layout, BOM, or prototype details, with technical feedback for the next revision. Review limits are agreed before payment.
               </p>
 
-              <h4>Can include</h4>
-              <ul>
-                <li>Power rails, grounding, routing, footprints, connectors, and component choices</li>
-                <li>Manufacturing-file review, layout notes, and practical board feedback</li>
-                <li>Written findings, suggested corrections, and items requiring further verification</li>
-              </ul>
+              <details>
+                <summary>What we can cover</summary>
+                <ul>
+                  <li>Power rails, grounding, routing, footprints, connectors, and component choices</li>
+                  <li>Manufacturing-file review, layout notes, and practical board feedback</li>
+                  <li>Written findings, suggested corrections, and items requiring further verification</li>
+                </ul>
+              </details>
             </div>
 
             <div class="service-action">
               <div class="native-pay-wrap">
                 <a class="btn btn-primary service-pay-btn" href="#contact">Discuss a PCB review</a>
               </div>
-              <a href="#process" class="service-secondary-link">How projects start</a>
             </div>
           </article>
 
@@ -926,19 +638,20 @@
                 Hands-on board bring-up and troubleshooting for power problems, noise, wiring, signal integrity concerns and hardware-firmware faults.
               </p>
 
-              <h4>Can include</h4>
-              <ul>
-                <li>Power checks, signal tracing, continuity checks, noise checks, and measurement notes</li>
-                <li>Fault isolation and bring-up testing for circuits, breadboards and prototypes</li>
-                <li>Debug plan with likely causes, next tests, and revision recommendations</li>
-              </ul>
+              <details>
+                <summary>What we can cover</summary>
+                <ul>
+                  <li>Power checks, signal tracing, continuity checks, noise checks, and measurement notes</li>
+                  <li>Fault isolation and bring-up testing for circuits, breadboards and prototypes</li>
+                  <li>Debug plan with likely causes, next tests, and revision recommendations</li>
+                </ul>
+              </details>
             </div>
 
             <div class="service-action">
               <div class="native-pay-wrap">
                 <a class="btn btn-primary service-pay-btn" href="#contact">Discuss debug support</a>
               </div>
-              <a href="#process" class="service-secondary-link">How projects start</a>
             </div>
           </article>
 
@@ -956,19 +669,20 @@
                 Autodesk CAD for enclosures, brackets, PCB holders, programming fixtures and test jigs, with STEP/STL deliverables and prototype fit checks.
               </p>
 
-              <h4>Can include</h4>
-              <ul>
-                <li>Enclosure, bracket, fixture, PCB holder, clip and support-part design</li>
-                <li>STEP/STL export for 3D printing, outside fabrication, or prototype fitting</li>
-                <li>Prototype printing, fit-check planning and material/print-time estimates</li>
-              </ul>
+              <details>
+                <summary>What we can cover</summary>
+                <ul>
+                  <li>Enclosure, bracket, fixture, PCB holder, clip and support-part design</li>
+                  <li>STEP/STL export for 3D printing, outside fabrication, or prototype fitting</li>
+                  <li>Prototype printing, fit-check planning and material/print-time estimates</li>
+                </ul>
+              </details>
             </div>
 
             <div class="service-action">
               <div class="native-pay-wrap">
                 <a class="btn btn-primary service-pay-btn" href="#contact">Discuss CAD / 3D work</a>
               </div>
-              <a href="#process" class="service-secondary-link">How projects start</a>
             </div>
           </article>
 
@@ -983,22 +697,23 @@
               </div>
 
               <p class="service-summary">
-                Embedded C development, microcontroller bring-up, peripheral configuration, sensor interfaces, serial communication and motor-control logic, tested with the target hardware.
+                Embedded C development, microcontroller bring-up, peripheral configuration, sensor interfaces, serial communication and prototype motor control outside safety-critical applications, checked on the target hardware.
               </p>
 
-              <h4>Can include</h4>
-              <ul>
-                <li>Microcontroller peripherals, timers, control logic and bench verification</li>
-                <li>BLE/Bluetooth checks, serial communication, sensor testing, and hardware-firmware troubleshooting</li>
-                <li>Python interfaces and test automation for development and bench workflows</li>
-              </ul>
+              <details>
+                <summary>What we can cover</summary>
+                <ul>
+                  <li>Microcontroller peripherals, timers, control logic and bench verification</li>
+                  <li>BLE/Bluetooth checks, serial communication, sensor testing, and hardware-firmware troubleshooting</li>
+                  <li>Python interfaces and test automation for development and bench workflows</li>
+                </ul>
+              </details>
             </div>
 
             <div class="service-action">
               <div class="native-pay-wrap">
                 <a class="btn btn-primary service-pay-btn" href="#contact">Discuss firmware support</a>
               </div>
-              <a href="#process" class="service-secondary-link">How projects start</a>
             </div>
           </article>
 
@@ -1009,177 +724,30 @@
                   <p class="service-tag">Legacy boards</p>
                   <p class="service-start">CAD $150<span class="credit-label">Initial 2-hour credit</span></p>
                 </div>
-                <h3>Legacy Board / Circuit Recreation</h3>
+                <h3>Legacy board recreation</h3>
               </div>
 
               <p class="service-summary">
                 Trace and document legacy hardware, recreate schematic and PCB files, assess component alternatives and plan a replacement or updated board.
               </p>
 
-              <h4>Can include</h4>
-              <ul>
-                <li>Tracing boards, connectors, wiring and functional circuit blocks</li>
-                <li>Recreating practical schematic/PCB files from older boards or assemblies</li>
-                <li>Replacement-board planning, BOM checks, documentation and build instructions</li>
-              </ul>
+              <details>
+                <summary>What we can cover</summary>
+                <ul>
+                  <li>Tracing boards, connectors, wiring and functional circuit blocks</li>
+                  <li>Recreating practical schematic/PCB files from older boards or assemblies</li>
+                  <li>Replacement-board planning, BOM checks, documentation and build instructions</li>
+                </ul>
+              </details>
             </div>
 
             <div class="service-action">
               <div class="native-pay-wrap">
                 <a class="btn btn-primary service-pay-btn" href="#contact">Discuss board recreation</a>
               </div>
-              <a href="#process" class="service-secondary-link">How projects start</a>
             </div>
           </article>
 
-        </div>
-      </div>
-    </section>
-
-    <section class="section process-section" id="process">
-      <div class="site-width">
-        <div class="section-heading centered">
-          <p class="eyebrow">How it works</p>
-          <h2>A clear process for each prototype stage.</h2>
-          <p>
-            You can start with a rough idea, an old board, a breadboard circuit, or a half-working prototype.
-            The first goal is to understand the problem, pick the right technical path, and avoid wasted build time.
-          </p>
-        </div>
-
-        <div class="process-grid">
-          <div class="process-card">
-            <span>01</span>
-            <h3>Send the details</h3>
-            <p>
-              Describe the intended use, what you need, your available files, budget, and target timing.
-              Mention any confidentiality requirements before sharing sensitive files.
-            </p>
-          </div>
-
-          <div class="process-card">
-            <span>02</span>
-            <h3>Agree the scope and terms</h3>
-            <p>
-              Confirm deliverables, testing limits, exclusions, price, and schedule. After proposal acceptance,
-              agree a short services agreement before payment or work begins.
-            </p>
-          </div>
-
-          <div class="process-card">
-            <span>03</span>
-            <h3>Approve and fund the work</h3>
-            <p>
-              Receive the payment link for the agreed service, hourly credit or monthly subscription. Work starts on the agreed schedule;
-              additional hours, scope changes, and outside costs require approval.
-            </p>
-          </div>
-
-          <div class="process-card">
-            <span>04</span>
-            <h3>Review the deliverables</h3>
-            <p>
-              Receive the agreed files, models, or technical notes, with completed checks, known limitations,
-              and any further testing or revisions identified for the next stage. Monthly clients also receive
-              an hours and progress summary to plan the next priorities.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section partner-section" id="manufacturing-partners">
-      <div class="site-width partner-card">
-        <div>
-          <p class="eyebrow">For assembly shops &amp; product teams</p>
-          <h2>Help customers get their next board ready to build.</h2>
-          <p>When a project needs design work before fabrication or assembly, MB Designs Work can help with schematic and PCB revisions, BOM cleanup, component alternatives, manufacturing files, fixtures and prototype troubleshooting.</p>
-          <p>Discuss a customer referral or recurring overflow work. Responsibilities, deliverables and communication are agreed for each engagement.</p>
-        </div>
-        <a class="btn btn-primary" href="mailto:michael@mbdesignswork.com?subject=Design%20Referral%20or%20Overflow%20Support">Discuss a referral</a>
-      </div>
-    </section>
-
-    <section class="section dark-section scope-section" id="scope" aria-labelledby="scope-heading">
-      <div class="site-width">
-        <header class="scope-header">
-          <p class="eyebrow">Capabilities &amp; service limits</p>
-          <h2 id="scope-heading">Clear scope, defined deliverables and documented testing.</h2>
-          <p>
-            MB Designs Work supports electronics and prototype projects across the build path:
-            product circuits, PCB prototypes, sensor boards, motor/control hardware, Bluetooth/IoT modules,
-            embedded firmware, test fixtures, enclosures, CAD parts, 3D printed parts, repairs, and board recreation.
-          </p>
-        </header>
-        <div class="scope-examples" aria-labelledby="scope-examples-heading">
-          <h3 id="scope-examples-heading">Project examples</h3>
-          <ul>
-            <li>Consumer and product electronics</li>
-            <li>Custom circuit and PCB projects</li>
-            <li>Sensor, audio, lighting, display, and motor hardware</li>
-            <li>Bluetooth, IoT, and embedded prototype hardware</li>
-            <li>PCB review, debug and embedded firmware</li>
-            <li>CAD, enclosures, fixtures, and 3D printed parts</li>
-          </ul>
-        </div>
-        <div class="scope-grid">
-          <article class="scope-card">
-            <h3>Project fit and testing</h3>
-            <p>
-            Each project is assessed for its intended use, technical requirements, consequences of failure,
-            testing needs and available resources. Deliverables, exclusions, testing and scheduling are agreed
-            before acceptance. These limits apply to both project work and monthly support.
-          </p>
-            <details class="scope-details"><summary>What prototype testing establishes</summary><div class="scope-details-body"><p>
-            Bench results apply to the documented board revision, functions, test conditions and samples.
-            Passing those checks is not certification, a complete safety assessment or a guarantee of performance
-            under every operating condition.
-          </p></div></details>
-          </article>
-          <article class="scope-card">
-            <h3>Established ICs, reference designs and modules</h3>
-            <p>
-            Battery charging, power conversion, mains-module integration and other electronics work can
-            use established ICs, manufacturer reference designs and appropriately certified or recognized
-            modules. Projects are assessed case by case, based on their complexity, operating conditions
-            and available testing.
-          </p>
-            <details class="scope-details"><summary>Integration requirements</summary><div class="scope-details-body"><p>
-            Design and integration follow the selected components' datasheets, application guidance,
-            layout requirements and applicable conditions of acceptability. The surrounding circuit,
-            protection, wiring, enclosure and thermal design still need to suit the application.
-            A component's protection features or approval mark do not certify the complete product.
-          </p></div></details>
-          </article>
-          <article class="scope-card">
-            <h3>Work outside the service scope</h3>
-            <p>
-            Services do not include professional engineering seals, product certification, regulatory approval,
-            or independent safety sign-offs. Flight-critical, life-support, and safety-critical vehicle-control
-            work is outside the current service scope.
-          </p>
-            <p>
-            Independent safety audits, complete-product safety approval and commercial-release sign-off
-            are not offered. Work requiring specialist capabilities, testing or regulated sign-off beyond
-            the agreed service is referred out or declined.
-          </p>
-          </article>
-          <article class="scope-card">
-            <h3>Client review, certification and release</h3>
-            <p>
-            Clients arrange the qualified professionals, testing laboratories or certification bodies
-            required for their product and intended markets. Final product approval, required certification
-            and release to production or public use are the client's responsibility. Any legally required
-            professional supervision or authorization for the design work must be in place before that work begins.
-          </p>
-            <details class="scope-details"><summary>MB’s design and testing responsibilities</summary><div class="scope-details-body"><p>
-            MB Designs Work is responsible for performing its agreed design and prototype tasks with reasonable
-            care and documenting the agreed checks, assumptions and known limitations. Manufacturing files
-            and successful bench tests are not a complete-product safety or release approval.
-            Production firmware validation, full-system verification and ongoing production quality assurance
-            are not included in standard prototype support.
-          </p></div></details>
-          </article>
         </div>
       </div>
     </section>
@@ -1188,7 +756,7 @@
       <div class="site-width">
         <header class="pricing-heading">
           <p class="eyebrow">Rates &amp; billing</p>
-          <h2 id="pricing-heading">Choose how we work together.</h2>
+          <h2 id="pricing-heading">Hourly and monthly rates</h2>
           <p>Monthly support covers product upkeep, new design and prototype bring-up. Prepaid hourly support is available for individual projects. All prices in Canadian dollars (CAD).</p>
         </header>
 
@@ -1234,7 +802,7 @@
                   <h4>Continuing the work</h4>
                   <p>Work pauses when the available credit is used. Further work requires approval and prepayment of a minimum 2-hour top-up at the agreed rate. Scope changes and additional costs are confirmed before they are incurred.</p>
                   <h4>When the project finishes</h4>
-                  <p>For hourly work, the credit policy is confirmed in the project agreement before payment: when a project finishes, unused credit of 2 hours or less stays on file for future work; more than 2 unused hours can be refunded on request or retained as credit. This policy is subject to any refund or cancellation rights required by applicable law.</p>
+                  <p>For hourly work, the credit policy is confirmed in the project agreement before payment: when a project finishes, unused credit of 2 hours or less stays on file for future work. More than 2 unused hours can be refunded on request or retained as credit. This policy is subject to any refund or cancellation rights required by applicable law.</p>
                 </div>
               </details>
             </div>
@@ -1245,23 +813,152 @@
         <aside class="billing-notes" aria-label="Costs and existing-client billing">
           <div>
             <h3>Materials &amp; outside costs</h3>
-            <p>Pricing covers design and support labor only. Components, PCB manufacturing, 3D print material, print time, outside fabrication, shipping, specialty modules, and replacement parts are separate unless clearly included in a written quote.</p>
+            <p>Pricing covers design and support labour only. Components, PCB manufacturing, 3D print material, print time, outside fabrication, shipping, specialty modules, and replacement parts are separate unless clearly included in a written quote.</p>
           </div>
           <div>
             <h3>Existing clients</h3>
-            <p>Your individually agreed hourly rate continues to apply unless we explicitly agree to a new rate together. Use the payment link supplied for your approved scope or invoice. <a href="#contact">Get in touch</a> if you need the appropriate link resent.</p>
+            <p>Your individually agreed hourly rate continues to apply unless we explicitly agree to a new rate in writing. Use the payment link supplied for your approved scope or invoice. <a href="#contact">Get in touch</a> if you need the appropriate link resent.</p>
           </div>
         </aside>
       </div>
     </section>
 
+    <section class="section process-section" id="process">
+      <div class="site-width">
+        <div class="section-heading centered">
+          <p class="eyebrow">How it works</p>
+          <h2>How a project starts</h2>
+          <p>
+            You can start with a rough idea, an old board, a breadboard circuit, or a half-working prototype.
+            The first goal is to understand the problem, pick the right technical path, and avoid wasted build time.
+          </p>
+        </div>
+
+        <div class="process-grid">
+          <div class="process-card">
+            <span>01</span>
+            <h3>Describe the project</h3>
+            <p>
+              Describe the intended use, what you need, your available files, budget, and target timing.
+              Keep this first message non-confidential. Describe what you have without sending files.
+            </p>
+          </div>
+
+          <div class="process-card">
+            <span>02</span>
+            <h3>Agree the scope and terms</h3>
+            <p>
+              Confirm deliverables, testing limits, exclusions, price and schedule. Both parties sign the services agreement before files are shared, payment is requested or work begins.
+            </p>
+          </div>
+
+          <div class="process-card">
+            <span>03</span>
+            <h3>Approve and fund the work</h3>
+            <p>
+              Receive the payment link for the agreed service, hourly credit or monthly subscription. Work starts on the agreed schedule.
+              Additional hours, scope changes, and outside costs require approval.
+            </p>
+          </div>
+
+          <div class="process-card">
+            <span>04</span>
+            <h3>Review the deliverables</h3>
+            <p>
+              Receive the agreed files, models, or technical notes, with completed checks, known limitations,
+              and any further testing or revisions identified for the next stage. Monthly clients also receive
+              an hours and progress summary to plan the next priorities.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section partner-section" id="manufacturing-partners">
+      <div class="site-width partner-card">
+        <div>
+          <p class="eyebrow">For assembly shops &amp; product teams</p>
+          <h2>Help customers get their next board ready to build.</h2>
+          <p>When a project needs design work before fabrication or assembly, MB Designs Work can help with schematic and PCB revisions, BOM cleanup, component alternatives, manufacturing files, fixtures and prototype troubleshooting.</p>
+          <p>Discuss a customer referral or recurring overflow work. Responsibilities, deliverables and communication are agreed for each engagement.</p>
+        </div>
+        <a class="btn btn-primary" href="mailto:michael@mbdesignswork.com?subject=Design%20Referral%20or%20Overflow%20Support">Discuss a referral</a>
+      </div>
+    </section>
+
+    <section class="section dark-section scope-section" id="scope" aria-labelledby="scope-heading">
+      <div class="site-width">
+        <header class="scope-header">
+          <p class="eyebrow">Capabilities &amp; service limits</p>
+          <h2 id="scope-heading">What the work covers</h2>
+          <p>MB Designs Work provides electronics design and prototype support. We don’t offer regulated professional engineering services. If a task requires them, we decline it or pause that part of the work so you can engage an authorized provider.</p>
+        </header>
+
+        <div class="scope-grid">
+          <article class="scope-card">
+            <h3>Project fit and testing</h3>
+            <p>
+            Each project is assessed for its intended use, technical requirements, consequences of failure,
+            testing needs and available resources. Deliverables, exclusions, testing and scheduling are agreed
+            before acceptance. These limits apply to both project work and monthly support.
+          </p>
+            <details class="scope-details"><summary>What prototype testing establishes</summary><div class="scope-details-body"><p>
+            Bench results apply to the documented board revision, functions, test conditions and samples.
+            Passing those checks is not certification, a complete safety assessment or a guarantee of performance
+            under every operating condition.
+          </p></div></details>
+          </article>
+          <article class="scope-card">
+            <h3>Power and module integration</h3>
+            <p>
+            For battery charging and power conversion prototypes, I review the operating conditions and available test equipment before accepting work. Mains-related requests are limited to suitable pre-certified modules within their documented conditions of use.
+          </p>
+            <details class="scope-details"><summary>Integration requirements</summary><div class="scope-details-body"><p>
+            Design and integration follow the selected components' datasheets, application guidance,
+            layout requirements and applicable conditions of acceptability. The surrounding circuit,
+            protection, wiring, enclosure and thermal design still need to suit the application.
+            A component approval does not certify the finished product.
+          </p></div></details>
+          </article>
+          <article class="scope-card">
+            <h3>Work outside the service scope</h3>
+            <p>
+            Services exclude P.Eng. reviews and seals, product certification, regulatory approval,
+            or independent safety sign-offs. Flight-critical, life-support, and safety-critical vehicle-control
+            work is outside the current service scope.
+          </p>
+            <p>
+            Independent safety audits, complete-product safety approval and commercial-release sign-off
+            are not offered. Work requiring specialist capabilities, testing or regulated sign-off beyond
+            the agreed service is referred out or declined.
+          </p>
+          </article>
+          <article class="scope-card">
+            <h3>Client review, certification and release</h3>
+            <p>
+            Clients arrange the qualified professionals, testing laboratories or certification bodies
+            required for their product and intended markets. Final product approval, required certification
+            and release to production or public use are the client's responsibility. Any legally required
+            professional supervision or authorization for the design work must be in place before that work begins.
+          </p>
+            <details class="scope-details"><summary>MB’s design and testing responsibilities</summary><div class="scope-details-body"><p>
+            MB Designs Work is responsible for performing its agreed design and prototype tasks with reasonable
+            care and documenting the agreed checks, assumptions and known limitations. Manufacturing files
+            and successful bench tests are not a complete-product safety or release approval.
+            Production firmware validation, full-system verification and ongoing production quality assurance
+            are not included in standard prototype support.
+          </p></div></details>
+          </article>
+        </div>
+      </div>
+    </section>
 
     <section class="section about-section" id="about">
       <div class="site-width">
         <div class="about-card">
           <div class="about-copy">
             <p class="eyebrow" id="founder">About Michael Bradshaw</p>
-            <h2>Design, build and test experience across electronics and manufacturing.</h2>
+            <h2>Work directly with the designer</h2>
 
             <p class="lead-text">
               I’m Michael Bradshaw, the person behind MB Designs Work. I’ve studied
@@ -1277,7 +974,7 @@
             </p>
 
             <p>
-              Based in Ontario, Canada, I work with clients worldwide. You work directly with
+              Based in Hamilton, Ontario, Canada, I work with clients worldwide. You work directly with
               the person designing and testing your hardware, with an agreed scope and schedule for each engagement.
             </p>
           </div>
@@ -1289,11 +986,11 @@
                 href="#pcb-render-lightbox"
                 aria-label="Zoom PCB render"
               >
-                ⛶
+                <svg width="20" height="20" aria-hidden="true"><use href="/assets/icons.svg#Maximize2"></use></svg>
               </a>
 
               <img
-                src="assets/pcb-render.png?v=1"
+                loading="lazy" src="/assets/pcb-render.png?v=1"
                 alt="Altium 3D render of a Bluetooth preamp PCB prototype"
               />
 
@@ -1310,7 +1007,7 @@
                 <a href="#about" class="lightbox-close" aria-label="Close image preview">×</a>
 
                 <img
-                  src="assets/pcb-render.png?v=1"
+                  loading="lazy" src="/assets/pcb-render.png?v=1"
                   alt="Expanded Altium 3D render of a Bluetooth preamp PCB prototype"
                 />
 
@@ -1327,44 +1024,6 @@
             </div>
           </div>
         </div>
-
-        <div class="trust-grid">
-          <div class="trust-card">
-            <span>01</span>
-            <h3>PCB and schematic work</h3>
-            <p>Altium schematic capture, PCB layout, board review, component selection, and practical board bring-up support.</p>
-          </div>
-
-          <div class="trust-card">
-            <span>02</span>
-            <h3>Hands-on debugging</h3>
-            <p>Power checks, signal tracing, soldering, rework, measurements, noise reduction, and prototype troubleshooting.</p>
-          </div>
-
-          <div class="trust-card">
-            <span>03</span>
-            <h3>CAD and 3D printing</h3>
-            <p>Autodesk CAD, 3D printed jigs, enclosures, brackets, PCB holders, test fixtures, and small support parts.</p>
-          </div>
-
-          <div class="trust-card">
-            <span>04</span>
-            <h3>Reverse engineering support</h3>
-            <p>Legacy board tracing, schematic and PCB recreation, wiring documentation and replacement-board planning.</p>
-          </div>
-
-          <div class="trust-card">
-            <span>05</span>
-            <h3>Embedded firmware &amp; test tools</h3>
-            <p>Embedded C, microcontroller peripherals, sensor interfaces, serial communication, Bluetooth module integration and Python test automation.</p>
-          </div>
-
-          <div class="trust-card">
-            <span>06</span>
-            <h3>Clear deliverables</h3>
-            <p>Agreed outputs can include schematic and PCB source files, manufacturing files, firmware, CAD models, test notes and next-revision recommendations.</p>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -1372,7 +1031,7 @@
       <div class="site-width faq-layout">
         <div class="faq-heading">
           <p class="eyebrow">FAQ</p>
-          <h2>Common questions before starting.</h2>
+          <h2>Before you start</h2>
           <p>
             Monthly support, project scope, pricing and where we can work together.
           </p>
@@ -1408,8 +1067,8 @@
             <summary>What kinds of projects do you take on?</summary>
             <p>
               Projects include consumer electronics, product prototypes, toy circuits, custom boards, sensor circuits,
-              audio circuits, Bluetooth/IoT prototypes, motor-control hardware, breadboard-to-PCB work, PCB reviews,
-              embedded firmware, reverse engineering, test fixtures, enclosures, brackets, and 3D printed support parts.
+              audio circuits, Bluetooth/IoT prototypes, non-safety-critical motor prototypes, breadboard-to-PCB work, PCB reviews,
+              embedded firmware, legacy board recreation, test fixtures, enclosures, brackets, and 3D printed support parts.
             </p>
           </details>
 
@@ -1435,9 +1094,9 @@
             <summary>Do you do firmware and Bluetooth?</summary>
             <p>
               Yes. Work includes embedded C, microcontroller peripherals, sensor interfaces, serial communication,
-              motor-control logic, Bluetooth module integration and hardware testing. Python tools can support test automation
+              prototype motor control, Bluetooth module integration and hardware testing. Python tools can support test automation
               and device interfaces. Development and bench testing are scoped to the application.
-              Production-release validation and ongoing maintenance are not included unless separately agreed.
+              Prototype work excludes production release approval. Ongoing maintenance requires a separate agreement.
             </p>
           </details>
 
@@ -1451,9 +1110,9 @@
           </details>
 
           <details>
-            <summary>Can you reverse engineer an old board or circuit?</summary>
+            <summary>Can you recreate an old board or circuit?</summary>
             <p>
-              Yes. Work can include tracing connections, documenting wiring, identifying parts where possible, recreating schematics/PCBs, and planning a replacement or updated revision.
+              Yes, if you have the right to share and reproduce the design. Work can include tracing connections, documenting wiring, identifying parts where possible, recreating schematics/PCBs, and planning a replacement or updated revision.
             </p>
           </details>
 
@@ -1482,7 +1141,7 @@
             <p>
               Start with the intended use, project goal, available information, budget, target timing,
               and the output you need. Include known power requirements and testing needs where relevant.
-              Mention confidentiality requirements before sending sensitive design files.
+              Describe the files you have. Wait until both parties have signed the agreement before sending them.
             </p>
           </details>
         </div>
@@ -1497,7 +1156,7 @@
           <p>
             Tell me about your product, current stage and next priorities. Mention whether you need a one-time
             project or ongoing monthly support, plus your location and target timing. For an in-person visit, include your city and what you’d like to review at your site. Longer-distance travel is arranged case by case.
-            Start with non-confidential details and mention any confidentiality requirements before sharing sensitive files.
+            Send a non-confidential overview only. Hold files and hardware until we’ve both signed the agreement and confirmed what you have permission to share.
           </p>
 
           <p>
@@ -1530,7 +1189,7 @@
         </div>
       </div>
     </section>
-    </main>
+  </main>
 
   <footer class="site-footer">
     <nav class="site-width service-page-links" aria-label="Explore services">
@@ -1547,289 +1206,5 @@
       </p>
     </div>
   </footer>
-  <script>
-    const VIEW_PRESETS = {
-      iso: {
-        label: "ISO",
-        orbit: "45deg 60deg 135%",
-        fieldOfView: "28deg"
-      },
-      top: {
-        label: "Top",
-        orbit: "0deg 0deg 135%",
-        fieldOfView: "28deg"
-      },
-      bottom: {
-        label: "Bottom",
-        orbit: "0deg 180deg 135%",
-        fieldOfView: "28deg"
-      },
-      front: {
-        label: "Front",
-        orbit: "0deg 90deg 135%",
-        fieldOfView: "28deg"
-      },
-      back: {
-        label: "Back",
-        orbit: "180deg 90deg 135%",
-        fieldOfView: "28deg"
-      },
-      left: {
-        label: "Left",
-        orbit: "-90deg 90deg 135%",
-        fieldOfView: "28deg"
-      },
-      right: {
-        label: "Right",
-        orbit: "90deg 90deg 135%",
-        fieldOfView: "28deg"
-      }
-    };
-
-    const modelSlides = Array.from(document.querySelectorAll("[data-model-slide]"));
-    const modelDotsContainer = document.querySelector("[data-model-dots]");
-    const modelPrevButton = document.querySelector("[data-model-prev]");
-    const modelNextButton = document.querySelector("[data-model-next]");
-
-    let activeModelIndex = 0;
-    let expandedActiveView = "iso";
-
-    function applyViewerPreset(viewer, presetName) {
-      if (!viewer || !VIEW_PRESETS[presetName]) return;
-
-      const preset = VIEW_PRESETS[presetName];
-      viewer.setAttribute("camera-orbit", preset.orbit);
-      viewer.setAttribute("field-of-view", preset.fieldOfView);
-      viewer.setAttribute("camera-target", "auto auto auto");
-
-      if (typeof viewer.jumpCameraToGoal === "function") {
-        viewer.jumpCameraToGoal();
-      }
-    }
-
-    function setActiveViewButton(buttons, activeView) {
-      buttons.forEach((button) => {
-        const buttonView = button.dataset.view || button.dataset.expandedView;
-        button.classList.toggle("is-active", buttonView === activeView);
-        button.setAttribute("aria-pressed", buttonView === activeView ? "true" : "false");
-      });
-    }
-
-    function showModelSlide(index) {
-      if (!modelSlides.length) return;
-
-      activeModelIndex = (index + modelSlides.length) % modelSlides.length;
-
-      modelSlides.forEach((slide, slideIndex) => {
-        const isActive = slideIndex === activeModelIndex;
-        slide.classList.toggle("is-active", isActive);
-        slide.setAttribute("aria-hidden", isActive ? "false" : "true");
-
-        if (isActive) {
-          const viewer = slide.querySelector("model-viewer");
-          applyViewerPreset(viewer, "iso");
-          setActiveViewButton(Array.from(slide.querySelectorAll("[data-view]")), "iso");
-        }
-      });
-
-      document.querySelectorAll("[data-model-dot]").forEach((dot, dotIndex) => {
-        const isActive = dotIndex === activeModelIndex;
-        dot.classList.toggle("is-active", isActive);
-        dot.setAttribute("aria-current", isActive ? "true" : "false");
-      });
-    }
-
-    if (modelDotsContainer) {
-      modelSlides.forEach((slide, index) => {
-        const dot = document.createElement("button");
-        dot.type = "button";
-        dot.className = "model-dot";
-        dot.setAttribute("data-model-dot", "");
-        dot.setAttribute("aria-label", "Show " + (slide.dataset.modelTitle || "model " + (index + 1)));
-
-        dot.addEventListener("click", () => {
-          showModelSlide(index);
-        });
-
-        modelDotsContainer.appendChild(dot);
-      });
-    }
-
-    if (modelPrevButton) {
-      modelPrevButton.addEventListener("click", () => {
-        showModelSlide(activeModelIndex - 1);
-      });
-    }
-
-    if (modelNextButton) {
-      modelNextButton.addEventListener("click", () => {
-        showModelSlide(activeModelIndex + 1);
-      });
-    }
-
-    document.querySelectorAll(".model-viewer-shell").forEach((shell) => {
-      const viewer = shell.querySelector("model-viewer");
-      const viewButtons = Array.from(shell.querySelectorAll("[data-view]"));
-
-      viewButtons.forEach((button) => {
-        button.setAttribute("aria-pressed", button.classList.contains("is-active") ? "true" : "false");
-
-        button.addEventListener("click", () => {
-          const view = button.dataset.view;
-          applyViewerPreset(viewer, view);
-          setActiveViewButton(viewButtons, view);
-        });
-      });
-    });
-
-
-
-    function attachModelLoadingOverlay(viewer) {
-      if (!viewer) return;
-
-      const host = viewer.closest(".model-viewer-shell") || viewer.closest(".model-lightbox-content") || viewer.parentElement;
-      if (!host) return;
-
-      let overlay = host.querySelector(".model-loading-overlay");
-      if (!overlay) {
-        overlay = document.createElement("div");
-        overlay.className = "model-loading-overlay";
-        overlay.setAttribute("aria-hidden", "true");
-        overlay.innerHTML = '<div class="model-loading-label">Loading 3D model</div><div class="model-loading-track"><span></span></div>';
-        host.appendChild(overlay);
-      }
-
-      const label = overlay.querySelector(".model-loading-label");
-      const bar = overlay.querySelector(".model-loading-track span");
-
-      function showLoading(progress) {
-        const percent = Math.max(5, Math.min(100, Math.round((progress || 0) * 100)));
-        host.classList.add("is-model-loading");
-        host.classList.remove("has-model-error");
-        if (bar) bar.style.width = percent + "%";
-        if (label) label.textContent = "Loading 3D model " + percent + "%";
-      }
-
-      function finishLoading() {
-        if (bar) bar.style.width = "100%";
-        if (label) label.textContent = "3D model ready";
-        window.setTimeout(() => {
-          host.classList.remove("is-model-loading");
-          host.classList.remove("has-model-error");
-        }, 350);
-      }
-
-      viewer.addEventListener("progress", (event) => {
-        const progress = event.detail && typeof event.detail.totalProgress === "number" ? event.detail.totalProgress : 0;
-        if (progress < 1) {
-          showLoading(progress);
-        } else {
-          finishLoading();
-        }
-      });
-
-      viewer.addEventListener("load", finishLoading);
-
-      viewer.addEventListener("error", () => {
-        host.classList.add("is-model-loading", "has-model-error");
-        if (bar) bar.style.width = "100%";
-        if (label) label.textContent = "3D model could not load";
-      });
-    }
-
-    document.querySelectorAll("model-viewer.standard-model-viewer").forEach(attachModelLoadingOverlay);
-
-    function showLinkedModel() {
-      const index = modelSlides.findIndex(slide => "#" + slide.id === window.location.hash);
-      if (index < 0) return;
-      showModelSlide(index);
-      modelSlides[index].scrollIntoView({ block: "start" });
-    }
-
-    showModelSlide(0);
-    showLinkedModel();
-    window.addEventListener("hashchange", showLinkedModel);
-
-    const modelLightbox = document.querySelector("[data-model-lightbox]");
-    const expandedModelViewer = document.getElementById("expanded-model-viewer");
-    const expandedModelTitle = document.getElementById("expanded-model-title");
-    const expandedModelType = document.getElementById("expanded-model-type");
-    const expandedViewButtons = Array.from(document.querySelectorAll("[data-expanded-view]"));
-
-    function openModelLightbox(button) {
-      if (!modelLightbox || !expandedModelViewer) return;
-
-      const modelSrc = button.dataset.modelSrc;
-      const modelPoster = button.dataset.modelPoster;
-      const modelTitle = button.dataset.modelTitle || "3D model preview";
-      const modelType = button.dataset.modelType || "Interactive model";
-      const modelAlt = button.dataset.modelAlt || modelTitle;
-
-      expandedModelViewer.setAttribute("src", modelSrc);
-      expandedModelViewer.setAttribute("alt", modelAlt);
-      expandedModelViewer.setAttribute("camera-target", "auto auto auto");
-      expandedModelViewer.setAttribute("field-of-view", "28deg");
-      expandedModelViewer.setAttribute("shadow-intensity", "0.55");
-      expandedModelViewer.setAttribute("shadow-softness", "0.85");
-      expandedModelViewer.setAttribute("exposure", "0.7");
-      expandedModelViewer.setAttribute("tone-mapping", "neutral");
-      expandedModelViewer.setAttribute("environment-image", "neutral");
-
-      if (modelPoster) {
-        expandedModelViewer.setAttribute("poster", modelPoster);
-      } else {
-        expandedModelViewer.removeAttribute("poster");
-      }
-
-      expandedModelTitle.textContent = modelTitle;
-      expandedModelType.textContent = modelType;
-
-      expandedActiveView = "iso";
-      applyViewerPreset(expandedModelViewer, expandedActiveView);
-      setActiveViewButton(expandedViewButtons, expandedActiveView);
-
-      modelLightbox.classList.add("is-open");
-      modelLightbox.setAttribute("aria-hidden", "false");
-      document.body.classList.add("no-scroll");
-    }
-
-    function closeModelLightbox() {
-      if (!modelLightbox) return;
-
-      modelLightbox.classList.remove("is-open");
-      modelLightbox.setAttribute("aria-hidden", "true");
-      document.body.classList.remove("no-scroll");
-
-      if (expandedModelViewer) {
-        expandedModelViewer.removeAttribute("src");
-      }
-    }
-
-    document.querySelectorAll("[data-model-open]").forEach((button) => {
-      button.addEventListener("click", () => {
-        openModelLightbox(button);
-      });
-    });
-
-    expandedViewButtons.forEach((button) => {
-      button.setAttribute("aria-pressed", button.classList.contains("is-active") ? "true" : "false");
-
-      button.addEventListener("click", () => {
-        expandedActiveView = button.dataset.expandedView;
-        applyViewerPreset(expandedModelViewer, expandedActiveView);
-        setActiveViewButton(expandedViewButtons, expandedActiveView);
-      });
-    });
-
-    document.querySelectorAll("[data-close-model]").forEach((button) => {
-      button.addEventListener("click", closeModelLightbox);
-    });
-
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") {
-        closeModelLightbox();
-      }
-    });
-  </script>
 </body>
 </html>

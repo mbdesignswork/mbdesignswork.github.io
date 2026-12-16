@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-CA">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -14,10 +14,12 @@
   <meta property="og:image" content="https://mbdesignswork.com/assets/pcb-render.png" />
   <meta property="og:image:alt" content="Altium 3D render of a Bluetooth preamp PCB prototype" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" type="image/png" href="/assets/logo-192.png" />
-  <link rel="apple-touch-icon" href="/assets/logo-192.png" />
-  <link rel="stylesheet" href="/style.css?v=20" />
-  <link rel="stylesheet" href="/service-pages.css?v=2" />
+  <link rel="icon" type="image/png" href="/assets/logo-192.png?v=2" />
+  <link rel="apple-touch-icon" href="/assets/logo-192.png?v=2" />
+  <link rel="preload" href="/assets/geist.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/style.css?v=21" />
+  <script defer src="/navigation.js"></script>
+  <link rel="stylesheet" href="/service-pages.css?v=4" />
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -34,6 +36,7 @@
         "@type": "Organization",
         "@id": "https://mbdesignswork.com/#business",
         "name": "MB Designs Work",
+        "address": { "@type": "PostalAddress", "addressLocality": "Hamilton", "addressRegion": "Ontario", "addressCountry": "CA" },
         "url": "https://mbdesignswork.com/"
       }
     },
@@ -62,22 +65,40 @@
   <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="site-header">
     <div class="site-width nav">
-      <a href="/" class="brand"><img src="/assets/logo-192.png" width="192" height="192" alt="MB Designs Work logo" class="logo" /><span>MB Designs Work</span></a>
-      <nav class="nav-links" aria-label="Main navigation">
-        <a href="/#monthly-support">Monthly support</a><a href="/#services">Services</a><a href="/#projects">Projects</a><a href="/#models">3D models</a><a href="/#about">About</a>
+      <a href="/" class="brand">
+        <img src="/assets/mb.png" width="300" height="147" alt="" />
+        MB Designs Work
+      </a>
+      <button type="button" id="menu" hidden aria-label="Menu" aria-controls="main-nav" aria-expanded="false">
+        <svg width="20" height="20" aria-hidden="true"><use href="/assets/icons.svg#Menu"></use></svg><svg width="20" height="20" aria-hidden="true"><use href="/assets/icons.svg#X"></use></svg>
+      </button>
+      <nav class="nav-links" id="main-nav" aria-label="Main navigation">
+        <a href="/#services">Services</a>
+        <a href="/#monthly-support">Monthly support</a>
+        <a href="/#projects">Projects</a>
+        <a href="/#models">3D models</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="/#about">About</a>
       </nav>
-      <a href="/#contact" class="nav-cta">Request quote</a>
+      <a href="/#contact" class="nav-cta"><span><span>Request a </span>quote</span> <svg width="20" height="20" aria-hidden="true"><use href="/assets/icons.svg#ArrowUpRight"></use></svg></a>
     </div>
   </header>
   <main id="main-content">
     <section class="hero detail-hero" id="service">
       <div class="site-width">
         <nav class="detail-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">CAD, enclosures &amp; fixtures</span></nav>
-        <p class="eyebrow">MB Designs Work · Worldwide services</p>
-        <h1>CAD, enclosures and prototype fixtures.</h1>
-        <p class="hero-text">Give your electronics a practical enclosure, mounting part or bench fixture. Autodesk CAD support covers brackets, PCB holders, test jigs, programming fixtures and 3D-printable prototype parts.</p>
-        <div class="hero-buttons"><a class="btn btn-primary" href="/#contact">Discuss your project</a><a class="btn btn-secondary" href="/#pricing">View rates</a></div>
-        <p class="hero-location">Client-site appointments in the Hamilton area, Ontario, Canada. Remote projects worldwide.</p>
+        <div class="case-intro">
+          <div>
+            <h1>CAD, enclosures and prototype fixtures</h1>
+            <p class="hero-text">Give your electronics a practical enclosure, mounting part or bench fixture. Autodesk CAD support covers brackets, PCB holders, test jigs, programming fixtures and 3D-printable prototype parts.</p>
+            <div class="hero-buttons"><a class="btn btn-primary" href="/#contact">Discuss your project</a><a class="btn btn-secondary" href="/#pricing">View rates</a></div>
+            <p class="hero-location">Client-site appointments in the Hamilton area, Ontario, Canada. Remote projects worldwide.</p>
+          </div>
+          <a class="preview" href="/#assembly-model">
+            <img src="/assets/models/interface-assembly.webp" width="900" height="600" alt="Exploded enclosure concept" />
+            <span><svg width="20" height="20" aria-hidden="true"><use href="/assets/icons.svg#Box"></use></svg> View in 3D</span>
+          </a>
+        </div>
       </div>
     </section>
     <div class="site-width detail-layout">
@@ -85,7 +106,11 @@
           <section class="detail-section"><h2>Design around the real assembly</h2><p>A useful enclosure or fixture starts with the parts it needs to hold. Board dimensions, mounting holes, connector locations, cable access and the intended assembly process all affect the design.</p><p>Work can start from sketches, measured dimensions, a board model or existing CAD files. The goal may be a first-fit enclosure, a revised bracket, a holder for a PCB or a fixture for a defined bench task.</p></section>
           <section class="detail-section"><h2>CAD and prototype deliverables</h2><ul><li><strong>Enclosures:</strong> prototype housings, lids, mounting features and access for the agreed connectors and controls.</li><li><strong>Small parts:</strong> brackets, clips, PCB holders and support parts for electronic assemblies.</li><li><strong>Fixtures:</strong> test jigs, programming fixtures and assembly aids for defined workflows.</li><li><strong>File preparation:</strong> STEP and STL exports, model cleanup and agreed fabrication or printing files.</li><li><strong>Fit checks:</strong> prototype printing support, assembly checks and revision planning.</li></ul><p>The chosen material, manufacturing process and required tolerances are part of the scope. Design labor, print material, print time and outside fabrication are separate unless included in a written quote.</p></section>
           <section class="detail-section"><h2>Physical fit needs verification</h2><p>CAD can help check placement and clearances, but a prototype is still useful for evaluating the actual fit, connector access and assembly sequence. Any strength, thermal, sealing or other performance requirements need their own agreed checks.</p><p>The homepage includes interactive CAD fixture and enclosure/bracket concept models. These illustrate the type of mechanical support work offered; the suitability of a new part is assessed for its own application.</p></section>
-          <section class="detail-section"><h2>Remote collaboration and next steps</h2><p>Design files, dimensions and reviews can be exchanged with clients worldwide. Any physical samples, printing, shipping and time-zone requirements are agreed for the project.</p><p>Send the part's purpose, approximate dimensions, mounting points, available PCB or assembly models, connector details and intended manufacturing process. Explain what must fit and what needs to remain accessible. If the board itself needs changes, <a href="/pcb-design/">PCB layout support</a> can be scoped alongside the CAD work.</p></section>
+          <section class="detail-section"><h2>Remote collaboration and next steps</h2><p>Design files, dimensions and reviews can be exchanged with clients worldwide. Any physical samples, printing, shipping and time-zone requirements are agreed for the project.</p><p>Describe the part’s purpose, approximate dimensions, mounting points, available models, connectors and intended manufacturing process. Explain what must fit and what needs to remain accessible. If the board itself needs changes, <a href="/pcb-design/">PCB layout support</a> can be scoped alongside the CAD work.</p></section>
+        <section class="detail-section">
+          <h2>What fits around your board?</h2>
+          <p>A connector can line up in CAD and still be difficult to plug in. For an enclosure review, I check the body of the mating plug, the path it takes into the socket and room to remove it. The drawing can call out which clearances still need a printed fit check.</p>
+        </section>
         <section class="detail-section detail-example">
           <h2>Autodesk fixture and enclosure examples</h2><p>Rotate the <a href="/#cad-fixture-model">CAD fixture model</a> to inspect its shape, or open the <a href="/#enclosure-model">enclosure and bracket concept</a> to review the mounting geometry.</p>
         </section>
@@ -94,7 +119,7 @@
         <p class="eyebrow">Work directly with the designer</p>
         <h2>A defined next step.</h2>
         <p>Work with Michael Bradshaw on a complete project or a defined phase. <a href="/#monthly-support">Monthly support</a> can cover BOM monitoring, component replacements, design and prototype bring-up.</p>
-        <p>Start with a non-confidential overview, your location, target timing and the output you need.</p>
+        <p>Start with a non-confidential overview, location, timing and desired outcome. Share files only after we both sign the agreement and you confirm permission to share them.</p>
         <a class="btn btn-primary" href="/#contact">Request a project quote</a>
         <dl class="detail-rates"><dt>New-client hourly rate</dt><dd>CAD $75/hour</dd><dt>Initial prepaid credit for new clients</dt><dd>CAD $150 for 2 hours</dd><dt>Monthly design support</dt><dd>CAD $750 for 10 hours</dd></dl>
         <p class="detail-small">All prices are CAD. Initial credit and monthly hours are allocations of time, not a fixed price for a completed project. Materials, fabrication, shipping and outside services are separate unless included in a written quote.</p>
@@ -108,7 +133,7 @@
           <a href="/electronics-prototyping/">Electronics prototyping <span aria-hidden="true">→</span></a>
           <a href="/legacy-pcb-recreation/">Legacy PCB recreation <span aria-hidden="true">→</span></a>
           <a href="/embedded-firmware/">Embedded firmware <span aria-hidden="true">→</span></a>
-      </nav><p class="detail-scope">Work is subject to the agreed scope, testing requirements and <a href="/#scope">capabilities and service limits</a>. Services do not include product certification, professional engineering seals or independent safety sign-offs.</p></div>
+      </nav><p class="detail-scope">Our <a href="/#scope">service limits</a> apply to all projects and monthly support. MB Designs Work does not offer regulated professional engineering, product certification, safety sign-off or production release approval.</p></div>
     </section>
   </main>
   <footer class="site-footer">
