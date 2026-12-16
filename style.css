@@ -225,21 +225,27 @@ dialog .expand svg + svg { display: block; }
   background: var(--ink);
   color: #c7d6ee;
 }
-:is(.monthly-plan, .project-feature-card, .dark-section, .contact-section) :is(h2,h3,.plan-price,strong,summary) { color: white; }
+:is(.monthly-plan, .project-feature-card, .dark-section, .contact-section) :is(h2,h3,strong,summary) { color: white; }
 :is(.monthly-plan, .project-feature-card, .dark-section, .contact-section) :is(.eyebrow,.plan-label,.project-status) { color: #92bcff; }
-.monthly-plan li::marker, .dark-section summary::after { color: #92bcff; }
+.dark-section summary::after { color: #92bcff; }
 :is(.monthly-plan,.contact-section) a:not(.btn) { color: #c2dbff; }
-.monthly-plan h3 { margin: 12px 0; }
-.plan-price, .rate-price { font-size: clamp(2rem, 3.1vw, 3rem); line-height: 1.2; letter-spacing: -.055em; font-weight: 620; margin-top: 12px; }
-.plan-price span, .rate-price span { font-size: 1.06rem; font-weight: 480; letter-spacing: -.015em; }
-.plan-currency, .plan-note, .approved-enrollment p, .small-text { font-size: .84rem; }
-.plan-currency, .approved-enrollment p { margin-top: .25rem; }
-.plan-inclusions { margin-block: 20px 26px; font-size: .96rem; }
+.monthly-plan h3 { margin: 12px 0; font-size: clamp(1.6rem, 2.3vw, 2.1rem); }
+.plan-intro { margin-top: 0; font-size: .95rem; }
+.plan-options { width: 100%; border-collapse: collapse; margin: 22px 0 26px; font-variant-numeric: tabular-nums; }
+.plan-options th, .plan-options td { text-align: left; padding: 11px 0; border-bottom: 1px solid #ffffff36; }
+.plan-options thead th { font-weight: 500; font-size: .8rem; color: #b9d3ff; }
+.plan-options tbody th, .plan-options td:last-child { color: white; font-weight: 620; }
+.plan-options :is(th, td):nth-child(2) { text-align: center; padding-inline: 4px; }
+.plan-options :is(th, td):last-child { text-align: right; }
+.rate-price { font-size: clamp(2rem, 3.1vw, 3rem); line-height: 1.2; letter-spacing: -.055em; font-weight: 620; margin-top: 12px; }
+.rate-price span { font-size: 1.06rem; font-weight: 480; letter-spacing: -.015em; }
+.plan-note, .approved-enrollment p, .small-text { font-size: .84rem; }
+.approved-enrollment p { margin-top: .25rem; }
 .monthly-cta { background: white; color: var(--ink); width: 100%; }
 .monthly-cta:hover { background: #daeaff; color: var(--blue); }
 .plan-note { text-align: center; margin-top: 10px; }
 .approved-enrollment, .plan-details { font-size: .88rem; border-top: 1px solid #ffffff33; padding-top: 18px; margin-top: 18px; }
-.approved-enrollment a { display: inline-block; padding-block: 3px; font-weight: 600; }
+.approved-enrollment > a { display: inline-block; padding-block: 3px; font-weight: 600; }
 .projects-layout, .pricing-options, .billing-notes, .scope-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; }
 .project-side-card, .rate-card-monthly { background: var(--mist); }
 .project-status { letter-spacing: .06em; font-size: .74rem; display: block; margin-bottom: 16px; }
@@ -424,6 +430,10 @@ dialog .expand svg + svg { display: block; }
   .views button { font-size: .71rem; }
 }
 @media (max-width: 380px) {
+  .monthly-plan { padding: 20px 16px; }
+  .plan-options { margin-block: 12px 18px; font-size: .9rem; }
+  .plan-options th, .plan-options td { padding-block: 8px; }
+  .plan-options thead th { font-size: .74rem; }
   :root { --gutter: 15px; }
   .brand { font-size: .94rem; gap: 6px; }
   .brand img { width: 36px; }
