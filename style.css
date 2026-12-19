@@ -103,7 +103,8 @@ details[open] > summary { margin-bottom: .9rem; }
 .brand img { width: 61px; }
 .nav-links { gap: clamp(18px, 2.1vw, 36px); }
 .nav-links a { display: block; padding: 12px 0; color: #26374f; font-size: .925rem; letter-spacing: -.012em; font-weight: 525; }
-.nav-links a:hover, .brand:hover { color: var(--blue); }
+.nav-links a:hover, .nav-links a[aria-current="page"], .brand:hover { color: var(--blue); }
+.nav-links a[aria-current="page"] { font-weight: 660; }
 .nav-cta { font-size: .925rem; padding: 12px 17px; gap: 9px; min-height: 44px; }
 .nav-cta svg { width: 18px; height: 18px; }
 #menu { display: none; }
@@ -258,6 +259,27 @@ dialog .expand svg + svg { display: block; }
 .project-proof-grid { gap: 36px; margin-top: 48px; }
 .project-proof-card { border-top: 1px solid var(--rule); padding-block: 22px 0; font-size: .95rem; }
 .proof-tools { font-size: .82rem; color: var(--ink); font-weight: 580; }
+
+/* Software preview in Projects */
+.via-teaser {
+  display: grid;
+  grid-template-columns: 36% 1fr;
+  align-items: center;
+  gap: var(--grid-gap);
+  padding: 32px 6%;
+  margin-top: 48px;
+  color: #cfdef5;
+  text-decoration: none;
+  background: radial-gradient(ellipse at 18% 60%, #10458f, transparent 52%), #061633;
+  border-radius: var(--radius);
+}
+.via-teaser:hover { color: white; }
+.via-teaser img { width: 100%; max-width: 385px; justify-self: center; }
+.via-teaser .eyebrow { color: #a3cbff; margin-bottom: 12px; }
+.via-teaser h3 { color: white; font-size: clamp(2rem, 3vw, 2.8rem); letter-spacing: -.05em; }
+.via-teaser p { max-width: 52ch; margin-top: .65em; }
+.via-teaser-link { display: inline-flex; align-items: center; gap: .7em; margin-top: 18px; color: white; font-weight: 600; }
+.via-teaser:hover .via-teaser-link { text-decoration: underline; }
 .service-detail-link { display: inline-block; margin-top: 12px; font-weight: 560; font-size: .92rem; }
 .service-card { display: flex; flex-direction: column; background: white; border-radius: 15px; border: 1px solid var(--rule); padding: clamp(20px,2vw,34px); }
 .service-meta { display: flex; align-items: baseline; justify-content: space-between; gap: 5px; margin-bottom: 20px; }
@@ -322,10 +344,13 @@ dialog .expand svg + svg { display: block; }
 .footer-content p:last-child { text-align: right; }
 
 /* Compact navigation and layout */
-@media (max-width: 1180px) {
-  :root { --gutter: 4vw; }
+@media (min-width: 1061px) and (max-width: 1260px) {
+  .nav { gap: 12px; }
   .nav-links { gap: 16px; }
   .nav-links a { font-size: .89rem; }
+}
+@media (max-width: 1180px) {
+  :root { --gutter: 4vw; }
   .brand { font-size: 1.16rem; gap: 9px; }
   .brand img { width: 54px; }
   .disciplines a + a { padding-left: 14px; }
@@ -399,6 +424,8 @@ dialog .expand svg + svg { display: block; }
   .projects-layout, .services-grid, .pricing-options, .billing-notes, .scope-grid, .process-grid { grid-template-columns: minmax(0,1fr); }
   .section-heading, .scope-header, .pricing-heading { margin-bottom: 26px; }
   .project-proof-grid { margin-top: 26px; }
+  .via-teaser { grid-template-columns: 1fr; gap: 16px; padding: 22px 24px 28px; margin-top: 32px; }
+  .via-teaser img { max-width: 270px; }
   .monthly-plan { padding: 25px; }
   .picker a { text-align: center; flex-direction: column; padding: 5px 3px 9px; gap: 6px; border-radius: 9px; }
   .picker img { width: 72px; height: 44px; }

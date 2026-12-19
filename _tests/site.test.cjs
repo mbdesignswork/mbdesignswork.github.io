@@ -39,6 +39,43 @@ test('service links resolve and each sitemap page has a canonical URL and struct
   }
 });
 
+test('every page links to the MB Via Craft development preview', () => {
+  const route = '/mb-via-craft/';
+  assert.ok(pages.has(route));
+  for (const [url, html] of pages) {
+    const nav = html.match(/<nav[^>]*id="main-nav"[^>]*>([\s\S]*?)<\/nav>/)[1];
+    assert.match(nav, /href="\/mb-via-craft\/"[^>]*>MB Via Craft<\/a>/, url);
+  }
+  assert.match(home, /class="via-teaser" href="\/mb-via-craft\/"/);
+  const preview = pages.get(route);
+  const graph = JSON.parse(preview.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
+  const editor = graph.find(item => item['@type'] === 'SoftwareApplication');
+  assert.equal(editor.name, 'MB Via Craft');
+  assert.equal(editor.url, site + route);
+  assert.equal(editor.operatingSystem, 'Windows');
+  assert.equal(editor.creativeWorkStatus, 'Development preview');
+  assert.ok(existsSync(path.join(root, new URL(editor.image).pathname)));
+  assert.doesNotMatch(preview, /buy\.stripe\.com|"(offers|downloadUrl|installUrl)"|\.(exe|msi)\b/i);
+  const main = preview.match(/<main[^>]*>([\s\S]*?)<\/main>/)[1];
+  assert.match(main, /Development preview/);
+  assert.match(main, /native KiCad files/);
+  const contacts = [...main.matchAll(/href="(mailto:[^"]+)"/g)];
+  assert.ok(contacts.length);
+  for (const [, href] of contacts) {
+    const mail = new URL(href);
+    assert.equal(mail.pathname, 'michael@mbdesignswork.com');
+    assert.match(mail.searchParams.get('subject'), /MB Via Craft/);
+  }
+});
+
+test('the example board has four labelled illustration choices with local artwork', () => {
+  const route = '/mb-via-craft/';
+  const choices = [...pages.get(route).matchAll(/<input type="radio" id="([^"]+)" name="view"( checked)? \/>\s*<label for="\1">([^<]+)<\/label>\s*<img src="([^"]+)" alt="[^"]+"/g)];
+  assert.deepEqual(choices.map(match => match[3]), ['Schematic', '2D PCB', '3D PCB', 'Stackup']);
+  assert.equal(choices.filter(match => match[2]).length, 1);
+  for (const choice of choices) assert.ok(existsSync(path.join(root, route, choice[4])));
+});
+
 test('six unique model links have a local 3D asset, poster, and description', () => {
   const models = [...home.matchAll(/<a href="#([^"]+)"[^>]*data-src="([^"?]+)(?:\?[^"]*)?"/g)];
   assert.equal(new Set(models.map(match => match[2])).size, 6);
