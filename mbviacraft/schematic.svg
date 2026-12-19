@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760">
+  <title>Four indicator channels on an example circuit</title>
+  <defs>
+    <g id="channel" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M335 0H502M630 0H769M832 0H992" stroke="#71d7fc"/>
+      <circle cx="335" r="6" fill="#71d7fc"/>
+      <rect x="502" y="-20" width="128" height="40" stroke="#ffd285" fill="#302c3b"/>
+      <path d="M769-35v70L832 0Z" stroke="#ffd285" fill="#302c3b"/>
+      <path d="M832-35v70 M785-40l30-30m-14 0h14v14 M810-33l30-30m-14 0h14v14" stroke="#ffd285"/>
+      <circle cx="992" r="7" fill="#71d7fc"/>
+    </g>
+  </defs>
+  <g font-family="Arial, sans-serif" font-size="30" fill="#eff8ff">
+    <path d="M992 182V654M958 654H1026L992 692Z" fill="none" stroke="#71d7fc" stroke-linejoin="round" stroke-width="4"/>
+    <rect x="139" y="108" width="196" height="520" rx="4" stroke="#ffd285" fill="#102e58" stroke-width="4"/>
+    <text x="139" y="84" fill="#ffd285" font-weight="bold">U2</text>
+    <text x="992" y="735" text-anchor="middle" fill="#71d7fc">GND</text>
+    <g text-anchor="middle">
+      <g transform="translate(0 182)">
+        <use href="#channel"/>
+        <text x="235" y="10">OUT1</text>
+        <text x="566" y="-39">R1</text>
+        <text x="732" y="-39">D1</text>
+      </g>
+      <g transform="translate(0 306)">
+        <use href="#channel"/>
+        <text x="235" y="10">OUT2</text>
+        <text x="566" y="-39">R2</text>
+        <text x="732" y="-39">D2</text>
+      </g>
+      <g transform="translate(0 430)">
+        <use href="#channel"/>
+        <text x="235" y="10">OUT3</text>
+        <text x="566" y="-39">R3</text>
+        <text x="732" y="-39">D3</text>
+      </g>
+      <g transform="translate(0 554)">
+        <use href="#channel"/>
+        <text x="235" y="10">OUT4</text>
+        <text x="566" y="-39">R4</text>
+        <text x="732" y="-39">D4</text>
+      </g>
+    </g>
+  </g>
+</svg>
