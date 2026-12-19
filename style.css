@@ -262,23 +262,39 @@ dialog .expand svg + svg { display: block; }
 
 /* Software preview in Projects */
 .via-teaser {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: grid;
   grid-template-columns: 36% 1fr;
   align-items: center;
   gap: var(--grid-gap);
   padding: 32px 6%;
   margin-top: 48px;
-  color: #cfdef5;
+  color: var(--text);
   text-decoration: none;
-  background: radial-gradient(ellipse at 18% 60%, #10458f, transparent 52%), #061633;
+  border: 1px solid var(--rule);
+  background: white;
   border-radius: var(--radius);
 }
-.via-teaser:hover { color: white; }
-.via-teaser img { width: 100%; max-width: 385px; justify-self: center; }
-.via-teaser .eyebrow { color: #a3cbff; margin-bottom: 12px; }
-.via-teaser h3 { color: white; font-size: clamp(2rem, 3vw, 2.8rem); letter-spacing: -.05em; }
+.via-teaser::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 59% 0 0;
+  background:
+    radial-gradient(circle, #99ccff44 1px, transparent 1.45px) center / 20px 20px,
+    radial-gradient(ellipse at 34% 55%, #10458f, transparent 72%), #061633;
+  clip-path: polygon(0 0, 100% 0, 100% 70%, 92% 83%, 92% 100%, 0 100%);
+}
+.via-teaser:hover { color: var(--ink); border-color: #0876ff; }
+.via-teaser-board { width: 100%; max-width: 385px; justify-self: center; }
+.via-teaser .eyebrow { color: #344968; margin-bottom: 16px; }
+.via-teaser .eyebrow::before { background: linear-gradient(90deg, #ff2948 48%, #0876ff 48%); }
+.via-teaser h3 { width: min(90%, 314px); }
+.via-teaser h3 img { width: 100%; margin-left: -2.3%; }
 .via-teaser p { max-width: 52ch; margin-top: .65em; }
-.via-teaser-link { display: inline-flex; align-items: center; gap: .7em; margin-top: 18px; color: white; font-weight: 600; }
+.via-teaser-link { display: inline-flex; align-items: center; gap: .7em; margin-top: 18px; color: var(--blue); font-weight: 600; }
 .via-teaser:hover .via-teaser-link { text-decoration: underline; }
 .service-detail-link { display: inline-block; margin-top: 12px; font-weight: 560; font-size: .92rem; }
 .service-card { display: flex; flex-direction: column; background: white; border-radius: 15px; border: 1px solid var(--rule); padding: clamp(20px,2vw,34px); }
@@ -424,8 +440,11 @@ dialog .expand svg + svg { display: block; }
   .projects-layout, .services-grid, .pricing-options, .billing-notes, .scope-grid, .process-grid { grid-template-columns: minmax(0,1fr); }
   .section-heading, .scope-header, .pricing-heading { margin-bottom: 26px; }
   .project-proof-grid { margin-top: 26px; }
-  .via-teaser { grid-template-columns: 1fr; gap: 16px; padding: 22px 24px 28px; margin-top: 32px; }
-  .via-teaser img { max-width: 270px; }
+  .via-teaser { grid-template-columns: 1fr; gap: 0; padding: 0; margin-top: 32px; }
+  .via-teaser::before { display: none; }
+  .via-teaser-board { padding: 18px max(18px, 50% - 135px); max-width: none; background: radial-gradient(ellipse at 35% 45%, #10458f, #061633); }
+  .via-teaser > div { padding: 24px; }
+  .via-teaser .eyebrow { font-size: .67rem; letter-spacing: .06em; }
   .monthly-plan { padding: 25px; }
   .picker a { text-align: center; flex-direction: column; padding: 5px 3px 9px; gap: 6px; border-radius: 9px; }
   .picker img { width: 72px; height: 44px; }

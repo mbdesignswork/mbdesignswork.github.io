@@ -81,6 +81,25 @@ test('the previous Via Craft address redirects to the canonical URL and has an H
   assert.ok(redirect.includes('<a href="/mbviacraft/">'));
 });
 
+test('the Via Craft intro is optional and the wordmark works without playback', () => {
+  const route = '/mbviacraft/';
+  const preview = pages.get(route);
+  const logo = 'MB-ViaCraft.svg';
+  assert.ok(home.includes('src="' + route + logo + '"'));
+  assert.match(preview, /<h1[^>]*><span>MB Via Craft<\/span><img src="MB-ViaCraft\.svg"/);
+  assert.ok(preview.includes('href="' + route + 'ViaCraft.svg"'));
+  const video = preview.match(/<video\b[^>]+>/)[0];
+  for (const attribute of ['muted', 'playsinline', 'hidden', 'preload="none"', 'poster="' + logo + '"']) {
+    assert.ok(video.includes(attribute));
+  }
+  assert.doesNotMatch(video, /autoplay|loop/);
+  for (const asset of [logo, 'ViaCraft.svg', 'MB-ViaCraft-Startup.mp4', 'intro.js']) {
+    assert.ok(preview.includes(asset) && existsSync(path.join(root, route, asset)));
+  }
+  assert.match(read(route + 'intro.js'), /prefers-reduced-motion: reduce/);
+  assert.doesNotMatch(home, /<video\b|\.mp4\b/);
+});
+
 test('the example board has four labelled illustration choices with local artwork', () => {
   const route = '/mbviacraft/';
   const choices = [...pages.get(route).matchAll(/<input type="radio" id="([^"]+)" name="view"( checked)? \/>\s*<label for="\1">([^<]+)<\/label>\s*<img src="([^"]+)" alt="[^"]+"/g)];
