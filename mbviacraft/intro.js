@@ -65,5 +65,5 @@
     return;
   }
   controls.hidden = false;
-  if (!motion.matches) start(3);
+  if (!motion.matches) start(2);
 })();
