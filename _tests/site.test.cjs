@@ -39,21 +39,29 @@ test('service links resolve and each sitemap page has a canonical URL and struct
   }
 });
 
-test('every page links to the MB Via Craft development preview', () => {
+test('every page links to the MB ViaCraft development preview', () => {
   const route = '/mbviacraft/';
   assert.ok(pages.has(route));
   assert.ok(!pages.has('/mb-via-craft/'));
   for (const [url, html] of pages) {
     assert.ok(!html.includes('/mb-via-craft/'), url);
+    assert.doesNotMatch(html, /Via(?:\s|%20|&nbsp;|\+)+Craft/i, url);
     const nav = html.match(/<nav[^>]*id="main-nav"[^>]*>([\s\S]*?)<\/nav>/)[1];
-    assert.match(nav, /href="\/mbviacraft\/"[^>]*>MB Via Craft<\/a>/, url);
+    assert.match(nav, /href="\/mbviacraft\/"[^>]*>MB ViaCraft<\/a>/, url);
   }
   assert.match(home, /class="via-teaser" href="\/mbviacraft\/"/);
+  assert.match(home, /alt="MB ViaCraft"/);
   const preview = pages.get(route);
+  assert.match(preview, /<title>MB ViaCraft /);
+  for (const key of ['description', 'og:title', 'og:description', 'og:image:alt']) {
+    assert.match(preview, new RegExp('<meta (?:name|property)="' + key + '" content="[^"]*MB ViaCraft'), key);
+  }
+  assert.match(preview, /id="feedback-heading">What would you use it for\?<\/h2>\s*<p>[^<]*MB ViaCraft/);
   assert.ok(preview.includes('<meta property="og:url" content="' + site + route + '"'));
   const graph = JSON.parse(preview.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
   const editor = graph.find(item => item['@type'] === 'SoftwareApplication');
-  assert.equal(editor.name, 'MB Via Craft');
+  assert.equal(editor.name, 'MB ViaCraft');
+  assert.equal(graph.find(item => item['@type'] === 'BreadcrumbList').itemListElement.at(-1).name, editor.name);
   assert.equal(editor.url, site + route);
   assert.equal(editor.image, site + route + 'preview.png');
   assert.ok(preview.includes('<meta property="og:image" content="' + editor.image + '"'));
@@ -69,24 +77,24 @@ test('every page links to the MB Via Craft development preview', () => {
   for (const [, href] of contacts) {
     const mail = new URL(href);
     assert.equal(mail.pathname, 'michael@mbdesignswork.com');
-    assert.match(mail.searchParams.get('subject'), /MB Via Craft/);
+    assert.equal(mail.searchParams.get('subject'), 'MB ViaCraft inquiry');
   }
 });
 
-test('the previous Via Craft address redirects to the canonical URL and has an HTML fallback', () => {
+test('the previous ViaCraft address redirects to the canonical URL and has an HTML fallback', () => {
   const redirect = read('mb-via-craft/index.html');
   assert.ok(redirect.includes('<link rel="canonical" href="' + site + '/mbviacraft/"'));
   assert.ok(redirect.includes("window.location.replace('/mbviacraft/' + window.location.search + window.location.hash)"));
   assert.match(redirect, /<noscript>\s*<meta http-equiv="refresh" content="0; url=\/mbviacraft\/"/);
-  assert.ok(redirect.includes('<a href="/mbviacraft/">'));
+  assert.ok(redirect.includes('<a href="/mbviacraft/">Continue to MB ViaCraft</a>'));
 });
 
-test('the Via Craft intro is optional and the wordmark works without playback', () => {
+test('the ViaCraft intro is optional and the wordmark works without playback', () => {
   const route = '/mbviacraft/';
   const preview = pages.get(route);
   const logo = 'MB-ViaCraft.svg';
   assert.ok(home.includes('src="' + route + logo + '"'));
-  assert.match(preview, /<h1[^>]*><span>MB Via Craft<\/span><img src="MB-ViaCraft\.svg"/);
+  assert.match(preview, /<h1[^>]*><span>MB ViaCraft<\/span><img src="MB-ViaCraft\.svg"/);
   assert.ok(preview.includes('href="' + route + 'ViaCraft.svg"'));
   const video = preview.match(/<video\b[^>]+>/)[0];
   for (const attribute of ['muted', 'playsinline', 'hidden', 'preload="none"', 'poster="' + logo + '"']) {
@@ -96,6 +104,9 @@ test('the Via Craft intro is optional and the wordmark works without playback', 
   for (const asset of [logo, 'ViaCraft.svg', 'MB-ViaCraft-Startup.mp4', 'intro.js']) {
     assert.ok(preview.includes(asset) && existsSync(path.join(root, route, asset)));
   }
+  const clip = readFileSync(path.join(root, route, 'MB-ViaCraft-Startup.mp4'));
+  assert.ok(clip.includes('MB ViaCraft'));
+  assert.match(preview, /id="skip-intro"[^>]+aria-label="Skip intro"/);
   assert.match(read(route + 'intro.js'), /prefers-reduced-motion: reduce/);
   assert.doesNotMatch(home, /<video\b|\.mp4\b/);
 });
