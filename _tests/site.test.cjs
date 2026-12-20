@@ -81,6 +81,19 @@ test('every page links to the MB ViaCraft development preview', () => {
   }
 });
 
+test('the Windows beta shows availability without offering an installer', () => {
+  const preview = pages.get('/mbviacraft/');
+  const beta = preview.match(/<section [^>]*id="downloads"[^>]*>([\s\S]*?)<\/section>/)[1];
+  assert.match(beta, /Windows beta/);
+  assert.match(beta, /No public download is available yet/);
+  assert.doesNotMatch(beta, /<(?:a|button|form)\b/i);
+  assert.doesNotMatch(preview, /<a\b[^>]*\bdownload\b|\.(?:zip|msix|exe|msi)\b/i);
+  for (const file of ['555-board.png', '555-detail.png']) {
+    assert.ok(preview.includes('src="' + file + '" alt="'));
+    assert.ok(existsSync(path.join(root, 'mbviacraft', file)));
+  }
+});
+
 test('the previous ViaCraft address redirects to the canonical URL and has an HTML fallback', () => {
   const redirect = read('mb-via-craft/index.html');
   assert.ok(redirect.includes('<link rel="canonical" href="' + site + '/mbviacraft/"'));
