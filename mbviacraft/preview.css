@@ -51,7 +51,6 @@
 }
 .intro-controls {
   position: relative;
-  width: fit-content;
   display: flex;
   align-items: center;
   margin-left: -10px;
@@ -81,6 +80,11 @@
 }
 .intro-controls [aria-pressed="false"] .sound-on, .intro-controls [aria-pressed="true"] .sound-off { display: none; }
 .intro-controls [aria-pressed="true"] { color: var(--blue-dark); }
+@media (max-width: 360px) {
+  .intro-controls button { gap: 5px; padding-inline: 7px; }
+  #play-intro { min-width: 7.3rem; }
+  #intro-audio { min-width: 6.4rem; }
+}
 .intro-fallback { font-size: .87rem; margin: 0; }
 .via-subtitle {
   position: relative;
