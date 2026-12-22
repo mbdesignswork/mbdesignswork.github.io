@@ -170,14 +170,14 @@
 .via-beta h2 svg { color: #79beff; }
 .via-release { min-width: 0; max-width: 54ch; }
 .via-release h2 + p { margin-top: 12px; }
-.via-release strong, .via-release a { color: white; }
-.via-release .beta-passkey { color: #fff; font-weight: 650; text-decoration: underline; text-underline-offset: .2em; }
-.via-release .beta-passkey:hover { color: #b4cbea; }
+.via-release strong { color: white; }
 .via-release .via-availability { color: #b4cbea; font-size: .9rem; margin-top: 6px; }
 .beta-actions { min-width: 0; width: min(100%, 20rem); }
-.beta-mail { background: white; color: var(--ink); width: 100%; }
-.beta-mail svg { color: var(--blue); }
-.beta-mail:hover { background: #e0eeff; color: var(--blue-dark); }
+.beta-actions .btn { width: 100%; }
+.beta-account { background: white; color: var(--ink); }
+.beta-account:hover { background: #e0eeff; color: var(--blue-dark); }
+.beta-mail { margin-top: 10px; border-color: #96b5dd; color: white; }
+.beta-mail:hover { background: #143f78; color: white; }
 .beta-contact { display: flex; flex-wrap: wrap; gap: 0 10px; align-items: center; justify-content: center; font-size: .9rem; margin-top: 6px; }
 #beta-address { user-select: all; overflow-wrap: anywhere; }
 #copy-address { padding: 0 6px; min-height: 44px; color: #b7d8ff; font-weight: 580; text-decoration: underline; text-underline-offset: .2em; }
@@ -185,12 +185,7 @@
 .beta-status { text-align: center; font-size: .875rem; color: #c5e7ff; }
 .via-beta :focus-visible { outline-color: #ffd58d; }
 .via-beta:focus-visible { outline-offset: -3px; }
-.via-release code { overflow-wrap: anywhere; }
 .via-features { padding-block: clamp(52px, 5vw, 78px); }
-.via-columns { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(28px, 4vw, 64px); margin-top: 42px; }
-.via-columns svg { color: var(--via-blue); margin-bottom: 18px; }
-.via-columns > div:nth-child(2) svg { color: var(--via-red); }
-.via-columns p { margin-top: 12px; }
 .via-sample { border-top: 1px solid var(--rule); padding-block: clamp(42px, 4vw, 62px); }
 .via-sample h2 { font-size: clamp(1.85rem, 3vw, 2.85rem); }
 .via-renders { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 32px; }
@@ -235,9 +230,6 @@
       radial-gradient(circle, #99ccff40 1px, transparent 1.4px) center / 19px 19px,
       radial-gradient(ellipse at 33% 50%, #0a499e, transparent 65%), #030f26;
   }
-  .via-columns { grid-template-columns: 1fr; gap: 30px; margin-top: 32px; }
-  .via-columns > div { position: relative; padding-left: 48px; }
-  .via-columns svg { position: absolute; top: 0; left: 0; }
   .via-beta .site-width, .via-features, .via-sample, .via-feedback .site-width { max-width: 640px; }
   .via-beta .site-width { flex-direction: column; gap: 20px; align-items: start; padding-block: 32px 24px; }
   .via-feedback .site-width { flex-direction: column; align-items: start; gap: 16px; }

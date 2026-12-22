@@ -1,0 +1,199 @@
+.tour-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin-top: 14px;
+  font-size: .95rem;
+  font-weight: 610;
+  text-decoration: none;
+}
+.tour-link:hover { text-decoration: underline; }
+.tour-link span { font-size: 1.28rem; }
+.via-features > p:not(.eyebrow), .via-sample > p:not(.eyebrow) { max-width: 68ch; }
+
+/* The step selector and the controls inside each example are independent radio groups. */
+.tour-steps, .tour-view {
+  position: relative;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+.tour-steps legend, .tour-view legend, .tour-steps input, .tour-view input {
+  position: absolute;
+  top: 22px;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+.tour-steps {
+  margin-top: 32px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+.tour-steps label, .tour-view label {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 10px 14px;
+  line-height: 1.3;
+  font-weight: 600;
+  border-radius: 9px;
+  cursor: pointer;
+  text-align: center;
+}
+.tour-steps > label { min-height: 58px; background: var(--mist); color: var(--ink); }
+.tour-steps > label span { color: var(--blue-dark); font: 600 .86rem/1.3 Consolas, monospace; }
+.tour-steps > label:hover { background: #e4efff; }
+.tour-steps > input:checked + label { background: var(--ink); color: white; }
+.tour-steps > input:checked + label span { color: #8bc8ff; }
+.tour-steps input:focus-visible + label, .tour-view input:focus-visible + label {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+  position: relative;
+  z-index: 1;
+}
+.tour-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 39fr) minmax(0, 56fr);
+  align-items: center;
+  gap: 5%;
+}
+.tour-steps > .tour-panel {
+  display: none;
+  grid-column: 1 / -1;
+  margin-top: 18px;
+  background: var(--mist);
+  border-radius: var(--radius);
+}
+#edit-step:checked ~ #edit-example,
+#parts-step:checked ~ #parts-example,
+#pcb-step:checked ~ #pcb-example,
+#checks-step:checked ~ #checks-example { display: grid; }
+.tour-steps .tour-copy { padding: clamp(24px, 3vw, 48px) 0 clamp(24px, 3vw, 48px) clamp(24px, 3vw, 48px); }
+.tour-tag {
+  margin-bottom: 14px;
+  color: var(--blue-dark);
+  font-size: .81rem;
+  font-weight: 650;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+.tour-copy h3 { font-size: clamp(1.65rem, 2.35vw, 2.3rem); }
+.tour-copy p:not([class]) { max-width: 52ch; }
+
+.tour-view {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-self: stretch;
+  align-content: center;
+  gap: 6px;
+  padding-top: 24px;
+  color: white;
+  border-radius: var(--radius);
+  background:
+    radial-gradient(circle, #6996c52e 1px, transparent 1.4px) center / 18px 18px,
+    radial-gradient(ellipse at 55% 34%, #123764, transparent 80%), #04132e;
+}
+.tour-view label {
+  padding-inline: clamp(14px, 2vw, 32px);
+  background: #0a2346;
+  border: 1px solid #7296c3;
+  font-size: .94rem;
+}
+.tour-view label:hover { background: #154783; }
+.tour-view input:checked + label { background: #e6f4ff; color: var(--ink); border-color: transparent; }
+.tour-view input:focus-visible + label { outline-color: #ffd58d; }
+.tour-view svg {
+  width: 100%;
+  height: auto;
+  margin: 12px auto;
+  fill: #eff8ff;
+  font: 550 18px/1.2 Geist, Arial, sans-serif;
+  text-anchor: middle;
+}
+.tour-view .wire, .tour-view .symbol, .tour-view .selection, .tour-view .violation {
+  fill: none;
+  stroke: #74dcff;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+.tour-view .symbol { stroke: #ffd285; fill: #302c3b; }
+.tour-view .selection { stroke-dasharray: 5 3; fill: #56d4ff18; }
+.tour-view .violation { stroke: #ff7488; }
+.tour-view .cyan { fill: #84e2ff; }
+.tour-view .pin-labels { font-size: 16px; }
+.tour-reading {
+  width: 100%;
+  display: grid;
+  align-content: center;
+  min-height: 4.8rem;
+  padding: 14px 24px;
+  border-top: 1px solid #466186;
+  color: #deedff;
+  font-size: .95rem;
+  line-height: 1.5;
+  text-align: center;
+  text-wrap: balance;
+}
+.tour-reading b { color: #ffda9c; margin-right: .35em; }
+
+/* Keep each drawing and its text equivalent in sync, including without scripts. */
+.tour-view :is(.first, .second, .third),
+#front:checked ~ svg .back-copper,
+#back:checked ~ svg .front-copper { display: none; }
+.tour-view input:nth-of-type(1):checked ~ * .first,
+.tour-view input:nth-of-type(2):checked ~ * .second,
+.tour-view input:nth-of-type(3):checked ~ * .third { display: inline; }
+#r680:checked ~ svg .glow { opacity: .4; }
+
+.via-simulation, .via-files {
+  border-top: 1px solid var(--rule);
+  padding-block: clamp(42px, 5vw, 76px);
+}
+.via-simulation h2, .via-files h2 { font-size: clamp(1.85rem, 3vw, 2.85rem); }
+.via-simulation .tour-view circle { fill: #ffda9c; }
+.plot-grid, .plot-line, .cursor { fill: none; stroke: #5c7595; }
+.plot-line { stroke: #70e3ff; stroke-width: 3; stroke-linejoin: round; }
+.cursor { stroke: #ffda9c; stroke-width: 2; stroke-dasharray: 5 4; }
+.via-files { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--grid-gap); }
+.via-files dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(9rem, 1fr) minmax(0, 3fr);
+  row-gap: 20px;
+}
+.via-files dt { color: var(--ink); font-weight: 630; padding-right: 16px; }
+.via-files dd { margin: 0; }
+.via-files code { color: var(--blue-dark); overflow-wrap: anywhere; }
+
+@media (max-width: 900px) {
+  .via-simulation, .via-files { max-width: 640px; }
+  .tour-panel, .via-files { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .tour-steps .tour-copy { padding: 26px 24px 0; }
+  .tour-copy p:not([class]) { max-width: none; }
+  .tour-steps > label { gap: 6px; padding: 10px 6px; font-size: .91rem; }
+}
+@media (max-width: 680px) {
+  .tour-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tour-steps > label { min-height: 48px; }
+  .tour-steps > .tour-panel { margin-top: 10px; }
+  .tour-steps .tour-copy { padding: 24px 18px 0; }
+  .tour-view { padding-top: 16px; }
+  .tour-view label { padding-inline: 12px; font-size: .88rem; }
+  .tour-reading { padding: 12px 16px; font-size: .9rem; }
+  .via-files dl { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .via-files dd + dt { margin-top: 14px; }
+}
+@media (forced-colors: active) {
+  .tour-steps input:checked + label, .tour-view input:checked + label { text-decoration: underline; }
+  .tour-view svg { forced-color-adjust: none; background: #071d3b; }
+}

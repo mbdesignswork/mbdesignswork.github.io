@@ -1,0 +1,90 @@
+const assert = require('node:assert/strict');
+const { readFileSync } = require('node:fs');
+const path = require('node:path');
+const test = require('node:test');
+
+const read = name => readFileSync(path.join(__dirname, '..', 'mbviacraft', name), 'utf8');
+const page = read('index.html');
+const css = read('tour.css');
+const tour = page.slice(page.indexOf('id="features"'), page.indexOf('<section class="via-feedback"'));
+const examples = [...tour.matchAll(/<fieldset class="tour-view">([\s\S]*?)<\/fieldset>/g)].map(m => m[1]);
+
+test('workflow choices select distinct panels and have a single default', () => {
+  assert.match(page, /href="\/mbviacraft\/tour\.css\?v=\d+"/);
+  assert.match(page, /href="#features"/);
+  const ids = [...page.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]);
+  assert.equal(new Set(ids).size, ids.length);
+  const steps = [...tour.matchAll(/id="([^"]+)" name="workflow" aria-controls="([^"]+)"( checked)? \/>\s*<label for="\1">/g)];
+  assert.equal(steps.length, 4);
+  assert.equal(steps.filter(m => m[3]).length, 1);
+  assert.equal(new Set(steps.map(m => m[2])).size, steps.length);
+  for (const [, radio, panel] of steps) {
+    assert.ok(tour.includes(`class="tour-panel" id="${panel}"`));
+    assert.ok(css.includes(`#${radio}:checked ~ #${panel}`));
+  }
+});
+
+test('each illustration has its own labelled native controls and matching text results', () => {
+  assert.equal(examples.length, 5);
+  const groups = new Set(['workflow', 'view']);
+  for (const example of examples) {
+    assert.match(example, /<legend>[^<]+<\/legend>/);
+    assert.match(example, /<svg [^>]*role="img" aria-label="[^"]+"/);
+    assert.match(example, /class="tour-reading" aria-live="polite"/);
+    const controls = [...example.matchAll(/<input type="radio" id="([^"]+)" name="([^"]+)"( checked)? \/>\s*<label for="\1">[^<]+<\/label>/g)];
+    const results = [...example.matchAll(/<span class="(first|second|third)">/g)];
+    assert.ok(controls.length >= 2);
+    assert.equal(controls.length, results.length);
+    assert.equal(controls.filter(m => m[3]).length, 1);
+    const group = controls[0][2];
+    assert.ok(!groups.has(group) && controls.every(m => m[2] === group));
+    groups.add(group);
+    results.forEach(([, state], i) => {
+      assert.ok(css.includes(`input:nth-of-type(${i + 1}):checked ~ * .${state}`));
+    });
+  }
+  assert.match(css, /input:focus-visible \+ label/);
+  assert.match(css, /#front:checked ~ svg \.back-copper/);
+  assert.match(css, /#back:checked ~ svg \.front-copper/);
+});
+
+test('indicator estimates and the ideal RC plots agree with the stated component values', () => {
+  const indicator = examples.find(html => html.includes('name="resistance"'));
+  for (const ohms of [330, 680]) {
+    const current = ((3.3 - 2) * 1000 / ohms).toFixed(2);
+    assert.ok(indicator.includes(`${current} mA</b> estimated through D1 at ${ohms} Ω`));
+  }
+  const scope = examples.find(html => html.includes('name="analysis"'));
+  const tau = 1000 * 100e-9;
+  const cutoff = 1 / (2 * Math.PI * tau);
+  assert.ok(scope.includes(`${(cutoff / 1000).toFixed(2)} kHz`));
+  assert.ok(scope.includes(`${(3.3 * (1 - Math.exp(-1))).toFixed(2)} V at 100 µs`));
+  // The chart spans 0 to 500 µs or 100 Hz to 100 kHz on a log scale.
+  const curves = [...scope.matchAll(/<polyline class="plot-line" points="([^"]+)"/g)];
+  assert.equal(curves.length, 2);
+  curves.forEach(([, points], index) => {
+    const samples = points.split(' ').map(pair => pair.split(',').map(Number));
+    assert.equal(samples[0][0], 62);
+    assert.equal(samples.at(-1)[0], 442);
+    for (const [x, y] of samples) {
+      const fraction = (x - 62) / 380;
+      const time = fraction * 500e-6;
+      const frequency = 100 * 1000 ** fraction;
+      const expected = index === 0
+        ? 18 + 160 * Math.exp(-time / tau)
+        : 18 + 40 * Math.log10(1 + (frequency / cutoff) ** 2);
+      assert.ok(Math.abs(y - expected) < 0.06, `chart ${index}, x=${x}`);
+    }
+  });
+  assert.match(scope, /class="plot-line" d="M62 178L442 18"/);
+});
+
+test('the illustrated tour keeps model and import limits visible and uses local assets', () => {
+  for (const phrase of ['SamacSys', 'ngspice', 'compatible SPICE models', 'separate copies',
+    'Round-trip compatibility with Altium is not guaranteed', 'schematic and PCB PDFs',
+    'GLB', 'STEP', 'local Model Context Protocol (MCP) bridge']) {
+    assert.ok(tour.includes(phrase), phrase);
+  }
+  assert.doesNotMatch(tour, /<(?:script|iframe|form)\b|(?:src|href)="(?:https?:)?\/\//i);
+  assert.doesNotMatch(css, /@import|url\(/i);
+});

@@ -17,7 +17,8 @@
   <link rel="icon" type="image/svg+xml" href="/mbviacraft/ViaCraft.svg" />
   <link rel="preload" href="/assets/geist.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/style.css?v=24" />
-  <link rel="stylesheet" href="/mbviacraft/preview.css?v=4" />
+  <link rel="stylesheet" href="/mbviacraft/preview.css?v=5" />
+  <link rel="stylesheet" href="/mbviacraft/tour.css?v=1" />
   <script defer src="/navigation.js"></script>
   <script defer src="/mbviacraft/intro.js"></script>
   <script defer src="/mbviacraft/beta.js"></script>
@@ -112,6 +113,7 @@
             <a href="#join-beta" class="btn btn-primary">Join the Beta <svg width="20" height="20" aria-hidden="true"><use href="/assets/icons.svg#ArrowRight"></use></svg></a>
             <a href="https://viacraft.mbdesignswork.com/" class="btn btn-secondary">Sign in or register</a>
           </div>
+          <a class="tour-link" href="#features">Explore the workflow <span aria-hidden="true">↓</span></a>
         </div>
         <figure class="via-demo">
           <fieldset>
@@ -141,12 +143,13 @@
             <svg width="22" height="22" viewBox="0 0 22 22" fill="currentColor" aria-hidden="true">
               <path d="M0 0h10v10H0zM12 0h10v10H12zM0 12h10v10H0zM12 12h10v10H12z" />
             </svg>
-            Windows beta
+            Private Windows beta
           </h2>
-          <p><a class="beta-passkey" href="https://viacraft.mbdesignswork.com/#beta">Join the list with a passkey</a> and check back in your account. To get an invitation by email, open the draft and press <strong>Send</strong>. No design files needed.</p>
+          <p>Check your account for updates. For an email invitation, open the draft and press <strong>Send</strong>. No design files needed.</p>
           <p class="via-availability">You can request an invitation without a ViaCraft account. No public download is available yet.</p>
         </div>
         <div class="beta-actions">
+          <a class="btn beta-account" href="https://viacraft.mbdesignswork.com/#beta">Join with your account</a>
           <a class="btn beta-mail" href="mailto:michael@mbdesignswork.com?subject=MB%20ViaCraft%20Windows%20beta&amp;body=Hi%20Michael%2C%0D%0A%0D%0APlease%20send%20me%20an%20invitation%20to%20try%20the%20MB%20ViaCraft%20Windows%20beta%20when%20it%20is%20available.%0D%0A%0D%0AThanks%21">
             <svg width="21" height="21" aria-hidden="true"><use href="/assets/icons.svg#Mail"></use></svg>
             Open email draft
@@ -160,41 +163,302 @@
       </div>
     </section>
 
-    <section class="section site-width via-features" id="features" aria-labelledby="feature-heading">
-      <p class="eyebrow">Inside the editor</p>
+    <section class="section site-width via-features" id="features" aria-labelledby="feature-heading" tabindex="-1">
+      <p class="eyebrow">Interactive tour</p>
       <h2 id="feature-heading">From schematic to board</h2>
-      <div class="via-columns">
-        <div>
-          <svg width="32" height="32" aria-hidden="true"><use href="/assets/icons.svg#CircuitBoard"></use></svg>
-          <h3>Edit in one window</h3>
-          <p>Switch between editable schematic and PCB tabs. Use <strong>Save All</strong> to save both at once.</p>
+      <p>Switch between editable schematic and PCB tabs in ViaCraft and use <strong>Save All</strong> to save both. Try each step below with an illustrated example.</p>
+
+      <fieldset class="tour-steps">
+        <legend>Choose a workflow step</legend>
+        <input type="radio" id="edit-step" name="workflow" aria-controls="edit-example" checked />
+        <label for="edit-step"><span>01</span> Schematic</label>
+        <input type="radio" id="parts-step" name="workflow" aria-controls="parts-example" />
+        <label for="parts-step"><span>02</span> Parts</label>
+        <input type="radio" id="pcb-step" name="workflow" aria-controls="pcb-example" />
+        <label for="pcb-step"><span>03</span> PCB layers</label>
+        <input type="radio" id="checks-step" name="workflow" aria-controls="checks-example" />
+        <label for="checks-step"><span>04</span> ERC &amp; DRC</label>
+
+        <div class="tour-panel" id="edit-example">
+          <div class="tour-copy">
+            <p class="tour-tag">Indicator board</p>
+            <h3>Set the LED current</h3>
+            <p>Place a resistor in series with D1, wire it to OUT1 and edit the value of R1. Give the signal a name you can follow on the PCB.</p>
+            <p>Compare two resistor values for a 3.3 V output and a red LED with a 2.0 V forward drop.</p>
+          </div>
+          <fieldset class="tour-view">
+            <legend>Choose the value of R1</legend>
+            <input type="radio" id="r330" name="resistance" checked />
+            <label for="r330">330 Ω</label>
+            <input type="radio" id="r680" name="resistance" />
+            <label for="r680">680 Ω</label>
+            <svg viewBox="0 0 480 220" role="img" aria-label="OUT1 supplies 3.3 V through R1 and red LED D1 to ground">
+              <defs>
+                <radialGradient id="led-glow">
+                  <stop stop-color="#ff3857" stop-opacity=".85"/>
+                  <stop offset="1" stop-color="#ff2948" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <g class="wire">
+                <path d="M40 111H175M251 111H313M353 111H416V165M397 165H435L416 185Z"/>
+                <path d="M25 94H95L112 111L95 128H25Z" fill="#11355b"/>
+              </g>
+              <text x="64" y="117">OUT1</text>
+              <text x="64" y="158" class="cyan">3.3 V</text>
+              <rect x="157" y="74" width="112" height="74" rx="6" class="selection"/>
+              <rect x="175" y="98" width="76" height="26" class="symbol"/>
+              <text x="213" y="57">R1</text>
+              <text x="213" y="178" class="first cyan">330 Ω</text>
+              <text x="213" y="178" class="second cyan">680 Ω</text>
+              <circle cx="335" cy="111" r="71" fill="url(#led-glow)" class="glow"/>
+              <path class="symbol" d="M313 86V136L353 111ZM353 86V136M323 76L344 55M334 55H344V65M342 79L363 58M353 58H363V68"/>
+              <text x="335" y="35">D1</text>
+              <text x="335" y="178">2.0 V</text>
+              <text x="416" y="209" class="cyan">GND</text>
+            </svg>
+            <div class="tour-reading" aria-live="polite">
+              <span class="first"><b>3.94 mA</b> estimated through D1 at 330 Ω</span>
+              <span class="second"><b>1.91 mA</b> estimated through D1 at 680 Ω</span>
+            </div>
+          </fieldset>
         </div>
-        <div>
-          <svg width="32" height="32" aria-hidden="true"><use href="/assets/icons.svg#Layers"></use></svg>
-          <h3>Review board changes</h3>
-          <p>Review changes from the schematic, then inspect the stackup, 2D layout or 3D board.</p>
+
+        <div class="tour-panel" id="parts-example">
+          <div class="tour-copy">
+            <p class="tour-tag">555 timer · SamacSys</p>
+            <h3>Match each pin to a pad</h3>
+            <p>Search for <strong>NE555P</strong> in SamacSys and choose Add to Design. Click to place the symbol with its linked footprint. You can also import a supplier ZIP with a STEP model.</p>
+            <p>Check the package, pin numbers and pin 1 orientation against the datasheet. Select a pin to find its hole on the DIP footprint.</p>
+          </div>
+          <fieldset class="tour-view">
+            <legend>Highlight a timer pin and its matching pad</legend>
+            <input type="radio" id="pin-out" name="timer-pin" checked />
+            <label for="pin-out">3 · OUT</label>
+            <input type="radio" id="pin-vcc" name="timer-pin" />
+            <label for="pin-vcc">8 · VCC</label>
+            <svg viewBox="0 0 480 220" role="img" aria-label="NE555P symbol beside a top view of the eight pads with a square pad at pin 1">
+              <rect x="55" y="39" width="130" height="152" class="symbol"/>
+              <path class="wire" d="M25 58H55M25 96H55M25 134H55M25 172H55M185 58H215M185 96H215M185 134H215M185 172H215"/>
+              <text x="120" y="24">U1 · NE555P</text>
+              <text x="370" y="24">DIP-8</text>
+              <g class="pin-labels">
+                <text x="89" y="64">GND</text><text x="89" y="102">TRIG</text>
+                <text x="89" y="140">OUT</text><text x="89" y="178">RST</text>
+                <text x="153" y="64">VCC</text><text x="153" y="102">DIS</text>
+                <text x="153" y="140">THR</text><text x="153" y="178">CV</text>
+              </g>
+              <path d="M296 40H356a14 14 0 0 0 28 0H444V190H296Z" fill="#143462" stroke="#ddefff" stroke-width="2"/>
+              <g fill="#102039" stroke="#f7c475" stroke-width="8">
+                <rect x="305" y="49" width="18" height="18"/>
+                <circle cx="314" cy="96" r="9"/><circle cx="314" cy="134" r="9"/><circle cx="314" cy="172" r="9"/>
+                <circle cx="426" cy="58" r="9"/><circle cx="426" cy="96" r="9"/><circle cx="426" cy="134" r="9"/><circle cx="426" cy="172" r="9"/>
+              </g>
+              <g class="pin-labels">
+                <text x="346" y="64">1</text><text x="346" y="102">2</text><text x="346" y="140">3</text><text x="346" y="178">4</text>
+                <text x="394" y="64">8</text><text x="394" y="102">7</text><text x="394" y="140">6</text><text x="394" y="178">5</text>
+              </g>
+              <g class="first">
+                <path class="selection" d="M17 118H117V150H17Z"/>
+                <circle class="selection" cx="314" cy="134" r="18"/>
+                <text x="40" y="129" class="cyan">3</text>
+              </g>
+              <g class="second">
+                <path class="selection" d="M125 42H223V74H125Z"/>
+                <circle class="selection" cx="426" cy="58" r="18"/>
+                <text x="200" y="53" class="cyan">8</text>
+              </g>
+            </svg>
+            <div class="tour-reading" aria-live="polite">
+              <span class="first"><b>OUT → pad 3</b> Third hole down on the left</span>
+              <span class="second"><b>VCC → pad 8</b> Top right, opposite pin 1</span>
+            </div>
+          </fieldset>
         </div>
-        <div>
-          <svg width="32" height="32" aria-hidden="true"><use href="/assets/icons.svg#Box"></use></svg>
-          <h3>Find and import parts</h3>
-          <p>Search local libraries or import a ZIP with symbols, linked footprints and optional STEP models.</p>
+
+        <div class="tour-panel" id="pcb-example">
+          <div class="tour-copy">
+            <p class="tour-tag">555 timer · Layout</p>
+            <h3>Follow OUT through a via</h3>
+            <p>Review the changes from the schematic, place the timer and route its output to the header. A via takes the trace through the board.</p>
+            <p>Isolate each copper layer to see where the route changes sides. Inspect the stackup to see what separates the layers.</p>
+          </div>
+          <fieldset class="tour-view">
+            <legend>Choose visible copper layers</legend>
+            <input type="radio" id="both" name="copper" checked />
+            <label for="both">Both</label>
+            <input type="radio" id="front" name="copper" />
+            <label for="front">Front</label>
+            <input type="radio" id="back" name="copper" />
+            <label for="back">Back</label>
+            <svg viewBox="0 0 480 220" role="img" aria-label="Top view of a route from U1 pad 3 on front copper through a via to J1 pad 2 on back copper">
+              <rect x="13" y="8" width="454" height="204" rx="18" fill="#0b2c45" stroke="#5c96be" stroke-width="2"/>
+              <path d="M64 37H106a12 12 0 0 0 24 0H172V181H64ZM373 47H425V173H373Z" fill="none" stroke="#a9c2d6" stroke-width="2"/>
+              <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <g class="front-copper" stroke="#ff526a">
+                  <path d="M169 52L197 24H352L398 70" opacity=".55" stroke-width="6"/>
+                  <path d="M67 128H103L122 147H224L261 110" stroke-width="7"/>
+                </g>
+                <g class="back-copper" stroke="#409cff">
+                  <path d="M67 52L33 86V165L62 194H354L398 150" opacity=".65" stroke-width="6"/>
+                  <path d="M261 110L303 68H338L380 110H398" stroke-width="7"/>
+                </g>
+              </g>
+              <g stroke="#ffce85" stroke-width="9" fill="#04122a">
+                <rect x="58" y="43" width="18" height="18"/>
+                <circle cx="67" cy="90" r="9"/><circle cx="67" cy="128" r="9"/><circle cx="67" cy="166" r="9"/>
+                <circle cx="169" cy="52" r="9"/><circle cx="169" cy="90" r="9"/><circle cx="169" cy="128" r="9"/><circle cx="169" cy="166" r="9"/>
+                <rect x="389" y="61" width="18" height="18"/><circle cx="398" cy="110" r="9"/><circle cx="398" cy="150" r="9"/>
+                <circle cx="261" cy="110" r="8" stroke-width="7"/>
+              </g>
+              <text x="119" y="68">U1</text><text x="39" y="134">3</text>
+              <text x="398" y="37">J1</text><text x="440" y="116">2</text>
+              <path d="M261 132V147" class="wire"/>
+              <text x="261" y="168" class="cyan">Via</text>
+            </svg>
+            <div class="tour-reading" aria-live="polite">
+              <span class="first"><b>OUT</b> U1.3 → via → J1.2</span>
+              <span class="second"><b>Front copper</b> U1.3 to the via</span>
+              <span class="third"><b>Back copper</b> Via to J1.2</span>
+            </div>
+          </fieldset>
         </div>
+
+        <div class="tour-panel" id="checks-example">
+          <div class="tour-copy">
+            <p class="tour-tag">555 timer · Rule checks</p>
+            <h3>Find a gap or a tight spot</h3>
+            <p>Run the electrical rules check (ERC) to catch an unconnected pin on the schematic. On the PCB, run the design rules check (DRC) to find traces that sit too close together.</p>
+            <p>Review each finding, correct the design and run the check again.</p>
+          </div>
+          <fieldset class="tour-view">
+            <legend>Choose an example rule violation</legend>
+            <input type="radio" id="erc" name="check" checked />
+            <label for="erc">ERC</label>
+            <input type="radio" id="drc" name="check" />
+            <label for="drc">DRC</label>
+            <svg viewBox="0 0 480 220" role="img" aria-label="Example rule violation and location">
+              <g class="first">
+                <rect x="38" y="42" width="133" height="136" class="symbol"/>
+                <text x="103" y="95">U1</text><text x="103" y="124">NE555P</text>
+                <path d="M171 110H222" class="wire"/>
+                <text x="196" y="98">3</text>
+                <path d="M264 110H368L392 86H449V134H392L368 110" class="wire"/>
+                <text x="418" y="116">OUT</text>
+                <circle cx="222" cy="110" r="5" fill="#ffce85"/>
+                <circle cx="243" cy="110" r="34" class="violation"/>
+                <path d="M243 76L283 36H312" class="violation"/>
+                <text x="382" y="42">Open pin</text>
+              </g>
+              <g class="second">
+                <path d="M48 41H139L189 91H432M48 179H139L189 129H432" fill="none" stroke="#f34c64" stroke-width="22"/>
+                <g stroke="#ffd285" stroke-width="11" fill="#071d3b">
+                  <circle cx="48" cy="41" r="16"/><circle cx="48" cy="179" r="16"/>
+                  <circle cx="432" cy="91" r="13"/><circle cx="432" cy="129" r="13"/>
+                </g>
+                <text x="112" y="78">OUT</text><text x="112" y="153">VCC</text>
+                <path d="M277 40V102M270 92L277 102L284 92M277 118V181M270 128L277 118L284 128" fill="none" stroke="white" stroke-width="2"/>
+                <text x="277" y="32">0.12 mm gap</text>
+                <text x="277" y="203">0.20 mm minimum</text>
+              </g>
+            </svg>
+            <div class="tour-reading" aria-live="polite">
+              <span class="first"><b>Unconnected pin</b> Extend the OUT wire to U1 pin 3.</span>
+              <span class="second"><b>Clearance</b> Increase the gap from 0.12 mm to at least 0.20 mm.</span>
+            </div>
+          </fieldset>
+        </div>
+      </fieldset>
+    </section>
+
+    <section class="site-width via-simulation" aria-labelledby="simulation-heading">
+      <div class="tour-panel">
+        <div class="tour-copy">
+          <p class="eyebrow">ngspice simulation</p>
+          <h2 id="simulation-heading">What gets through the filter?</h2>
+          <p>Connect a 1 kΩ resistor in series and a 100 nF capacitor from OUT to ground. Compare the voltage at OUT over time, across frequencies and as you sweep the DC input.</p>
+          <p>These plots use ideal component equations. In ViaCraft, check that your parts have compatible SPICE models and that the model pins match the symbols. Some vendor models may need changes or fail to run.</p>
+        </div>
+        <fieldset class="tour-view">
+          <legend>Compare calculated responses of an unloaded RC low-pass filter</legend>
+          <input type="radio" id="transient" name="analysis" checked />
+          <label for="transient">Transient</label>
+          <input type="radio" id="ac" name="analysis" />
+          <label for="ac">AC</label>
+          <input type="radio" id="dc" name="analysis" />
+          <label for="dc">DC</label>
+          <svg viewBox="0 0 480 220" role="img" aria-label="Ideal RC low-pass filter response for the selected analysis">
+            <path class="plot-grid" d="M62 18H442V178H62ZM62 58H442M62 98H442M62 138H442"/>
+            <g class="first">
+              <path class="plot-grid" d="M138 18V178M214 18V178M290 18V178M366 18V178"/>
+              <text x="30" y="24">3.3 V</text><text x="35" y="184">0 V</text>
+              <text x="62" y="205">0</text><text x="138" y="205">100</text><text x="420" y="205">500 µs</text>
+              <polyline class="plot-line" points="62,178 81,142.6 100,115 119,93.6 138,76.9 157,63.8 176,53.7 195,45.8 214,39.7 233,34.9 252,31.1 271,28.2 290,26 309,24.2 328,22.8 347,21.8 366,20.9 385,20.3 404,19.8 423,19.4 442,19.1"/>
+              <path class="cursor" d="M138 178V76.9H62"/>
+              <circle cx="138" cy="76.9" r="6"/>
+              <text x="258" y="103">2.09 V at 100 µs</text>
+            </g>
+            <g class="second">
+              <path class="plot-grid" d="M188.67 18V178M315.33 18V178"/>
+              <text x="30" y="24">0 dB</text><text x="30" y="104">−20</text><text x="30" y="184">−40</text>
+              <text x="62" y="205">100 Hz</text><text x="189" y="205">1 kHz</text><text x="315" y="205">10 kHz</text><text x="430" y="205">100 kHz</text>
+              <polyline class="plot-line" points="62,18.1 81,18.1 100,18.3 119,18.5 138,19.1 157,20 176,21.9 195,25 214,30 233,37 252,45.8 271,55.9 290,66.9 309,78.4 328,90.1 347,102 366,113.9 385,125.9 404,137.9 423,149.9 442,161.9"/>
+              <path class="cursor" d="M214 178V30H62"/>
+              <circle cx="214" cy="30" r="6"/>
+              <text x="142" y="103">1.59 kHz</text>
+            </g>
+            <g class="third">
+              <path class="plot-grid" d="M157 18V178M252 18V178M347 18V178"/>
+              <text x="30" y="24">3.3 V</text><text x="35" y="184">0 V</text>
+              <text x="62" y="205">0 V</text><text x="252" y="205">Input</text><text x="431" y="205">3.3 V</text>
+              <path class="plot-line" d="M62 178L442 18"/>
+              <path class="cursor" d="M252 178V98H62"/>
+              <circle cx="252" cy="98" r="6"/>
+              <text x="157" y="63">1.65 V out</text>
+            </g>
+          </svg>
+          <div class="tour-reading" aria-live="polite">
+            <span class="first"><b>Transient</b> After a 3.3 V step, OUT reaches 63% of its final voltage in 100 µs.</span>
+            <span class="second"><b>AC</b> Gain falls to −3 dB at 1.59 kHz and drops by about 20 dB per decade above the cutoff.</span>
+            <span class="third"><b>DC</b> With no load, OUT follows the input from 0 to 3.3 V.</span>
+          </div>
+        </fieldset>
       </div>
     </section>
 
     <section class="site-width via-sample" aria-labelledby="sample-heading">
       <p class="eyebrow">Sample project</p>
       <h2 id="sample-heading">A 555 timer board in 3D</h2>
+      <p>Inspect the assembly from different angles. Check the header position, then look closely at how the timer model lines up with its footprint.</p>
       <div class="via-renders">
         <figure>
           <div><img src="555-board.png" alt="Blue PCB with the 555 timer between a three-pin header and two resistors" width="2272" height="1736" loading="lazy" /></div>
-          <figcaption>Angled view of the 555 timer board</figcaption>
+          <figcaption>Check the space around the three-pin header.</figcaption>
         </figure>
         <figure>
           <div><img src="555-detail.png" alt="Four silver leads bend from the timer into copper pads beside an orange capacitor" width="2272" height="1736" loading="lazy" /></div>
-          <figcaption>DIP leads and copper traces up close</figcaption>
+          <figcaption>Compare the DIP leads with the row of copper pads.</figcaption>
         </figure>
       </div>
+    </section>
+
+    <section class="site-width via-files" aria-labelledby="files-heading">
+      <div>
+        <p class="eyebrow">Project files</p>
+        <h2 id="files-heading">Bring in a design and share the results</h2>
+        <a class="tour-link" href="#join-beta">Join the Windows beta <span aria-hidden="true">↑</span></a>
+      </div>
+      <dl>
+        <dt>KiCad files</dt>
+        <dd>Open and edit native KiCad schematics (<code>.kicad_sch</code>) and boards (<code>.kicad_pcb</code>) in the same window.</dd>
+        <dt>Altium imports</dt>
+        <dd>Import supported Altium designs into separate copies. Review symbols, footprints, nets and layer assignments against the originals. Round-trip compatibility with Altium is not guaranteed.</dd>
+        <dt>PDF reviews</dt>
+        <dd>Export schematic and PCB PDFs. Share the circuit with a reviewer and include the board layers they need to check the routing.</dd>
+        <dt>GLB and STEP</dt>
+        <dd>Share a GLB for a 3D preview or export STEP to check the board and connector positions against an enclosure in CAD. Check for missing part models first.</dd>
+        <dt>Local MCP bridge</dt>
+        <dd>Connect a compatible AI client through the local Model Context Protocol (MCP) bridge. Check the client’s data settings before sharing a project. Ask “Which header pin connects to OUT?” and verify the answer on the board.</dd>
+      </dl>
     </section>
 
     <section class="via-feedback" aria-labelledby="feedback-heading">

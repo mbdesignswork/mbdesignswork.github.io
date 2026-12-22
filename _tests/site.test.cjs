@@ -105,7 +105,9 @@ test('the Windows beta opens an addressed invitation request without offering an
   const links = [...beta.matchAll(/<a\b[^>]*href="([^"]+)"/g)];
   assert.equal(links.length, 2);
   assert.equal(links[0][1], 'https://viacraft.mbdesignswork.com/#beta');
-  assert.match(beta, /Join the list with a passkey/);
+  assert.match(beta, /href="https:\/\/viacraft\.mbdesignswork\.com\/#beta"[^>]*>Join with your account<\/a>/);
+  assert.match(beta, /Private Windows beta/);
+  assert.doesNotMatch(preview, /passkey/i);
   const draft = new URL(links[1][1].replaceAll('&amp;', '&'));
   assert.equal(draft.protocol, 'mailto:');
   assert.equal(draft.pathname, 'michael@mbdesignswork.com');
