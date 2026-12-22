@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MB ViaCraft – Schematic and PCB Editor for Windows | MB Designs Work</title>
-  <meta name="description" content="Preview MB ViaCraft and request a Windows beta invitation. Edit schematics and PCBs, review board changes and work with native KiCad files in one window." />
+  <meta name="description" content="Explore the MB ViaCraft Windows beta. Edit native KiCad files, simulate circuits, check PCB fit with SolidCraft and preview your exports." />
   <link rel="canonical" href="https://mbdesignswork.com/mbviacraft/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="MB Designs Work" />
   <meta property="og:title" content="MB ViaCraft – Schematic and PCB Editor for Windows" />
-  <meta property="og:description" content="Explore a development preview of MB ViaCraft. Edit native KiCad files, review board changes and search local libraries in one window." />
+  <meta property="og:description" content="Try the MB ViaCraft tour. Trace a signal from schematic to PCB, compare enclosure clearances and explore the Windows beta." />
   <meta property="og:url" content="https://mbdesignswork.com/mbviacraft/" />
   <meta property="og:image" content="https://mbdesignswork.com/mbviacraft/preview.png" />
   <meta property="og:image:alt" content="Red and blue MB ViaCraft logo beside an illustrated circuit board" />
@@ -18,7 +18,7 @@
   <link rel="preload" href="/assets/geist.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/style.css?v=24" />
   <link rel="stylesheet" href="/mbviacraft/preview.css?v=5" />
-  <link rel="stylesheet" href="/mbviacraft/tour.css?v=1" />
+  <link rel="stylesheet" href="/mbviacraft/tour.css?v=2" />
   <script defer src="/navigation.js"></script>
   <script defer src="/mbviacraft/intro.js"></script>
   <script defer src="/mbviacraft/beta.js"></script>
@@ -32,7 +32,7 @@
       "name": "MB ViaCraft",
       "url": "https://mbdesignswork.com/mbviacraft/",
       "image": "https://mbdesignswork.com/mbviacraft/preview.png",
-      "description": "A schematic and PCB editor for Windows in active development, built on KiCad 10.0.6 and using native KiCad files.",
+      "description": "Windows development preview built on KiCad 10.0.6 with native schematic and PCB editing, ngspice simulation and an optional SolidCraft connection.",
       "operatingSystem": "Windows",
       "applicationCategory": "DesignApplication",
       "creativeWorkStatus": "Development preview",
@@ -108,12 +108,15 @@
             <p class="intro-fallback" hidden>The intro is unavailable. You can still explore the editor features below.</p>
           </div>
           <p class="via-subtitle">Schematic and PCB design for Windows.</p>
-          <p class="hero-text">Edit your schematic and board in one window. MB ViaCraft is built on KiCad 10.0.6 and uses native KiCad files.</p>
+          <p class="hero-text">Edit native KiCad files in one window. Simulate your circuit, route the board and check how it fits inside an enclosure with the optional SolidCraft connection.</p>
           <div class="hero-buttons">
             <a href="#join-beta" class="btn btn-primary">Join the Beta <svg width="20" height="20" aria-hidden="true"><use href="/assets/icons.svg#ArrowRight"></use></svg></a>
             <a href="https://viacraft.mbdesignswork.com/" class="btn btn-secondary">Sign in or register</a>
           </div>
-          <a class="tour-link" href="#features">Explore the workflow <span aria-hidden="true">↓</span></a>
+          <div class="via-jumps">
+            <a class="tour-link" href="#features">Try the editor tour <span aria-hidden="true">↓</span></a>
+            <a class="tour-link" href="#enclosure">Test the enclosure fit <span aria-hidden="true">↓</span></a>
+          </div>
         </div>
         <figure class="via-demo">
           <fieldset>
@@ -441,6 +444,55 @@
       </div>
     </section>
 
+    <section class="site-width via-case" id="enclosure" aria-labelledby="case-heading">
+      <div class="case-copy">
+        <p class="eyebrow">MB SolidCraft · Optional integration</p>
+        <h2 id="case-heading">Does the board still fit?</h2>
+        <p>Link a saved PCB to a tray and lid. With auto-update on, ViaCraft refreshes the linked board after a save. The existing case and board origin stay in place.</p>
+        <p>Try the two saved versions of this timer board. The right edge moves by 3 mm. Watch what happens to the clearance at the wall.</p>
+        <p class="case-note">Requires a separate SolidCraft 0.68.0 installation on Windows x64. Check cutouts, tolerances and any missing component models before building a case.</p>
+      </div>
+      <fieldset class="via-compare case-compare">
+        <legend>Compare two saved PCB widths inside the same enclosure</legend>
+        <input type="radio" name="case-width" id="case-original" checked />
+        <label for="case-original">44 mm board</label>
+        <input type="radio" name="case-width" id="case-wider" />
+        <label for="case-wider">47 mm board</label>
+        <figure class="sample-first">
+          <img src="timer-case.png" width="1280" height="820" loading="lazy" alt="555 timer assembly inside a translucent blue tray with room at the right edge" />
+          <div class="edge-cut" aria-hidden="true"><span>PCB</span><i></i><b>Wall</b></div>
+          <figcaption><strong>1.5 mm clear</strong><span>Right wall · original board</span></figcaption>
+        </figure>
+        <figure class="sample-second">
+          <img src="timer-case-wide.png" width="1280" height="820" loading="lazy" alt="Revised timer assembly extending into the right wall of the original tray" />
+          <div class="edge-cut" aria-hidden="true"><span>PCB</span><i></i><b>Wall</b></div>
+          <figcaption><strong>1.5 mm overlap</strong><span>Right wall · wider board</span></figcaption>
+        </figure>
+      </fieldset>
+    </section>
+
+    <section class="site-width via-start" id="workspace" aria-labelledby="workspace-heading">
+      <div class="case-copy">
+        <p class="eyebrow">Windows workspace</p>
+        <h2 id="workspace-heading">Pick up where you left off</h2>
+        <p>Open a project, start a new one or search your recent work. Pin a project to keep it at the top. Choose <strong>Review</strong> to look for missing libraries and models before sharing.</p>
+        <p>Try both color themes here. In ViaCraft, press <kbd>Ctrl</kbd> + <kbd>T</kbd> in Projects or use the theme picker below the editor. Your PCB layer colors stay the same.</p>
+      </div>
+      <fieldset class="via-compare workspace-compare">
+        <legend>Preview the Projects window with sample project names</legend>
+        <input type="radio" name="project-theme" id="theme-dark" checked />
+        <label for="theme-dark">ViaCraft Dark</label>
+        <input type="radio" name="project-theme" id="theme-christmas" />
+        <label for="theme-christmas">Christmas</label>
+        <figure class="sample-first">
+          <img src="projects-dark.png" width="1395" height="855" loading="lazy" alt="Dark Projects window with Open project, New project and a pinned timer example" />
+        </figure>
+        <figure class="sample-second">
+          <img src="projects-christmas.png" width="1395" height="855" loading="lazy" alt="The same Projects window with green panels, gold details and a Christmas tree made of circuit traces" />
+        </figure>
+      </fieldset>
+    </section>
+
     <section class="site-width via-files" aria-labelledby="files-heading">
       <div>
         <p class="eyebrow">Project files</p>
@@ -448,16 +500,22 @@
         <a class="tour-link" href="#join-beta">Join the Windows beta <span aria-hidden="true">↑</span></a>
       </div>
       <dl>
+        <dt>Windows beta</dt>
+        <dd>Built on the open-source KiCad 10.0.6 editor. Local editing works without an account. Beta access is by invitation.</dd>
         <dt>KiCad files</dt>
         <dd>Open and edit native KiCad schematics (<code>.kicad_sch</code>) and boards (<code>.kicad_pcb</code>) in the same window.</dd>
         <dt>Altium imports</dt>
-        <dd>Import supported Altium designs into separate copies. Review symbols, footprints, nets and layer assignments against the originals. Round-trip compatibility with Altium is not guaranteed.</dd>
+        <dd>Import supported Altium projects, schematics and boards into separate copies. Compare symbols, nets, copper pours and rules with the originals. Keep the originals for native revisions. Round-trip compatibility with Altium is not guaranteed.</dd>
         <dt>PDF reviews</dt>
-        <dd>Export schematic and PCB PDFs. Share the circuit with a reviewer and include the board layers they need to check the routing.</dd>
+        <dd>Preview your saved design in Print &amp; Export. Export schematic and PCB PDFs, including selected assembly views and board layers.</dd>
         <dt>GLB and STEP</dt>
         <dd>Share a GLB for a 3D preview or export STEP to check the board and connector positions against an enclosure in CAD. Check for missing part models first.</dd>
+        <dt>Save to GitHub</dt>
+        <dd>Review the destination and file list before you push. Opt in to include a portable SolidCraft ZIP with the editable case, a board copy, a preview and supported project models. Check library permissions first.</dd>
         <dt>Local MCP bridge</dt>
-        <dd>Connect a compatible AI client through the local Model Context Protocol (MCP) bridge. Check the client’s data settings before sharing a project. Ask “Which header pin connects to OUT?” and verify the answer on the board.</dd>
+        <dd>Connect a compatible AI client through the local Model Context Protocol (MCP) bridge. Inspect a saved board or ask for the case dimensions. Live editing requires explicit setup. Check your AI client’s data settings before giving it access.</dd>
+        <dt>Privacy</dt>
+        <dd>Automatic telemetry is off by default in the ViaCraft build and its linked SolidCraft sessions. Preview diagnostics locally and choose what to share. Account services, online parts searches and GitHub use the network when you use them.</dd>
       </dl>
     </section>
 

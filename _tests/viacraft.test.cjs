@@ -88,3 +88,24 @@ test('the illustrated tour keeps model and import limits visible and uses local 
   assert.doesNotMatch(tour, /<(?:script|iframe|form)\b|(?:src|href)="(?:https?:)?\/\//i);
   assert.doesNotMatch(css, /@import|url\(/i);
 });
+
+test('ViaCraft distinguishes beta access, local work and optional sharing', () => {
+  for (const claim of ['open-source KiCad 10.0.6', 'Local editing works without an account',
+    'separate SolidCraft 0.68.0 installation', 'Opt in to include', 'Live editing requires explicit setup',
+    'Automatic telemetry is off by default', '1.5 mm overlap', '1.5 mm clear']) {
+    assert.ok(tour.includes(claim), claim);
+  }
+  for (const group of ['case-width', 'project-theme']) {
+    const inputs = [...tour.matchAll(new RegExp('<input type="radio" name="' + group + '" id="([^"]+)"([^>]*)>', 'g'))];
+    assert.equal(inputs.length, 2);
+    assert.equal(inputs.filter(m => m[2].includes('checked')).length, 1);
+    for (const m of inputs) assert.ok(tour.includes('<label for="' + m[1] + '">'));
+  }
+  const samples = [...tour.matchAll(/<img src="((?:timer-case|projects-)[^"]*\.png)" width="(\d+)" height="(\d+)"/g)];
+  assert.equal(samples.length, 4);
+  for (const [, name, width, height] of samples) {
+    const png = readFileSync(path.join(__dirname, '..', 'mbviacraft', name));
+    assert.equal(png.readUInt32BE(16), Number(width));
+    assert.equal(png.readUInt32BE(20), Number(height));
+  }
+});

@@ -197,3 +197,111 @@
   .tour-steps input:checked + label, .tour-view input:checked + label { text-decoration: underline; }
   .tour-view svg { forced-color-adjust: none; background: #071d3b; }
 }
+
+/* Saved timer assemblies and real Projects layouts. Both work without scripts. */
+.via-jumps { display: flex; flex-wrap: wrap; column-gap: 24px; }
+.via-case, .via-start {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+  align-items: center;
+  gap: var(--grid-gap);
+  border-top: 1px solid var(--rule);
+  padding-block: clamp(42px, 5vw, 76px);
+}
+.via-start { grid-template-columns: minmax(0, 6fr) minmax(0, 4fr); }
+.via-start .case-copy { grid-column: 2; grid-row: 1; }
+.case-copy h2 { font-size: clamp(1.85rem, 3vw, 2.85rem); }
+.case-copy p + p { margin-top: 16px; }
+.case-copy .case-note { font-size: .91rem; padding-left: 15px; border-left: 3px solid #8fb8ef; }
+.case-copy kbd { padding: 0 5px; border: 1px solid #b3c3d8; border-radius: 4px; color: var(--ink); }
+.via-compare {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  border: 1px solid var(--rule);
+  padding: 8px;
+  background: var(--mist);
+  border-radius: var(--radius);
+}
+.via-compare legend, .via-compare input {
+  position: absolute;
+  top: 20px;
+  left: 12px;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+.via-compare label {
+  cursor: pointer;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  min-height: 44px;
+  display: grid;
+  place-items: center;
+  padding: 5px;
+  font-size: clamp(.84rem, 1.3vw, 1rem);
+  font-weight: 620;
+  color: var(--ink);
+  text-align: center;
+}
+.via-compare label:hover { background: #e3ebf8; }
+.via-compare input:checked + label { background: var(--ink); color: white; }
+.via-compare input:focus-visible + label { outline: 3px solid var(--blue); outline-offset: 2px; }
+.via-compare figure {
+  display: none;
+  grid-column: 1 / -1;
+  overflow: hidden;
+  border-radius: 11px;
+  margin: 0;
+}
+.via-compare input:first-of-type:checked ~ .sample-first,
+.via-compare input:last-of-type:checked ~ .sample-second { display: block; }
+.via-compare img { display: block; width: 100%; height: auto; }
+.case-compare figure {
+  background: radial-gradient(ellipse at 50% 38%, white, #d8e6f9);
+}
+.case-compare figcaption {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  padding: 12px 16px;
+  background: white;
+  font-size: .93rem;
+}
+.case-compare strong { color: #05684c; font-size: 1.1rem; }
+.case-compare .sample-second strong { color: #a0321d; }
+@media (max-width: 900px) {
+  .via-case, .via-start { grid-template-columns: minmax(0, 1fr); max-width: 640px; gap: 22px; }
+  .via-start .case-copy { grid-column: auto; grid-row: auto; }
+}
+@media (forced-colors: active) {
+  .via-compare input:checked + label { border-color: ButtonText; text-decoration: underline; }
+}
+
+/* Detail at the right wall of the demo tray. Each segment is 1.5 mm. */
+.edge-cut {
+  margin: 0 4% 14px;
+  display: grid;
+  grid-template-columns: 6fr 1fr 1fr 2fr;
+  align-items: center;
+  background: #f8fbff;
+  border-radius: 6px;
+  overflow: hidden;
+  font-size: .76rem;
+  color: white;
+}
+.edge-cut span { background: #154969; padding: 3px 10px; text-align: right; font-weight: 650; }
+.edge-cut b { grid-area: 1 / 3 / 2 / 5; background: #53637b; padding-block: 12px; text-align: center; }
+.edge-cut i { grid-area: 1 / 2 / 2 / 3; height: 2px; background: #137659; }
+.edge-cut i::after { content: ""; height: 12px; display: block; position: relative; bottom: 5px; border-inline: 2px solid #137659; }
+.sample-second .edge-cut span { grid-area: 1 / 1 / 2 / 4; text-align: left; }
+.sample-second .edge-cut i { grid-area: 1 / 3 / 2 / 4; z-index: 1; height: calc(1.5em + 6px); background: repeating-linear-gradient(120deg, #a0321d 0 5px, #ffb086 5px 8px); }
+.sample-second .edge-cut i::after { display: none; }
+.sample-second .edge-cut b { padding-left: 33.3%; }
