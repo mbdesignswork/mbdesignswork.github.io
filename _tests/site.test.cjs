@@ -82,6 +82,14 @@ test('every page links to the MB ViaCraft development preview', () => {
   }
 });
 
+test('the ViaCraft account link is separate from requesting a beta invitation', () => {
+  const preview = pages.get('/mbviacraft/');
+  const portal = 'https://viacraft.mbdesignswork.com/';
+  assert.equal(preview.split(portal).length, 2);
+  assert.ok(preview.includes('<a href="' + portal + '" class="btn btn-secondary">Sign in or register</a>'));
+  assert.match(preview, /request an invitation without a ViaCraft account/);
+});
+
 test('the Windows beta opens an addressed invitation request without offering an installer', () => {
   const preview = pages.get('/mbviacraft/');
   assert.match(home, /Explore the Windows beta/);
