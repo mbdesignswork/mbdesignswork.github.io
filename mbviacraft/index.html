@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MB ViaCraft – Schematic and PCB Editor for Windows | MB Designs Work</title>
-  <meta name="description" content="Preview MB ViaCraft, a Windows schematic and PCB editor in active development. Built on KiCad 10.0.6, it works with native KiCad files in one window." />
+  <meta name="description" content="Preview MB ViaCraft and request a Windows beta invitation. Edit schematics and PCBs, review board changes and work with native KiCad files in one window." />
   <link rel="canonical" href="https://mbdesignswork.com/mbviacraft/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="MB Designs Work" />
@@ -17,9 +17,10 @@
   <link rel="icon" type="image/svg+xml" href="/mbviacraft/ViaCraft.svg" />
   <link rel="preload" href="/assets/geist.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/style.css?v=24" />
-  <link rel="stylesheet" href="/mbviacraft/preview.css?v=3" />
+  <link rel="stylesheet" href="/mbviacraft/preview.css?v=4" />
   <script defer src="/navigation.js"></script>
   <script defer src="/mbviacraft/intro.js"></script>
+  <script defer src="/mbviacraft/beta.js"></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -72,7 +73,7 @@
         <a href="/#pricing">Pricing</a>
         <a href="/#about">About</a>
       </nav>
-      <a href="/#contact" class="nav-cta"><span><span>Request a </span>quote</span> <svg width="20" height="20" aria-hidden="true"><use href="/assets/icons.svg#ArrowUpRight"></use></svg></a>
+      <a href="#join-beta" class="nav-cta">Join the Beta</a>
     </div>
   </header>
   <main id="main-content">
@@ -108,7 +109,7 @@
           <p class="via-subtitle">Schematic and PCB design for Windows.</p>
           <p class="hero-text">Edit your schematic and board in one window. MB ViaCraft is built on KiCad 10.0.6 and uses native KiCad files.</p>
           <div class="hero-buttons">
-            <a href="mailto:michael@mbdesignswork.com?subject=MB%20ViaCraft%20inquiry" class="btn btn-primary">Email Michael <svg width="20" height="20" aria-hidden="true"><use href="/assets/icons.svg#ArrowUpRight"></use></svg></a>
+            <a href="#join-beta" class="btn btn-primary">Join the Beta <svg width="20" height="20" aria-hidden="true"><use href="/assets/icons.svg#ArrowRight"></use></svg></a>
             <a href="#features" class="btn btn-secondary">Explore features</a>
           </div>
         </div>
@@ -133,16 +134,28 @@
       </div>
     </section>
 
-    <section class="via-beta" id="downloads" aria-labelledby="beta-heading">
-      <div class="site-width">
-        <h2 id="beta-heading">
-          <svg width="22" height="22" viewBox="0 0 22 22" fill="currentColor" aria-hidden="true">
-            <path d="M0 0h10v10H0zM12 0h10v10H12zM0 12h10v10H0zM12 12h10v10H12z" />
-          </svg>
-          Windows beta
-        </h2>
+    <section class="via-beta" id="join-beta" aria-labelledby="beta-heading" tabindex="-1">
+      <div class="site-width" id="downloads">
         <div class="via-release">
-          <p>MB ViaCraft is in development. No public download is available yet.</p>
+          <h2 id="beta-heading">
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="currentColor" aria-hidden="true">
+              <path d="M0 0h10v10H0zM12 0h10v10H12zM0 12h10v10H0zM12 12h10v10H12z" />
+            </svg>
+            Windows beta
+          </h2>
+          <p>Open the draft and press <strong>Send</strong> in your email app to request an invitation. No design files needed.</p>
+          <p class="via-availability">No public download is available yet.</p>
+        </div>
+        <div class="beta-actions">
+          <a class="btn beta-mail" href="mailto:michael@mbdesignswork.com?subject=MB%20ViaCraft%20Windows%20beta&amp;body=Hi%20Michael%2C%0D%0A%0D%0APlease%20send%20me%20an%20invitation%20to%20try%20the%20MB%20ViaCraft%20Windows%20beta%20when%20it%20is%20available.%0D%0A%0D%0AThanks%21">
+            <svg width="21" height="21" aria-hidden="true"><use href="/assets/icons.svg#Mail"></use></svg>
+            Open email draft
+          </a>
+          <div class="beta-contact">
+            <span id="beta-address">michael@mbdesignswork.com</span>
+            <button type="button" id="copy-address" aria-label="Copy email address" hidden>Copy</button>
+          </div>
+          <p class="beta-status" role="status"></p>
         </div>
       </div>
     </section>

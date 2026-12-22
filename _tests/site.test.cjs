@@ -72,7 +72,8 @@ test('every page links to the MB ViaCraft development preview', () => {
   const main = preview.match(/<main[^>]*>([\s\S]*?)<\/main>/)[1];
   assert.match(main, /Development preview/);
   assert.match(main, /native KiCad files/);
-  const contacts = [...main.matchAll(/href="(mailto:[^"]+)"/g)];
+  const feedback = main.match(/<section class="via-feedback"[^>]*>([\s\S]*?)<\/section>/)[1];
+  const contacts = [...feedback.matchAll(/href="(mailto:[^"]+)"/g)];
   assert.ok(contacts.length);
   for (const [, href] of contacts) {
     const mail = new URL(href);
@@ -81,12 +82,29 @@ test('every page links to the MB ViaCraft development preview', () => {
   }
 });
 
-test('the Windows beta shows availability without offering an installer', () => {
+test('the Windows beta opens an addressed invitation request without offering an installer', () => {
   const preview = pages.get('/mbviacraft/');
-  const beta = preview.match(/<section [^>]*id="downloads"[^>]*>([\s\S]*?)<\/section>/)[1];
+  assert.match(home, /Explore the Windows beta/);
+  assert.match(preview, /href="#join-beta" class="nav-cta">Join the Beta/);
+  assert.match(preview, /href="#join-beta" class="btn btn-primary">Join the Beta/);
+  const beta = preview.match(/<section [^>]*id="join-beta"[^>]*>([\s\S]*?)<\/section>/)[1];
   assert.match(beta, /Windows beta/);
+  assert.match(beta, /id="downloads"/);
+  assert.match(beta, /press <strong>Send<\/strong>/);
+  assert.match(beta, /No design files needed/);
   assert.match(beta, /No public download is available yet/);
-  assert.doesNotMatch(beta, /<(?:a|button|form)\b/i);
+  assert.doesNotMatch(beta, /<(?:form|input|textarea)\b/i);
+  const links = [...beta.matchAll(/<a\b[^>]*href="([^"]+)"/g)];
+  assert.equal(links.length, 1);
+  const draft = new URL(links[0][1].replaceAll('&amp;', '&'));
+  assert.equal(draft.protocol, 'mailto:');
+  assert.equal(draft.pathname, 'michael@mbdesignswork.com');
+  assert.deepEqual([...draft.searchParams.keys()], ['subject', 'body']);
+  assert.equal(draft.searchParams.get('subject'), 'MB ViaCraft Windows beta');
+  assert.match(draft.searchParams.get('body'), /invitation to try the MB ViaCraft Windows beta/);
+  assert.ok(beta.includes('id="beta-address">' + draft.pathname + '</span>'));
+  assert.match(beta, /id="copy-address"[^>]+hidden>/);
+  assert.match(beta, /role="status"/);
   assert.doesNotMatch(preview, /<a\b[^>]*\bdownload\b|\.(?:zip|msix|exe|msi)\b/i);
   for (const file of ['555-board.png', '555-detail.png']) {
     assert.ok(preview.includes('src="' + file + '" alt="'));

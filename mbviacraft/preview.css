@@ -1,4 +1,10 @@
 .via-page { --via-blue: #0876ff; --via-red: #ff2948; }
+.via-page .nav-cta { text-transform: none; }
+@media (max-width: 400px) {
+  .via-page .brand { font-size: .865rem; gap: 6px; }
+  .via-page .brand img { width: 32px; }
+  .via-page .nav-cta { padding-inline: 8px; }
+}
 .via-page .nav-links a[aria-current] { position: relative; }
 .via-page .nav-links a[aria-current]::after {
   content: "";
@@ -156,15 +162,27 @@
 
 
 .via-beta {
-  background: linear-gradient(106deg, #061933, #102b53);
+  background: linear-gradient(106deg, #061933, #0b2d5e);
   color: #e0ecfc;
 }
-.via-beta .site-width, .via-beta h2 { display: flex; align-items: center; }
-.via-beta .site-width { padding-block: 26px; gap: 28px; }
-.via-beta h2 { gap: 13px; flex: none; color: white; font-size: 1.25rem; letter-spacing: -.03em; }
-.via-beta h2 svg { color: #62afff; }
-.via-release { border-left: 1px solid #456286; padding-left: 28px; min-width: 0; }
-.via-release a { color: white; }
+.via-beta .site-width { display: flex; align-items: center; justify-content: space-between; padding-block: 38px; gap: 36px; }
+.via-beta h2 { display: flex; align-items: center; gap: 14px; color: white; font-size: clamp(1.5rem, 2vw, 2rem); letter-spacing: -.035em; }
+.via-beta h2 svg { color: #79beff; }
+.via-release { min-width: 0; max-width: 54ch; }
+.via-release h2 + p { margin-top: 12px; }
+.via-release strong, .via-release a { color: white; }
+.via-release .via-availability { color: #b4cbea; font-size: .9rem; margin-top: 6px; }
+.beta-actions { min-width: 0; width: min(100%, 20rem); }
+.beta-mail { background: white; color: var(--ink); width: 100%; }
+.beta-mail svg { color: var(--blue); }
+.beta-mail:hover { background: #e0eeff; color: var(--blue-dark); }
+.beta-contact { display: flex; flex-wrap: wrap; gap: 0 10px; align-items: center; justify-content: center; font-size: .9rem; margin-top: 6px; }
+#beta-address { user-select: all; overflow-wrap: anywhere; }
+#copy-address { padding: 0 6px; min-height: 44px; color: #b7d8ff; font-weight: 580; text-decoration: underline; text-underline-offset: .2em; }
+#copy-address:hover { color: white; }
+.beta-status { text-align: center; font-size: .875rem; color: #c5e7ff; }
+.via-beta :focus-visible { outline-color: #ffd58d; }
+.via-beta:focus-visible { outline-offset: -3px; }
 .via-release code { overflow-wrap: anywhere; }
 .via-features { padding-block: clamp(52px, 5vw, 78px); }
 .via-columns { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(28px, 4vw, 64px); margin-top: 42px; }
@@ -219,8 +237,7 @@
   .via-columns > div { position: relative; padding-left: 48px; }
   .via-columns svg { position: absolute; top: 0; left: 0; }
   .via-beta .site-width, .via-features, .via-sample, .via-feedback .site-width { max-width: 640px; }
-  .via-beta .site-width { flex-direction: column; gap: 10px; align-items: start; }
-  .via-release { padding: 0; border: 0; }
+  .via-beta .site-width { flex-direction: column; gap: 20px; align-items: start; padding-block: 32px 24px; }
   .via-feedback .site-width { flex-direction: column; align-items: start; gap: 16px; }
   .via-feedback img { width: 56px; height: auto; }
   .via-feedback a { margin: 0; }
@@ -234,6 +251,8 @@
   .via-copy .hero-text { margin-top: 14px; }
   .via-copy .hero-buttons { margin-top: 22px; gap: 8px; }
   .via-copy .btn { flex: 1 auto; gap: 6px; padding-inline: 9px; font-size: .85rem; }
+  .beta-actions { width: 100%; }
+  .beta-contact { font-size: .84rem; gap: 0 4px; }
   .via-demo img { margin-bottom: 16px; }
   .via-demo label { padding-inline: clamp(6px, 2.2vw, 12px); font-size: clamp(.75rem, 3.35vw, .875rem); }
   .via-feedback a { gap: 8px; }
