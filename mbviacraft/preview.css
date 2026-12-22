@@ -171,6 +171,8 @@
 .via-release { min-width: 0; max-width: 54ch; }
 .via-release h2 + p { margin-top: 12px; }
 .via-release strong, .via-release a { color: white; }
+.via-release .beta-passkey { color: #fff; font-weight: 650; text-decoration: underline; text-underline-offset: .2em; }
+.via-release .beta-passkey:hover { color: #b4cbea; }
 .via-release .via-availability { color: #b4cbea; font-size: .9rem; margin-top: 6px; }
 .beta-actions { min-width: 0; width: min(100%, 20rem); }
 .beta-mail { background: white; color: var(--ink); width: 100%; }

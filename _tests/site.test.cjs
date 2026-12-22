@@ -85,7 +85,7 @@ test('every page links to the MB ViaCraft development preview', () => {
 test('the ViaCraft account link is separate from requesting a beta invitation', () => {
   const preview = pages.get('/mbviacraft/');
   const portal = 'https://viacraft.mbdesignswork.com/';
-  assert.equal(preview.split(portal).length, 2);
+  assert.equal(preview.split(portal).length, 3);
   assert.ok(preview.includes('<a href="' + portal + '" class="btn btn-secondary">Sign in or register</a>'));
   assert.match(preview, /request an invitation without a ViaCraft account/);
 });
@@ -103,8 +103,10 @@ test('the Windows beta opens an addressed invitation request without offering an
   assert.match(beta, /No public download is available yet/);
   assert.doesNotMatch(beta, /<(?:form|input|textarea)\b/i);
   const links = [...beta.matchAll(/<a\b[^>]*href="([^"]+)"/g)];
-  assert.equal(links.length, 1);
-  const draft = new URL(links[0][1].replaceAll('&amp;', '&'));
+  assert.equal(links.length, 2);
+  assert.equal(links[0][1], 'https://viacraft.mbdesignswork.com/#beta');
+  assert.match(beta, /Join the list with a passkey/);
+  const draft = new URL(links[1][1].replaceAll('&amp;', '&'));
   assert.equal(draft.protocol, 'mailto:');
   assert.equal(draft.pathname, 'michael@mbdesignswork.com');
   assert.deepEqual([...draft.searchParams.keys()], ['subject', 'body']);
