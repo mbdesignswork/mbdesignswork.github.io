@@ -261,6 +261,9 @@
       page("placement", "Place and edit footprints",
         "Move parts by reference, rotate them and check exactly which objects a property change will affect.",
         "placement footprint edit move rotate numeric position coordinate X Y grid flip side drag selection filter lock component pick place mixed all properties", `
+        <h2>Place a linked 3D body</h2>
+        <p>Keep a copy of the STEP, STP or WRL model in the project folder, choose <strong>Place → 3D Body</strong> and select the file. Click the desired origin. Check the drawing marker in Layout and the model orientation in 3D. The new mechanical footprint has a MECH reference and is excluded from assembly lists. Keep the model file with the project.</p>
+        <p>To turn a mechanical perimeter into a physical board edge, use <a href="#board-shape">Design → Board Shape</a>.</p>
         <h2>Place new parts</h2>
         <ol>
           <li>After <a href="#update-pcb">Update PCB</a>, close the review. Click to place the incoming footprints in a clear area. Check the <a href="#board-shape">board edge</a> and <a href="#layers">snap grid</a> before final placement.</li>
@@ -284,6 +287,13 @@
       page("pads", "Inspect pads and testpoints",
         "Read a pad stack, check what a coordinate edit will move and review mask and paste openings.",
         "pad properties stack electrical type mask tented stencil paste aperture margin expansion coverage test point probe hole diameter drill override sides", `
+        <h2>Place a standalone pad</h2>
+        <ol>
+          <li>Choose <strong>Place → Pad</strong>. Pick a top or bottom surface pad, or a plated through hole.</li>
+          <li>Set the net and pad diameter. For a through hole, also enter a drill diameter and check the annular ring. Enable paste on a surface pad only if it needs a stencil opening.</li>
+          <li>Click on the board to place it or press <kbd>Esc</kbd> to discard it. Check the side, net, drill and mask. Run DRC before exporting.</li>
+        </ol>
+        <p>ViaCraft saves the new pad in a board-only footprint with a TP reference. It stays out of the BOM and placement list. For a part that belongs in the schematic, use <a href="#update-pcb">Update PCB</a> instead.</p>
         <h2>Select one pad</h2>
         <ol>
           <li>In Layout, click a pad away from the connected track. Use the <a href="#placement">selection filter</a> if needed. Press <kbd>F11</kbd> to show Properties.</li>

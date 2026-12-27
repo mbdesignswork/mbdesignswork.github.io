@@ -13,7 +13,7 @@ window.VCBoard = {
     </ol>
     <aside class="warning">On an existing board, Exact Rectangle replaces its outside edge. Parts and tracks stay where they are. Check that every hole, component and copper clearance still fits. Use Undo to restore the previous outline.</aside>
     <h2>Use the quick toolbar</h2>
-    <p>Click the main part of an icon to use it. Click its arrow or right-click for related commands. Each group remembers the most recent choice while the editor stays open. Restore the bar from <strong>View → Quick Toolbar</strong>.</p>
+    <p>Click the main part of an icon to use it. Click its arrow, right-click or hold the main button briefly for related commands. Each group remembers the most recent choice while the editor stays open. Restore the bar from <strong>View → Quick Toolbar</strong>.</p>
     <p>Use <kbd>1</kbd> for the layer stack, <kbd>2</kbd> for layout and <kbd>3</kbd> for the 3D board. <strong>View → Workspace → Board Planning</strong> returns to layout and activates Board Outline, the physical edge layer stored as <code>Edge.Cuts</code>.</p>
     <h2>Draw a custom perimeter</h2>
     <p>Start with a blank outline. Choose <strong>Design → Board Shape → Draw Outline</strong>. Click each corner and click the first point again to close the loop. Press <kbd>Esc</kbd> to leave the tool. For a rectangle, choose <strong>Draw Rectangle</strong> and click two opposite corners.</p>
@@ -25,6 +25,13 @@ window.VCBoard = {
       <li>The original drawings stay in place. Hide their layer to see the new edge clearly. To go the other way, use <strong>Create Primitives from Board Shape</strong> and choose the drawing layer and line width. Include cutouts if needed.</li>
     </ol>
     <p>If the conversion stops, look for gaps, crossings, duplicate lines, multiple outside loops or locked edges. Keep tracks, pads and footprint-owned geometry out of the selection.</p>
+    <h2>Use the outline of a STEP body</h2>
+    <ol>
+      <li>Choose <strong>Design → Board Shape → Define Board Shape from 3D Body (STEP)</strong>. Open a local <code>.step</code> or <code>.stp</code> solid.</li>
+      <li>Choose a flat face parallel to the XY plane. Compare the body number, dimensions and Z height with your mechanical drawing. Check which side contains any asymmetric notch.</li>
+      <li>Set the left and top coordinates in mm. Check the proposed replacement before accepting. Use Undo if the shape or position is wrong.</li>
+    </ol>
+    <p>This command takes the outer perimeter of one face with straight lines and circular edges. The selected face’s internal holes stay out of the import. Existing PCB cutouts are checked against the new boundary. Confirm each hole separately and check the board in 3D.</p>
     <h2>Cut a hole in the board</h2>
     <p>On the example board choose <strong>Design → Board Shape → Rectangular Cutout</strong>. Enter width 12, height 6, radius 1, left 94 and top 87. This centres the opening on this example board. Confirm, then check that the outline report now shows one cutout.</p>
     <p>For a different shape choose <strong>Define Board Cutout</strong> and draw a closed loop fully inside the board, or select a closed drawing and choose <strong>Cutouts from Selected Objects</strong>. Leave space to the outer edge and other openings.</p>
