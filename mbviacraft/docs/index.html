@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Step-by-step help for ViaCraft on Windows, from a blank schematic through PCB layout, checks, enclosure fit and manufacturing files.">
+  <title>ViaCraft user guide</title>
+  <link rel="icon" type="image/svg+xml" href="via.svg">
+  <link rel="stylesheet" href="site.css">
+  <script defer src="board.js"></script>
+  <script defer src="topics.js"></script>
+  <script defer src="site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#reader">Skip to content</a>
+  <header>
+    <div class="bar">
+      <button class="mobile-only icon" id="menu" aria-label="Show topics" aria-expanded="false" aria-controls="browse"></button>
+      <a class="brand" href="#home" aria-label="ViaCraft documentation home">
+        <img src="via.svg" width="34" height="32" alt="">
+        <span>ViaCraft</span>
+        <span class="tag">Docs</span>
+      </a>
+      <button id="find" aria-haspopup="dialog">Search the guide<kbd>Ctrl K</kbd></button>
+      <a href="#shortcuts" class="shortcut" title="Keyboard shortcuts">Shortcuts</a>
+      <button id="theme" class="icon" aria-label="Switch theme"></button>
+    </div>
+  </header>
+  <div class="layout">
+    <nav id="topics" aria-label="Guide topics"></nav>
+    <main id="reader" tabindex="-1">
+      <noscript>Enable JavaScript in your browser to read and search these local guides. No internet access is required.</noscript>
+    </main>
+  </div>
+  <dialog id="browse" aria-labelledby="nav-title">
+    <div class="mobile-head"><strong id="nav-title">Guide topics</strong><button class="icon close" aria-label="Close topics"></button></div>
+    <nav aria-label="Guide topics"></nav>
+  </dialog>
+  <dialog id="search" aria-label="Search the guide">
+    <div class="input-wrap">
+      <input id="query" type="text" inputmode="search" maxlength="160" autocomplete="off" aria-label="Search all topics" placeholder="Search all topics…" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="matches" aria-expanded="true">
+      <button class="icon close" aria-label="Close search"></button>
+    </div>
+    <div id="match-label" role="status"></div>
+    <div id="matches" role="listbox" aria-labelledby="match-label"></div>
+    <div class="key-info"><kbd>↑</kbd><kbd>↓</kbd> Navigate <kbd>Enter</kbd> Open <kbd>Esc</kbd> Close</div>
+  </dialog>
+</body>
+</html>

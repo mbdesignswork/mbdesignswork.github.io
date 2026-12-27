@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 480 274" fill="none">
+  <title>Illustration of a small board with an eight-pin chip, copper traces and a three-pin header</title>
+  <defs>
+    <linearGradient id="mask" x2=".8" y2="1">
+      <stop stop-color="#347ee0"/><stop offset="1" stop-color="#15459d"/>
+    </linearGradient>
+    <linearGradient id="chip" x1="0" x2="1" y2="1">
+      <stop stop-color="#344a69"/><stop offset="1" stop-color="#13243f"/>
+    </linearGradient>
+    <linearGradient id="silver">
+      <stop stop-color="#8da3b9"/><stop offset=".38" stop-color="#f8faff"/><stop offset="1" stop-color="#a0b4d2"/>
+    </linearGradient>
+    <path id="profile" d="M0 14Q0 0 14 0H252Q266 0 266 14V155Q266 170 252 170H14Q0 170 0 156Z"/>
+    <g id="hole">
+      <circle r="11" stroke="#9ec6ff" stroke-width="1"/>
+      <circle r="8" fill="#fad087"/>
+      <circle r="5.5" fill="#071b3e"/><path fill="#2a5282" d="M-5 2a5.5 5.5 0 0 0 10 0q-5-3-10 0"/>
+    </g>
+    <g id="via">
+      <circle r="4.8" fill="#ffd691"/><circle r="2.2" fill="#0e244e"/>
+    </g>
+    <g id="contacts">
+      <circle cy="36" r="7" fill="#f6bb67"/><circle cy="120" r="7" fill="#f6bb67"/>
+      <g fill="url(#silver)" stroke="#667ea1" stroke-linejoin="round">
+        <path d="M-4 38H4l7-10H3Z"/><path d="M3 28h8v16H3Z"/>
+        <path d="M-4 122H4l8-10H4Z"/><path d="M4 112h8V88H4Z"/>
+      </g>
+    </g>
+    <g id="passive">
+      <rect x="-20" y="-7" width="13" height="14" rx="2" fill="#f4b56e"/>
+      <rect x="7" y="-7" width="13" height="14" rx="2" fill="#f4b56e"/>
+      <rect x="-16" y="-7" width="32" height="14" rx="1" fill="#60799e"/>
+      <rect x="-12" y="-11" width="32" height="14" rx="1" fill="url(#silver)"/>
+      <rect x="-6" y="-11" width="19" height="14" fill="#ebac6a"/>
+      <path d="M-6 3l-4 4H9l4-4Z" fill="#a45e40"/>
+    </g>
+    <g id="pin">
+      <circle r="8" fill="#f8c76b"/>
+      <path d="M-3 0H4l13-17h-7Z" fill="#dd833a"/>
+      <path d="M4 0l4-2 13-17-4 2Z" fill="#97562c"/>
+      <path d="M10-17h7l4-2h-7Z" fill="#fff1a8"/>
+    </g>
+  </defs>
+  <g transform="matrix(1.08 -.435 .88 .535 19 133)" stroke-linejoin="round" stroke-linecap="round">
+    <g stroke="#6b99d9" opacity=".9">
+      <path d="M0-18H266M0-24V-6m266-18v18M-13 0v170m-7-170h14m-14 170h14" stroke-dasharray="4 4"/>
+      <path d="M4-21l-8 6m274-6-8 6M-16-4l6 8m-6 162 6 8"/>
+    </g>
+    <use xlink:href="#profile" x="-24" y="28" fill="#050f24" opacity=".5"/>
+    <use xlink:href="#profile" x="-8" y="10" fill="#062650" stroke="#65a4ff" stroke-width="1.2"/>
+    <use xlink:href="#profile" x="-5" y="6" fill="#124186" stroke="#3b7ed1" stroke-width="1.6"/>
+    <use xlink:href="#profile" x="-2" y="3" fill="#205ca5"/>
+    <use xlink:href="#profile" fill="url(#mask)" stroke="#92ccff" stroke-width="1.8"/>
+    <path d="M9 35H33V9H230V35H257V135H231V161H35V135H9Z" stroke="#6bbcff" stroke-width="1" stroke-dasharray="4 4"/>
+    <g stroke="#89d4ff" stroke-width="3">
+      <path d="M28 58H56L78 36H102V19H63L49 33H44"/>
+      <path d="M28 80H66l21-21H113L124 48V36"/>
+      <path d="M28 102H50l18 18h34"/>
+      <path d="M146 120v20l-12 12H61l-11-11"/>
+      <path d="M168 36h22l18 18h34"/>
+      <path d="M168 120v16l18 18h23"/>
+      <path d="M124 120v12H88l-10 10H63"/>
+      <path d="M146 36V19H201l13 13"/>
+      <path d="M242 54V95h-15l-16 16v17"/>
+    </g>
+    <g stroke="#ecad71" stroke-width="3">
+      <path d="M102 120v-11l-22-22H67l-5 5H40"/>
+      <path d="M168 120l33-33V73h-25"/>
+      <path d="M64 68H79L100 47V36"/>
+      <path d="M174 26h18l26 26h9"/>
+      <path d="M188 128h14l11 11h13"/>
+    </g>
+    <use xlink:href="#hole" x="18" y="18"/><use xlink:href="#hole" x="18" y="152"/>
+    <use xlink:href="#hole" x="248" y="18"/><use xlink:href="#hole" x="248" y="152"/>
+    <use xlink:href="#via" x="63" y="142"/><use xlink:href="#via" x="64" y="68"/>
+    <use xlink:href="#via" x="174" y="26"/><use xlink:href="#via" x="188" y="128"/>
+    <use xlink:href="#via" x="214" y="32"/><use xlink:href="#via" x="40" y="92"/>
+    <use xlink:href="#via" x="242" y="54"/><use xlink:href="#via" x="44" y="33"/>
+    <use xlink:href="#passive" x="222" y="73"/><use xlink:href="#passive" x="222" y="95"/>
+    <rect x="15" y="44" width="27" height="72" rx="3" stroke="#e4efff" stroke-width="2"/>
+    <use xlink:href="#pin" x="28" y="58"/><use xlink:href="#pin" x="28" y="80"/><use xlink:href="#pin" x="28" y="102"/>
+    <g stroke="#e4efff" stroke-width="2">
+      <path d="M86 93v17h96V46H86v16q15 15 0 31Z"/>
+      <path d="M91 123v8h10"/>
+    </g>
+    <use xlink:href="#contacts" x="102"/><use xlink:href="#contacts" x="124"/>
+    <use xlink:href="#contacts" x="146"/><use xlink:href="#contacts" x="168"/>
+    <path d="M92 50h86l15-18v53l-15 19H92Z" fill="#0b152e"/>
+    <path d="M92 104V49l15-17v53Z" fill="#263753"/>
+    <rect x="107" y="32" width="86" height="53" rx="3" fill="url(#chip)" stroke="#547190"/>
+    <circle cx="117" cy="76" r="4" fill="#0a1428"/>
+    <g fill="#e0ebfd" font-family="Consolas,monospace" font-size="11">
+      <text x="134" y="63" font-size="15" letter-spacing="1.5">555</text>
+      <text x="149" y="139">U1</text><text x="22" y="129">J1</text><text x="57" y="114">R1</text>
+    </g>
+    <use xlink:href="#passive" x="58" y="102"/>
+  </g>
+</svg>
