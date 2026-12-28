@@ -233,7 +233,7 @@
   window.addEventListener("scroll", setCurrent, { passive: true });
   document.addEventListener("click", e => {
     const link = e.target.closest("a[href]");
-    if (!link || e.ctrlKey || e.shiftKey || e.altKey || e.metaKey) return;
+    if (!link || !link.getAttribute("href").startsWith("#") || e.ctrlKey || e.shiftKey || e.altKey || e.metaKey) return;
     if (link.classList.contains("skip")) {
       e.preventDefault();
       reader.focus();

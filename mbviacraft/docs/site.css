@@ -77,6 +77,12 @@ header { position: sticky; top: 0; z-index: 3; border-bottom: 1px solid var(--li
 .icon { width: 38px; height: 38px; flex: none }
 #find:hover, .icon:hover, .shortcut:hover { background: var(--hover); color: var(--ink) }
 .shortcut { padding: 6px 8px; font-weight: 550 }
+.product-link {
+  display: inline-flex; align-items: center; justify-content: center; flex: none; gap: 6px;
+  padding: 0 12px; min-height: 38px; color: var(--blue); font-size: .9rem; font-weight: 600;
+  border: 1px solid var(--line); border-radius: 8px; white-space: nowrap; background: var(--panel)
+}
+.product-link:hover { border-color: var(--pin); background: var(--hover) }
 .mobile-only, .icon.mobile-only { display: none }
 .layout { display: grid; grid-template-columns: var(--rail) minmax(0,1fr) }
 #topics { height: calc(100dvh - var(--bar) - 1px); overflow: auto; overscroll-behavior: contain; border-right: 1px solid var(--line); position: sticky; top: calc(var(--bar) + 1px); padding: 25px 18px 65px 24px; scrollbar-width: thin; scrollbar-color: var(--line) transparent }
@@ -198,6 +204,9 @@ dialog::backdrop { background: #08193580; backdrop-filter: blur(3px) }
   .layout { display: block }
   .hero img { width: 44% }
 }
+@media (max-width: 920px) {
+  .shortcut { display: none }
+}
 @media (max-width: 715px) {
   :root { --gutter: 20px }
   #reader { padding-top: 22px }
@@ -229,6 +238,14 @@ dialog::backdrop { background: #08193580; backdrop-filter: blur(3px) }
   dialog { margin: 12px auto auto; max-height: calc(100dvh - 30px) }
   #matches { max-height: 62dvh }
 }
+@media (max-width: 490px) {
+  .bar .wide-label, .bar .brand .tag { display: none }
+  .product-link { font-size: .83rem; gap: 3px; padding: 0 8px }
+}
+@media (max-width: 355px) {
+  .bar .brand span:not(.tag) { display: none }
+  .bar .brand .tag { display: inline; margin: 0; padding: 0; border: 0 }
+}
 @media (max-width: 400px) {
   :root { --gutter: 15px }
   .hero { padding: 23px 16px }
@@ -241,6 +258,7 @@ dialog::backdrop { background: #08193580; backdrop-filter: blur(3px) }
   .pager { gap: 12px }
 }
 @media print {
+  .product-link { display: none }
   :root { color-scheme: light; --paper: #fff !important; --ink: #000 !important; --quiet: #333 !important; --body: #222 !important; --blue:#00499b !important; --line: #ddd !important; --active:#fff !important; --hover:#fff !important; --panel:#fff !important; --notice:#fff !important; --amber: #864011 !important }
   header, .skip, #topics, .crumb button, .inline-toc, .pager, .contents, .actions, dialog, .hero img, .home footer { display: none !important }
   .layout, .reading { display: block }

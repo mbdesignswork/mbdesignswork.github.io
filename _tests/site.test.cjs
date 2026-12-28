@@ -9,6 +9,18 @@ const site = 'https://mbdesignswork.com';
 const routes = [...read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m => new URL(m[1]).pathname);
 const pages = new Map(routes.map(route => [route, read(route + 'index.html')]));
 const home = pages.get('/');
+// The offline guide is also served as a standalone app outside the marketing sitemap.
+const guideRoute = '/mbviacraft/docs/';
+const destinations = new Map([...pages, [guideRoute, read(guideRoute + 'index.html')]]);
+
+test('the ViaCraft product page and the standalone guide link to one another', () => {
+  const product = '/mbviacraft/';
+  const links = route => Array.from(destinations.get(route).matchAll(/<a\b[^>]*\bhref="([^"]+)"/g),
+    match => new URL(match[1], site + route).href);
+  assert.ok(links(product).includes(site + guideRoute));
+  assert.ok(links(guideRoute).includes(site + product));
+  assert.match(destinations.get(guideRoute), /<title>ViaCraft user guide<\/title>/);
+});
 
 test('the published offer describes design work and connects to the provider', () => {
   const graph = JSON.parse(home.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
@@ -33,8 +45,8 @@ test('service links resolve and each sitemap page has a canonical URL and struct
     for (const [, target] of page.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)) {
       const { origin, pathname, hash } = new URL(target, site + route);
       if (origin !== site) continue;
-      assert.ok(pages.has(pathname), target);
-      if (hash) assert.ok(pages.get(pathname).includes('id="' + hash.slice(1) + '"'), target);
+      assert.ok(destinations.has(pathname), target);
+      if (hash) assert.ok(destinations.get(pathname).includes('id="' + hash.slice(1) + '"'), target);
     }
   }
 });

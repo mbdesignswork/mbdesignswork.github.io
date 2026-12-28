@@ -29,6 +29,13 @@
   padding-block: clamp(46px, 4.5vw, 80px);
 }
 .via-copy { position: relative; }
+.via-copy .hero-buttons { gap: 10px; }
+.via-copy .hero-buttons .btn { gap: 7px; padding-inline: 14px; }
+.via-copy .via-guide { color: var(--blue); }
+@media (min-width: 901px) and (max-width: 1180px), (max-width: 540px) {
+  .via-copy .hero-buttons .btn { flex: 1 auto; padding-inline: 8px; }
+  .via-copy .hero-buttons .via-guide { flex-basis: 100%; }
+}
 .via-identity { position: relative; max-width: 464px; display: grid; grid-template-rows: auto auto minmax(44px, auto); }
 .via-identity .eyebrow, .via-features .eyebrow { color: #344968; }
 .via-identity .eyebrow { margin: 0; position: relative; z-index: 1; }
