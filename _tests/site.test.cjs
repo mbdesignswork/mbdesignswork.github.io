@@ -13,7 +13,8 @@ const home = pages.get('/');
 const guideRoute = '/mbviacraft/docs/';
 // The offline reader mounts article IDs from its bundled topic registry.
 const guideTopics = new Set(Array.from(read(guideRoute + 'topics.js').matchAll(/^\s*page\("([a-z0-9-]+)",/gm), m => m[1]));
-const destinations = new Map([...pages, [guideRoute, read(guideRoute + 'index.html')]]);
+const destinations = new Map([...pages, [guideRoute, read(guideRoute + 'index.html')],
+  [guideRoute + 'ai-guide.md', read(guideRoute + 'ai-guide.md')]]);
 
 test('the ViaCraft product page and the standalone guide link to one another', () => {
   const product = '/mbviacraft/';

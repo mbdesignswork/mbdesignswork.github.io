@@ -17,7 +17,8 @@
   <link rel="icon" type="image/svg+xml" href="/mbviacraft/ViaCraft.svg" />
   <link rel="preload" href="/assets/geist.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/style.css?v=24" />
-  <link rel="stylesheet" href="/mbviacraft/preview.css?v=6" />
+  <link rel="stylesheet" href="/mbviacraft/preview.css?v=7" />
+  <link rel="alternate" type="text/markdown" href="/mbviacraft/docs/ai-guide.md" title="ViaCraft and SolidCraft AI guide" />
   <link rel="stylesheet" href="/mbviacraft/tour.css?v=2" />
   <script defer src="/navigation.js"></script>
   <script defer src="/mbviacraft/intro.js"></script>
@@ -71,7 +72,7 @@
         <a href="/#projects">Projects</a>
         <a href="/#models">3D models</a>
         <a href="/mbviacraft/" aria-current="page">MB ViaCraft</a>
-        <a href="/#pricing">Pricing</a>
+        <a href="#pricing">Pricing</a>
         <a href="/#about">About</a>
       </nav>
       <a href="#join-beta" class="nav-cta">Join the Beta</a>
@@ -121,6 +122,7 @@
             <a class="tour-link" href="#features">Editor tour <span aria-hidden="true">↓</span></a>
             <a class="tour-link" href="/mbviacraft/docs/#trace-current">Trace calculator <span aria-hidden="true">→</span></a>
             <a class="tour-link" href="#enclosure">Enclosure fit <span aria-hidden="true">↓</span></a>
+            <a class="tour-link" href="/mbviacraft/docs/#mcp">AI setup <span aria-hidden="true">→</span></a>
           </div>
         </div>
         <figure class="via-demo">
@@ -168,6 +170,22 @@
           </div>
           <p class="beta-status" role="status"></p>
         </div>
+      </div>
+    </section>
+
+    <section class="site-width via-plans" id="pricing" aria-labelledby="plan-heading">
+      <div>
+        <p class="via-label">Launch pricing</p>
+        <h2 id="plan-heading">Your first month is free.</h2>
+        <p>Design the board and build around it in SolidCraft. One commercial seat covers both editors. AI provider fees are separate.</p>
+        <a class="tour-link" href="#join-beta">Join the Windows beta <span aria-hidden="true">↑</span></a>
+      </div>
+      <div>
+        <dl class="via-rates">
+          <div><dt>Hobby &amp; student <small>Personal, noncommercial work</small></dt><dd>Free</dd></div>
+          <div><dt>Commercial <small>One seat per designer</small></dt><dd>First month free</dd></div>
+        </dl>
+        <p class="via-rate-note">After the free month, commercial pricing will be monthly per seat, based on company size. We’ll share rates before subscriptions open. Joining the beta list won’t start a trial or charge you.</p>
       </div>
     </section>
 
@@ -456,7 +474,7 @@
         <p>Start with just the PCB in the SolidCraft tab. Build your own brackets or panels, or choose a tray and lid. With auto-update on, a PCB save refreshes the board while the case and board origin stay in place.</p>
         <p>Switch between the two timer boards. The right edge moves 3 mm. Watch what happens at the wall.</p>
         <a class="tour-link" href="/mbviacraft/docs/#solidcraft">Build around the PCB <span aria-hidden="true">→</span></a>
-        <p class="case-note">Requires a separate SolidCraft 0.68.0 installation on Windows x64. Check cutouts, tolerances and any missing component models before building a case.</p>
+        <p class="case-note">The full Windows x64 suite includes SolidCraft 0.68.0. Earlier builds may need a separate SolidCraft 0.68.0 installation. Check cutouts, tolerances and any missing component models before building a case.</p>
       </div>
       <fieldset class="via-compare case-compare">
         <legend>Compare two saved PCB widths inside the same enclosure</legend>
@@ -521,7 +539,7 @@
         <dt>Save to GitHub</dt>
         <dd>Review the destination and file list before you push. Opt in to include a portable SolidCraft ZIP with the editable case, a board copy, a preview and supported project models. Check library permissions first.</dd>
         <dt>Local MCP bridge</dt>
-        <dd>Connect a compatible AI client through the local Model Context Protocol (MCP) bridge. Inspect a saved board or ask for the case dimensions. Live editing requires explicit setup. Check your AI client’s data settings before giving it access.</dd>
+        <dd>Connect a compatible AI client through the local Model Context Protocol (MCP) bridge. Inspect a saved board or ask for the case dimensions. Live editing requires explicit setup. Check your AI client’s data settings before giving it access. <a href="/mbviacraft/docs/ai-guide.md">Give your assistant the ViaCraft and SolidCraft guide</a>.</dd>
         <dt>Privacy</dt>
         <dd>Automatic telemetry is off by default in the ViaCraft build and its linked SolidCraft sessions. Preview diagnostics locally and choose what to share. Account services, online parts searches and GitHub use the network when you use them.</dd>
       </dl>

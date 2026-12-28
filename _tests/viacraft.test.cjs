@@ -117,6 +117,13 @@ test('the public calculator and assembly links resolve to bundled guide topics',
     assert.ok(topics.includes('page("' + id + '",'));
   }
   assert.ok(topics.includes('data-trace-demo'));
+  const guide = read('docs/ai-guide.md');
+  assert.ok(read('llms.txt').includes('https://mbdesignswork.com/mbviacraft/docs/ai-guide.md'));
+  assert.ok(page.includes('href="/mbviacraft/docs/ai-guide.md"'));
+  assert.ok(topics.includes('href="ai-guide.md"'));
+  for (const term of ['--require-allow-path', 'solidcraft_status', 'file.insert_gerber', '--check', '--codex']) {
+    assert.ok(guide.includes(term), term);
+  }
   assert.ok(read('docs/site.js').includes('mountTraceExample();'));
   assert.ok(page.includes('href="/mbviacraft/docs/"'));
   assert.ok(read('docs/index.html').includes('href="https://mbdesignswork.com/mbviacraft/"'));

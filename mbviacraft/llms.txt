@@ -1,0 +1,9 @@
+# MB ViaCraft
+
+> Windows schematic, PCB and SolidCraft assembly workflows. Start with the installed tool list and a saved project copy. Only grant access to the working folder.
+
+## Guides
+
+- [AI setup, PCB review and enclosure design](https://mbdesignswork.com/mbviacraft/docs/ai-guide.md): Windows setup, both MCP servers, linked and standalone workflows, verification and disconnect.
+- [User guide](https://mbdesignswork.com/mbviacraft/docs/): task guides for people.
+- [Product and Windows beta](https://mbdesignswork.com/mbviacraft/): availability and plans.

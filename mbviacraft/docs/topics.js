@@ -780,7 +780,11 @@
       `),
       page("mcp", "Connect an AI client with MCP",
         "Start with a saved practice copy. Verify what the client can read before granting access to the open editors.",
-        "MCP model context protocol AI assistance assistant connections Codex configure read only read-only tools live status editor context local ngspice inspect_component", `
+        "MCP model context protocol AI assistance assistant connections Codex configure SolidCraft ai-guide.md enclosure headless read only read-only tools live status editor context local ngspice inspect_component", `
+        <h2>Use ViaCraft and SolidCraft together</h2>
+        <p><a href="ai-guide.md">Read the AI guide in Markdown</a> or give it to your assistant. It covers setup, the board, <a href="#solidcraft">sketch planes and enclosures</a>, and how to verify a saved design.</p>
+        <p>On Windows builds with <code>ai_setup.py</code>, open PowerShell in the installation folder. Run <code>.\\Tools\\Python313\\python.exe -I -B -S ai_setup.py --check</code> to check both servers with a disposable board. The test leaves your client settings alone. If the helper is absent, use the connection steps below.</p>
+        <p>For a linked assembly, open the saved board in <strong>5 SolidCraft</strong>. Check its dimensions and enable auto-update if wanted. The six linked tools require ViaCraft live access. A separate native SolidCraft server can model a new case in your working folder. It can write files even while ViaCraft is read-only. Check both connections separately.</p>
         <h2>Test the saved-file connection</h2>
         <ol>
           <li>Choose a trusted practice project and save it. Open <strong>AI connections</strong>, called <strong>AI / MCP</strong> at compact widths. Keep live edits disabled.</li>
