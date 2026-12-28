@@ -608,25 +608,44 @@
       `, "Virtual Lab"),
       page("solidcraft", "Build a PCB assembly in SolidCraft",
         "Start with the saved PCB, build parts around it and check each revision. The enclosure is optional.",
-        "SolidCraft assembly rectangular part box mounting bracket review mechanical case enclosure linked update refresh lid slot alignment clearance overlap opening sensor tray wall position ZIP model .sc 3D", `
+        "SolidCraft assembly rectangular part box mounting bracket review mechanical case enclosure linked update refresh lid slot alignment clearance overlap opening sensor tray wall position ZIP model .sc 3D offset sketch planes floor ceiling F1 return MCP", `
         <h2>Build around a saved board</h2>
         <ol>
           <li>Check your <a href="#board-shape">closed outline</a>, component models and thickness. Choose <strong>Save All</strong> and press <kbd>5</kbd> or choose <strong>SolidCraft</strong>.</li>
-          <li>Leave <strong>Include a tray and lid</strong> clear. Choose <strong>Start PCB assembly</strong>. The board opens inside ViaCraft as the first part. Create components, brackets or panels around it. Keep the original board link.</li>
-          <li>Save the assembly in SolidCraft before changing the PCB. Use <strong>Back to PCB</strong> to keep it open. With <strong>Auto-update after PCB saves</strong> on, saving a board change creates a separate revision. Check placement and fit again.</li>
+          <li>The Windows development build opens a linked assembly automatically. A new link starts with just the board and its modeled parts. You can build brackets and other parts around it. Clear <strong>Options → Open PCB on entry</strong> if you prefer <strong>Start PCB assembly</strong> or <strong>Edit here</strong>.</li>
+          <li>Save the assembly in SolidCraft before changing the PCB. Press <kbd>F1</kbd> in docked SolidCraft or click <strong>F1 Return</strong> to restore your previous page. <strong>Back to PCB</strong> goes straight to the board. Both keep the assembly open.</li>
+          <li>With <strong>Auto-update after PCB saves</strong> on, saving a board change creates a separate revision. Check placement and fit again.</li>
         </ol>
+        <p>For a ready-made case, choose <strong>Add enclosure</strong>, set the clearance and wall thickness, then choose <strong>Create enclosure</strong>. To sketch your own floor and lid, start with the linked PCB alone.</p>
+        <h2>Start fresh with the same PCB</h2>
+        <p>Save the assembly. In <strong>5 SolidCraft → Options</strong>, choose <strong>Start fresh with PCB...</strong> and confirm <strong>Start PCB-only revision</strong>. Your board, modeled components and placement stay linked. The previous revision keeps the case and custom parts. To cancel, choose <strong>Keep current assembly</strong>. If a refresh is due, reattach and choose <strong>Refresh PCB</strong> first.</p>
+        <h2>Sketch a custom enclosure</h2>
+        <ol>
+          <li>In a PCB-only assembly, click <strong>Sketch planes</strong> beside <strong>Add enclosure</strong> in ViaCraft. If Options is open, use the <strong>Sketch planes</strong> section there. Enter a vertical gap such as 1.25 mm and click <strong>Add sketch planes</strong>. Look in SolidCraft’s <strong>Browser → Construction</strong> for <strong>Case floor</strong> and <strong>Case ceiling</strong>.</li>
+          <li>Keep the root assembly active. Choose <strong>New Sketch</strong>, select <strong>Case floor</strong> and draw a closed outline with the side clearance you want. Choose <strong>Finish Sketch → Extrude → New Body</strong>. Extrude away from the board. Use <strong>Case ceiling</strong> for the lid.</li>
+          <li>Save the assembly before changing the PCB. Both planes stay fixed relative to the XY origin. Check the new floor and ceiling gaps after each update. Zero means contact with the plane. Negative means a modeled part extends past it. Check missing models, mounts, walls and connector openings separately.</li>
+        </ol>
+        <h2>Build an enclosure with MCP</h2>
+        <p>For automatic updates in ViaCraft, create the linked assembly and optional tray first. A trusted live ViaCraft MCP client can inspect the saved model, refresh the link, tune tray dimensions and add rectangular parts. Review proposed changes before applying them.</p>
+        <p>SolidCraft’s native MCP can also start a separate editable design from a saved PCB. Ask it to import the board with models, check the bounds, make a tray and lid, save a new <code>.sc</code> file and verify the link on reopen. Keep the PCB and models with the design. Standalone designs use SolidCraft’s link updates.</p>
         <h2>Add a mounting rail</h2>
         <p>In a PCB assembly without a generated tray, save your work in SolidCraft. Open <strong>Options → New rectangular part</strong>. Name the part <code>LeftRail</code>. Enter the minimum X, Y and Z coordinates in the assembly, then the length along X, width along Y and height along Z. All six values use millimetres.</p>
         <p>Choose <strong>Add part</strong>. If prompted, review and accept the proposed change. Open <strong>Parameters</strong> in SolidCraft to adjust <code>LeftRailLength</code>, <code>LeftRailWidth</code> or <code>LeftRailHeight</code>. Check for interference with components and connectors. The name must start with a letter. Use letters, digits and underscores, up to 32 characters.</p>
         <p>To make a matching rail, select <strong>Reuse saved dimensions</strong> above the name and pick <code>LeftRail</code>. Enter a new name and corner. Check the three sizes and choose <strong>Add part</strong>. You can adjust each rail independently. This copies dimensions only. The list uses saved values that match the part’s bounds in the current assembly.</p>
         <p>To change the colors of both editors, choose <strong>Theme</strong> at the bottom of ViaCraft. SolidCraft follows the change while it runs here. Your usual standalone SolidCraft theme stays separate.</p>
         <h2>Start with a tray and lid</h2>
-        <p>Before creating the link, check <strong>Include a tray and lid</strong>. Enter clearance per side and wall thickness in millimetres and choose <strong>Start with enclosure</strong>. For a linked tray, edit <code>Gap</code>, <code>Wall</code> or <code>Lift</code> in SolidCraft. Leave the <code>ViaMin</code> and <code>ViaSize</code> values under ViaCraft’s control.</p>
+        <p>Choose <strong>Add enclosure</strong> in the assembly. Enter clearance per side and wall thickness in millimetres or select a preset. Check the outer dimensions and choose <strong>Create enclosure</strong>.</p>
+        <p><strong>Fit view</strong> frames the model. <strong>Fit to PCB</strong> makes a new revision that sizes the case to the saved board and modeled parts. Check the displayed board size first. An unexpectedly tiny PCB may have been drawn in the wrong units.</p>
+        <p>In <strong>Options</strong>, use <strong>Center case on PCB</strong> to keep the case size, or turn on <strong>Resize case with PCB</strong> to resize a generated case after PCB saves. Leave this off for a fixed enclosure. Choose <strong>Show gaps</strong> to see the six clearances. You can change the clearance, wall thickness and lid lift with <strong>Apply dimensions</strong>.</p>
+        <p>Automatic resizing is limited to generated cases without custom edits. Use <strong>View options</strong> for wireframe and the compact ribbon.</p>
         <h2>Start without a PCB</h2>
-        <p>Choose <strong>Open without PCB</strong> to work independently. Save and close that design before starting a linked assembly. From Projects, <strong>Mechanical model</strong> can create a new <code>.sc</code> file or open a trusted existing design separately.</p>
-        <p>Use <strong>Options</strong> for refresh, revisions and archives. <strong>Detach editor</strong> pauses automatic updates. <strong>Reattach SolidCraft</strong> brings the same editor back and restores your previous auto-update choice.</p>
+        <p>Close the linked editor and choose <strong>Options → Open without PCB</strong> to work independently. Save and close that design before starting a linked assembly. From Projects, <strong>Mechanical model</strong> can create a new <code>.sc</code> file or open a trusted existing design separately.</p>
+        <h2>Find or move the editable assembly</h2>
+        <p>New assemblies live beside the project in <code>&lt;project&gt;.SolidCraft</code>. Choose <strong>Options → Files and tools → Revision folder</strong> to see the active model and its PCB copy. <strong>Choose assembly folder</strong> copies the current revision to another location for future saves. <strong>Save with project</strong> takes it back. Previous revisions stay in place.</p>
+        <p><strong>Detach editor</strong> pauses automatic updates. <strong>Reattach SolidCraft</strong> brings it back. Closing ViaCraft closes the editor it opened, even if detached. Save pending edits or cancel to keep working.</p>
+        <p>If your PCB changed while you edited dimensions, choose <strong>Refresh and review edits</strong>. Check the preview, then choose <strong>Apply dimensions</strong> or <strong>Create enclosure</strong>.</p>
         <h2>Refresh after a board change</h2>
-        <p>With <strong>Auto-update after PCB saves</strong> enabled, save the board and wait for the new revision. If a case edit is pending, finish and save that first. Choose <strong>Close editor</strong>, then <strong>Refresh from saves</strong> as needed. Refresh manually after a model-only change.</p>
+        <p>With <strong>Auto-update after PCB saves</strong> enabled, save the board and wait for the new revision. If a case edit is pending, finish and save that first. Choose <strong>Close editor</strong>, then <strong>Refresh PCB</strong> as needed. Refresh manually after a model-only change.</p>
         <p>If prompted, open <strong>Review changes</strong> in the Options panel. Choose <strong>Cancel review</strong> to keep the existing revision while checking the details. Check mounts, connectors, openings, moved bodies and ambiguous references. Choose <strong>Accept and update</strong> only when the revision is correct. Recheck the result in <strong>Revision folder → Mechanical.txt</strong>. Updates do not automatically retarget cutouts.</p>
         <h2>Interpret the clearance values</h2>
         <p>Try <strong>Projects → Try enclosure fit</strong> with 44 mm, then 47 mm. The case stays fixed. The right gap changes from +1.5 mm to −1.5 mm. A negative number means the assembly extends past a nominal cavity boundary. Zero means contact. Check the lid, floor and all four walls.</p>
@@ -634,7 +653,7 @@
         <h2 id="opening">Check a sensor opening</h2>
         <ol>
           <li>On a supported standard tray with a rectangular PCB and one or two aligned rectangular openings, set <code>Lift</code> to zero. Save the case and board, close the case editor and refresh.</li>
-          <li>Choose <strong>Lid clearance</strong>. Select the intended opening, top-side sensor reference, lens height and offset from the footprint origin before rotation. Use board X right and Y down.</li>
+          <li>Choose <strong>Options → Files and tools → Lid clearance</strong>. Select the intended opening, top-side sensor reference, lens height and offset from the footprint origin before rotation. Use board X right and Y down.</li>
           <li>Enter field of view and allowable shift, confirm the closed lid and upward sensor, then choose <strong>Check opening</strong>. A dot clears all sampled shifts. A diamond risks the rim. A cross is blocked at the current position.</li>
           <li>Use <strong>Copy dimensions → Open Virtual Lab</strong> and paste in Lid clearance to try another opening. The lab uses lens-to-opening offsets with Y up. Its 64 rays sample geometry only.</li>
         </ol>
@@ -724,7 +743,7 @@
         <p>Keep approved local models and libraries under the project and use project-relative paths where supported. Global libraries need separate handling. Inspect the actual files and confirm permission to copy them. The review cannot verify model geometry or detect every sensitive field.</p>
         <h2>Create a travel folder</h2>
         <ol>
-          <li>For a linked case, save it and choose <strong>Close editor</strong>. In <strong>SolidCraft → Options</strong>, choose <strong>Refresh from saves</strong>, finish any review and select <strong>Prepare travel ZIP</strong>. Repeat after changes to the case, board or models.</li>
+          <li>For a linked case, save it and choose <strong>Close editor</strong>. In <strong>SolidCraft → Options</strong>, choose <strong>Refresh PCB</strong>, finish any review and select <strong>Prepare travel ZIP</strong>. Repeat after changes to the case, board or models.</li>
           <li>In <strong>Projects → Travel copy</strong>, select the saved <code>.kicad_pro</code>. Turn on <strong>Include the saved enclosure ZIP</strong> if required.</li>
           <li>Review each relative path, file size and dependency. Selected library tables and symbol libraries can contain unused entries. Confirm permission for every included file.</li>
           <li>Choose <strong>Copy to folder…</strong> and select a private folder outside the project on a fixed local drive. Wait for <strong>Copy verified</strong>. For a case, keep the transfer code separately before leaving the screen.</li>
@@ -749,7 +768,7 @@
         <ol>
           <li>Choose <strong>Save to GitHub</strong> beside Save All. Use <strong>Create private</strong> for a new repository under the signed-in personal account. Use <strong>Connect empty private</strong> for an existing empty private repository. An initial README or branch means it is no longer empty.</li>
           <li>Choose <strong>Review files</strong>. If required, select <strong>Sign in to GitHub</strong>, complete the separate sign-in and review again. Never put sign-in codes or tokens in project files.</li>
-          <li>Check the account, author, destination, branch, additions and ignored files. For a case, refresh the <a href="#solidcraft">saved link</a> and select the optional local SolidCraft ZIP only after reviewing its contents and sharing rights.</li>
+          <li>Check the account, author, destination, branch, additions and ignored files. Save any SolidCraft edits first. From a <a href="#solidcraft">linked assembly</a>, the SolidCraft ZIP is preselected. Clear the checkbox to exclude it. Check the contents and sharing rights before confirming.</li>
           <li>When approved, check consent and use <strong>Create private and push</strong> or <strong>Connect and push</strong> once. Wait for the commit ID read back from the requested GitHub branch.</li>
         </ol>
         <h2>Save to an existing clone</h2>
@@ -817,7 +836,9 @@
         <h2>Idle PCB layout</h2>
         <table><thead><tr><th>Key</th><th>Action</th></tr></thead><tbody>
           <tr><td><kbd>1</kbd> / <kbd>2</kbd> / <kbd>3</kbd></td><td>Schematic / PCB layout / 3D</td></tr>
-          <tr><td><kbd>4</kbd> / <kbd>5</kbd></td><td>Stackup / SolidCraft. Use the number row or numpad over an idle editor. Finish the current tool or leave a text field first. In the SolidCraft modelling area use the ViaCraft tabs.</td></tr>
+          <tr><td><kbd>4</kbd> / <kbd>5</kbd></td><td>Stackup / SolidCraft. Use the number row or numpad on an idle editor canvas. Finish the current tool or leave a text field first.</td></tr>
+          <tr><td><kbd>F1</kbd></td><td>Return from docked SolidCraft to the previous page. The assembly stays open.</td></tr>
+          <tr><td><kbd>Ctrl</kbd> + <kbd>1</kbd>–<kbd>5</kbd></td><td>Switch workspaces from SolidCraft options. Digits alone enter measurements.</td></tr>
           <tr><td><kbd>Ctrl+F</kbd></td><td>View the opposite side without moving parts.</td></tr>
           <tr><td><kbd>Ctrl+Shift</kbd> + wheel</td><td>Step through enabled copper layers.</td></tr>
           <tr><td><kbd>F12</kbd></td><td>Show or hide <a href="#filter">PCB Filter</a>. Esc releases matches.</td></tr>
@@ -866,7 +887,7 @@
           <tr><td><a href="#projects">Projects</a></td><td>Use + Sheet to add a page. In a supported Altium project, the variant tree can preview omitted parts for an export.</td></tr>
           <tr><td><a href="#libraries">Components → Imported</a></td><td>All imports searches saved part numbers and footprints even before placement.</td></tr>
           <tr><td><a href="#rules">Design → Rules → Rule wizard</a></td><td>Differential pair profile has an Add mate button and separate width and gap limits.</td></tr>
-          <tr><td><a href="#solidcraft">SolidCraft</a></td><td>Start PCB assembly links a saved board. The tray and lid are optional. The editor needs a compatible SolidCraft installation.</td></tr>
+          <tr><td><a href="#solidcraft">SolidCraft</a></td><td>Workspace 5 links a saved board. The tray and lid are optional. The editor needs a compatible SolidCraft installation.</td></tr>
           <tr><td><a href="#plots">Reports → Compare Manufacturing Outputs</a></td><td>Plot PCB creates files for review. Matching one layer or a drill report cannot certify an entire fabrication package.</td></tr>
         </tbody></table>
         <p>If a command is missing, check the editor tab, selection and saved project first. Use the help bundled with your copy for its exact controls. For support, include the build or installer name and the command you expected. Remove private paths and project details from screenshots.</p>
