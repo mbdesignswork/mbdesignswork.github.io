@@ -308,7 +308,7 @@
       `, "Placement and editing"),
       page("pads", "Inspect pads and testpoints",
         "Read a pad stack, check what a coordinate edit will move and review mask and paste openings.",
-        "pad properties stack electrical type mask tented stencil paste aperture margin expansion coverage test point probe hole diameter drill override sides", `
+        "fiducial global local alignment optical test point probe pad via size templates saved dimensions round hole annular ring properties stack electrical type mask tented stencil paste aperture margin expansion coverage test point probe hole diameter drill override sides", `
         <h2>Place a standalone pad</h2>
         <ol>
           <li>Choose <strong>Place → Pad</strong>. Pick a top or bottom surface pad, or a plated through hole.</li>
@@ -316,6 +316,15 @@
           <li>Click on the board to place it or press <kbd>Esc</kbd> to discard it. Check the side, net, drill and mask. Run DRC before exporting.</li>
         </ol>
         <p>ViaCraft saves the new pad in a board-only footprint with a TP reference. It stays out of the BOM and placement list. For a part that belongs in the schematic, use <a href="#update-pcb">Update PCB</a> instead.</p>
+        <h2>Place a test point or fiducial</h2>
+        <p>Start with a closed board outline. Pick a clear spot with room for the whole mask opening, including the space around a cutout.</p>
+        <ol>
+          <li>Choose <strong>Place → Test Point</strong> for an exposed probe pad. Choose a side or plated through-hole and select the net to probe. A net name alone does not connect a probe to a trace.</li>
+          <li>For an optical target choose <strong>Place → Fiducial</strong>. Choose a side and <strong>Global</strong> or <strong>Local</strong>. These are independent board marks. If you move a nearby component, check the local mark again.</li>
+          <li>Enter copper and mask <em>diameters</em> in mm. The mask number is the full opening, not the expansion per edge. For example, 1.2 mm copper under a 2.4 mm mask opening leaves 0.6 mm on each side. Confirm the numbers with your assembler.</li>
+          <li>To reuse these dimensions, enter a name and click <strong>Save size</strong>. Pick that name from <strong>Template</strong> in another project. Confirm the side, net or mark type each time. Choose <strong>Place</strong> and click on the board. <kbd>Esc</kbd> cancels placement.</li>
+        </ol>
+        <p>The new TP or FID stays out of the BOM and placement rows and has no paste. A fiducial carries a keepout for tracks, vias and zone fills on its own face. Placement checks the window against the board edge, nearby copper and available courtyards. Refill zones, run DRC, check copper, mask and paste plots on both faces and confirm probe or camera access. The editor cannot see missing courtyards, fixture hardware or your assembler’s camera field.</p>
         <h2>Select one pad</h2>
         <ol>
           <li>In Layout, click a pad away from the connected track. Use the <a href="#placement">selection filter</a> if needed. Press <kbd>F11</kbd> to show Properties.</li>
@@ -323,6 +332,14 @@
           <li>Expand <strong>Pad Stack → Show preview</strong>. Inspect each relevant copper layer, hole and shape. <strong>All properties…</strong> opens the extended grid. <strong>Pad options…</strong> opens the full editor.</li>
         </ol>
         <aside class="warning"><strong>Check the movement target.</strong> X and Y use the display origin. With free pad movement disabled, editing those coordinates moves the parent component. The temporary lock in this panel is separate from the board’s footprint lock.</aside>
+        <h2>Save and reuse pad or via sizes</h2>
+        <ol>
+          <li>Select one pad and click <strong>Template</strong> in Properties. For a through via, choose <strong>Templates</strong>. The picker starts with the selected dimensions in millimetres.</li>
+          <li>Enter the copper size and, for drilled items, the finished hole size. Type a short name and choose <strong>Save size</strong>. This saves the size on this PC and leaves the board alone.</li>
+          <li>In this project or another one, select a matching item and pick the saved name. Compare the numbers, then click <strong>Apply size</strong>. <strong>Done</strong> closes the picker. Use <kbd>Ctrl</kbd> + <kbd>Z</kbd> to undo an edit.</li>
+        </ol>
+        <p>For example, you can reuse the same rectangular pad dimensions on the top and bottom of a board. The target keeps its side, shape, net, position and local mask and paste settings. Changes to a saved board pad do not update its library footprint.</p>
+        <p>Use this for ordinary surface pads with a mask opening, round-drilled plated pads and through vias. The picker separates pad shapes and does not resize optical marks, test points, non-plated holes or complex stacks. It checks dimensions and applicable drill, ring and mask limits. Run DRC and check the component drawing and actual plots for clearance and assembly fit.</p>
         <h2>Change a mask or paste opening</h2>
         <ol>
           <li>Expand <strong>Solder</strong> or <strong>Paste</strong>. Note the inherited value and the layer faces. Clear the override to inherit again. Entering zero makes an explicit override.</li>
@@ -455,7 +472,7 @@
       `, "ERC and DRC"),
       page("trace-current", "Check trace width and temperature",
         "Find the narrowest part of a saved net, estimate voltage drop and see which sections need a closer look.",
-        "reports board analysis current amperage conductor heat hot spot trace routing thermal IPC-2221 temperature resistance voltage drop copper weight oz loss clearance via stitching impedance protel netlist", `
+        "reports board analysis current amperage conductor heat hot spot trace routing thermal IPC-2221 temperature resistance voltage drop copper weight oz loss clearance return paths plane split gaps annulus via stitching impedance protel netlist", `
         <h2>Try a trace in your browser</h2>
         <p>What happens when the same current goes through a narrower trace? Try this 8 mm outer-layer example at 25 °C ambient. The target is 35 °C, a rise of 10 °C. Nothing connects to a project.</p>
         <div class="trace-demo" data-trace-demo>
@@ -498,7 +515,15 @@
         </ol>
         <p>The map shows only the current page and supported board edge graphics. It cannot confirm a closed outline. Each section is evaluated at the full load. ViaCraft only sums trace loss for a simple chain it can identify. If it withholds the total, check for branches, pads, vias, overlaps or zones. Never add the rows of a branched net as though all traces were in series.</p>
         <h2>Review the return path</h2>
-        <p>Choose <strong>Stitching Vias</strong>. Enter the signal net, the reference net and a search radius in mm. The nearest candidate must span the signal via’s layer transition. Check the actual plane contacts after repouring. Distance alone cannot tell you whether a return path is continuous.</p>
+        <p>Use <strong>Reports → Board Analysis → Stitching Vias</strong> for a quick distance check. It finds nearby reference vias by name and layer span. Use <strong>Return Paths</strong> to also check local contact with the saved copper fills.</p>
+        <ol>
+          <li>Refill the zones and choose <strong>Save All</strong>. In <strong>Layer stack</strong>, confirm the signal layers and which copper actually provides the return on each side of the transition.</li>
+          <li>Open <strong>Reports → Board Analysis → Return Paths</strong>. Enter the exact signal and reference nets. Match each signal layer to its own reference plane. The initial four-layer example assumes F.Cu over In1.Cu and B.Cu over In2.Cu. Change the names to match your design.</li>
+          <li>Enter the maximum centre-to-centre stitch distance and the minimum gap between the trace edge and the fill edge. Use your design requirements. Click <strong>Run check</strong> and select a row.</li>
+          <li>The two maps show the same location. Green is the saved reference fill. Gold shows the signal, and a dashed line projects a track onto the other plane. On a via row the blue ring marks the nearest candidate and mint marks a via touching both fills. Read the distances for candidates beyond the map. Clear <strong>Show plane maps</strong> to give the table more room.</li>
+        </ol>
+        <p><strong>Crosses fill edge</strong> can indicate a slot, split or normal clearance around a via. Turn on <strong>Separate round signal via voids</strong> and run again. The second check sets aside isolated circular openings centred on supported through vias of that signal. A <strong>Via void only</strong> row still shows the original copper on the maps. Other openings remain in the check.</p>
+        <p><strong>Touches both fills</strong> means the saved via rings overlap copper on the selected layers. A closer via may touch just one. Check arcs, flagged islands, pad openings and alternate paths manually. Run DRC and verify the return reaches the intended source. The geometry check cannot prove signal integrity or a low-impedance return.</p>
         <p>Use <strong>Impedance</strong> for an outer-layer estimate with your fabricator’s dielectric thickness and Dk. Enter a positive gap and a differential target for a pair. Leaving the target blank uses 50 Ω for a single trace or 100 Ω for a pair. Confirm the geometry with the fabricator and run <a href="#checks">design checks</a> before export.</p>
         <h2>Save a Protel netlist</h2>
         <p>Choose <strong>Reports → Board Analysis → Protel Netlist</strong>. Select <strong>Review netlist</strong> and check the counts. Use <strong>Save Protel netlist</strong> with a new filename. If the PCB changes, review it again. A <code>.net</code> file describes component and pin connections. It contains no PCB layout or fabrication artwork.</p>
@@ -593,6 +618,7 @@
         <h2>Add a mounting rail</h2>
         <p>In a PCB assembly without a generated tray, save your work in SolidCraft. Open <strong>Options → New rectangular part</strong>. Name the part <code>LeftRail</code>. Enter the minimum X, Y and Z coordinates in the assembly, then the length along X, width along Y and height along Z. All six values use millimetres.</p>
         <p>Choose <strong>Add part</strong>. If prompted, review and accept the proposed change. Open <strong>Parameters</strong> in SolidCraft to adjust <code>LeftRailLength</code>, <code>LeftRailWidth</code> or <code>LeftRailHeight</code>. Check for interference with components and connectors. The name must start with a letter. Use letters, digits and underscores, up to 32 characters.</p>
+        <p>To make a matching rail, select <strong>Reuse saved dimensions</strong> above the name and pick <code>LeftRail</code>. Enter a new name and corner. Check the three sizes and choose <strong>Add part</strong>. You can adjust each rail independently. This copies dimensions only. The list uses saved values that match the part’s bounds in the current assembly.</p>
         <p>To change the colors of both editors, choose <strong>Theme</strong> at the bottom of ViaCraft. SolidCraft follows the change while it runs here. Your usual standalone SolidCraft theme stays separate.</p>
         <h2>Start with a tray and lid</h2>
         <p>Before creating the link, check <strong>Include a tray and lid</strong>. Enter clearance per side and wall thickness in millimetres and choose <strong>Start with enclosure</strong>. For a linked tray, edit <code>Gap</code>, <code>Wall</code> or <code>Lift</code> in SolidCraft. Leave the <code>ViaMin</code> and <code>ViaSize</code> values under ViaCraft’s control.</p>
@@ -655,6 +681,8 @@
           <li>Under <strong>Current</strong>, select the new set or choose <strong>Plot PCB</strong>. Plot PCB writes a fresh, dated folder beside the saved project. It uses the saved zone fills and plot origin, all copper layers, both masks, paste and legends, the outline and separate metric drill programs. It includes a <code>Board.d356</code> electrical netlist for separate review. Repour and save before plotting. Keep one revision in each set.</li>
           <li>To compare assembly coordinates, include a metric placement CSV in the issued set and check <strong>Placement review</strong> before choosing <strong>Plot PCB</strong>. This option requires a saved drill/place origin. It checks the native footprint positions on both sides, skips parts marked DNP or excluded from placement, and calculates the midpoint between the outermost pad centres. The file <code>Board-pickup-review.csv</code> is for comparison only. Confirm the actual pickup point and rotation with your assembler.</li>
           <li>Choose <strong>Compare</strong>. Select a layer. Orange marks artwork found only in the issued set and cyan marks artwork found only in the current set. Switch between <strong>Overlay</strong>, <strong>Changes</strong>, <strong>Issued</strong> and <strong>Current</strong>. Choose <strong>Next</strong> to centre a marked difference, scroll to zoom, drag to pan and choose <strong>Fit</strong> to reset.</li>
+          <li>On a copper layer, choose <strong>Outside NPTH</strong> to look beyond matching non-plated drill circles and slots. <strong>Next</strong> zooms to a change and shows which set contains the copper, its area and a point inside it. Step through up to 512 changes, largest first. Switch to <strong>Overlay</strong> to inspect the same location on both raw plots. The table always reports the raw differences.</li>
+          <li>If this view is missing, check the file roles, polarity and non-plated drill programs. The projection uses nominal XY geometry. Confirm the drill span and finished hole tolerances on the drawing.</li>
           <li>If <strong>Board profile</strong> says <strong>Pen differs</strong>, check both plot widths. The centreline controls the intended outline. On a fresh <strong>Plot PCB</strong> set, <strong>Match pen</strong> can reproduce the issued stroke in a new folder when both sets use identical closed, straight, non-plated segments and one width each. It checks the new profile and runs the comparison again. The PCB and both earlier sets stay unchanged. Review arcs, custom apertures and differing cutouts separately.</li>
           <li>Review the drill hits, slot widths and both slot ends. Check the drawing for plating and layer spans. A profile pen change can alter the plotted area even when every straight centreline segment matches. Confirm cutouts, corners, tool paths and finish tolerances with the fabricator.</li>
           <li>For placement checks, include one CSV per set with Designator, Center-X(mm), Center-Y(mm), Layer and Rotation, or Side and Rotation(deg). <strong>Rounding</strong> flags centres within half a step of the less precise printed coordinate. Review angles, pin 1, DNP and assembly variant independently.</li>
