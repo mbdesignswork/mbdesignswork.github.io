@@ -128,3 +128,14 @@ test('the public calculator and assembly links resolve to bundled guide topics',
   assert.ok(page.includes('href="/mbviacraft/docs/"'));
   assert.ok(read('docs/index.html').includes('href="https://mbdesignswork.com/mbviacraft/"'));
 });
+
+test('commercial pricing shows the approved per-seat rates and a separate free first month', () => {
+  const plans = page.split('id="pricing"')[1].split('</section>')[0];
+  for (const [size, rate] of [['1–4', '$15.99'], ['5–100', '$19.99'], ['101+', '$39.99']]) {
+    assert.ok(plans.includes(size + ' employees</small></dt><dd>' + rate + '</dd>'));
+  }
+  assert.ok(plans.includes('Personal, noncommercial work</small></dt><dd>Free</dd>'));
+  assert.match(plans, /USD per seat per month after the free month/);
+  assert.match(plans, /Joining the beta list won’t start a trial or charge you/);
+  assert.match(plans, /href="#join-beta"/);
+});
