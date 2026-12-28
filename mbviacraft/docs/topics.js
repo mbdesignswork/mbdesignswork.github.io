@@ -8,6 +8,7 @@
         "Open an editable practice board, trace a connection and make a change you can check after reopening.",
         "install setup launch beginner first steps welcome new tutorial practice sample getting started Windows", `
         <h2>Start ViaCraft on Windows</h2>
+        <p>This guide follows the Windows development build. If your menus look different, <a href="#limits/check-your-build">check which tools your copy includes</a>.</p>
         <p>Open <strong>MB ViaCraft</strong> from Start. If your copy came as the Windows suite installer, run the trusted setup once and look for <strong>MB ViaCraft (Private Beta)</strong>. Keep working projects in a writable local folder outside the application. You can use local examples without an account.</p>
         <h2>Explore a timer board</h2>
         <ol>
@@ -49,6 +50,15 @@
         <h2>Find the right copy</h2>
         <p>Press <kbd>Ctrl+F</kbd> in Projects and type part of the name or folder. Check the path when names repeat. Use the arrow keys and <kbd>Enter</kbd>. The star pins a shortcut. The × removes that shortcut and leaves the files in place.</p>
         <p><strong>Open sample</strong> resumes the latest saved practice project or creates the first one. Use <strong>Another sample</strong> to start a separate copy. Check <strong>Show older examples</strong> for previous work.</p>
+        <h2>Add a schematic page</h2>
+        <p>In the editor, use <strong>Projects → + Sheet</strong>. Pick the kind of page you need.</p>
+        <ul>
+          <li><strong>New schematic page</strong> adds a page alongside the current sheet. Type a name such as <em>Power</em> and press Enter. It starts with the current paper size and title block. Check the title in Properties.</li>
+          <li><strong>Add existing page as copy</strong> copies a single modern <code>.kicad_sch</code> into this project. The original stays where it is. Recheck designators, global labels and power nets before updating the PCB. A reused page ID or an existing destination blocks the copy.</li>
+          <li><strong>Place hierarchical sheet</strong> draws a block on the current page. Use it when the new circuit should connect through sheet entries. A file with child sheets belongs in this workflow.</li>
+        </ul>
+        <p>Open the schematic to see page numbers under <strong>Source Documents</strong>. Double-click a page or filter by name and press Enter. The number keys still switch workspaces. <strong>Files</strong> shows the folder view and <strong>Groups</strong> restores the document list.</p>
+        <p>Right-click the project to check the schematic or add a build under <strong>Variants</strong>. Double-click a variant to view it. Choose <strong>Save All</strong> and keep the project file with every sheet. Before release, verify the pages, included parts and assembly variant in each output.</p>
         <h2>Save both documents</h2>
         <p>Complete any placement or route. Choose <strong>Save All</strong> or press <kbd>Ctrl+Alt+S</kbd>. This writes to the open files, including any detached editor. It saves the schematic first, then the board. If the second save fails, preserve the first one and check which document is still marked as changed.</p>
         <aside>Saving leaves <a href="#update-pcb">Update PCB</a>, rule checks and <a href="#github">GitHub</a> as separate actions. A saved schematic change can still be missing from the PCB.</aside>
@@ -121,7 +131,9 @@
         <aside class="warning"><strong>Direct save replaces the active file.</strong> Preserve the verified sibling backup. To recover, copy the backup under a fresh name ending in the original document extension. Compare that copy before replacing anything. The 2D preview can omit bodies, layers or template detail.</aside>
         <h2>Convert a linked project</h2>
         <ol>
-          <li>Return to the original project list. If there is a <strong>KiCad build</strong> menu, choose <strong>Base design</strong> or the intended assembly variant. Review omitted parts, paste behaviour and any <strong>Assembly only</strong> warning.</li>
+          <li>Return to the original project list. Under <strong>Variants</strong>, click a build once to preview its omitted parts. To find which builds leave out a component, enter its designator in the project filter. Selecting a search result only previews it.</li>
+          <li>Choose <strong>Use this build</strong>, double-click the variant or press <kbd>Enter</kbd> on the tree row. The bold row and <strong>Export build</strong> menu show the selection for <strong>Save project as KiCad</strong>. You can also use the menu directly. Choose <strong>Base design</strong> to keep the original parts and paste.</li>
+          <li>Review the omitted parts, the decision to keep or omit their paste and any <strong>Assembly only</strong> restriction. Resolve missing or ambiguous builds in Altium before converting a specific assembly. Opening a source sheet or saving a native copy leaves the source project’s variant selection alone.</li>
           <li>Choose <strong>Save project as KiCad…</strong> and a new folder. Keep both library tables, local parts, the worksheet and any <code>Design.kicad_dru</code> together.</li>
           <li>Read <code>Review.txt</code> and <code>Rules.html</code>. Identify unmapped rules, missing models and ambiguous unit links. Open the new <code>Design.kicad_pro</code>. Confirm the folder when several projects use this file name.</li>
           <li>Preview <a href="#update-pcb">Update PCB</a> before editing. Stop on unexpected additions, replacements or net changes. Compare part numbers and pad maps against the independent records even when the proposal is empty.</li>
@@ -175,6 +187,8 @@
           <li>Open the 3D preview. Rotate the part and check its body, pin 1 and seating plane. Check linked datasheets separately, especially local files that were absent from the package.</li>
         </ul>
         <h2>Edit an installed copy</h2>
+        <p>Choose <strong>Components → Imported → All imports</strong>. Search by part number, value, footprint, library or an active-sheet reference such as <code>R2</code>. For a part you haven’t placed yet, combine words from the saved library fields. You can use the source name and a package together to narrow the list.</p>
+        <p>Two libraries can use the same symbol name. Compare the part number, value and footprint under each result. Check the library name on the right and confirm the preview. A footprint-only import has no symbol to edit.</p>
         <p>Choose <strong>Edit symbol</strong> or <strong>Edit footprint</strong>. Save in that library editor, return to Components and choose <strong>Refresh</strong>. A library change affects that profile. Update placed symbols and footprints separately, inspect changes on a copy and run <a href="#checks">ERC and DRC</a>.</p>
         <h2>Resolve a conflict</h2>
         <p>Finish other imports first. If the loader reports local edits, preserve the installed library. Give a copy of the source ZIP a different prefix such as <code>Review_</code> and import it under a separate nickname for comparison. For a table warning, check the exact nickname, path, format and enabled state in both library tables.</p>
@@ -405,6 +419,15 @@
         <p>Under <strong>Design → Rules</strong>, choose <strong>Rule wizard…</strong>. You can enter a rule name and leave severity at <strong>Default</strong> or set it to <strong>Error</strong> or <strong>Warning</strong>. For a single net, pick <strong>Track width range</strong>, enter minimum and maximum widths in millimetres and check the net. Copper clearance, copper to board edge and via diameter can also target nets before routing. Copper clearance applies if either object is on a selected net. For a routed pair, select both members. Routed length and delay are different measurements.</p>
         <p>For a supply net, select <strong>Copper clearance</strong>. Choose one or more exact net names and enter the minimum edge gap to other copper. Check the generated rule, refill pours and run DRC. Check each side of the boundary with a known passing and failing example. Pad copper is included. Set component-body or courtyard spacing separately.</p>
         <p>Filtering keeps checked nets selected. Watch the hidden count or use <strong>Clear nets</strong> to start over. Choose <strong>Review rule</strong> to inspect the generated condition, then <strong>Save rules</strong> and run DRC. For practice on a copy, a 0.40 mm minimum should flag a 0.32 mm track on the chosen net.</p>
+        <h2>Route a differential pair</h2>
+        <ol>
+          <li>In <strong>Design → Rules → Rule wizard</strong>, select <strong>Differential pair profile</strong>. Check one net, choose <strong>Add mate</strong> and confirm both names. Use a recognized pair such as <code>DATA_P</code> and <code>DATA_N</code>. If the mate is missing, check the net names on the PCB.</li>
+          <li>Enter the minimum, preferred and maximum track width and edge gap in millimetres. Use the values for your fabricator’s stackup. Optionally limit length per member, skew between members and uncoupled length. Leave unused limits blank. A zero skew limit requests equal lengths.</li>
+          <li>Choose <strong>Review rule</strong>, check the selected nets and <strong>Save rules</strong>. In <strong>Route → Route Differential Pair</strong>, use rule-based dimensions. Start on a pad and finish on the matching pad at the other end. Inspect both tracks, then run DRC.</li>
+        </ol>
+        <p>Check pad clearance separately. For example, 0.20 mm tracks with a 0.20 mm gap have centres 0.40 mm apart. If both pads are 0.22 mm wide, they leave only 0.18 mm between them.</p>
+        <p>Gap violations can count toward the uncoupled allowance. A short breakout within that allowance may have no gap marker. Check the breakout and the independent copper clearance rule. Matching length alone cannot establish equal delay or controlled impedance.</p>
+        <h2>Edit a custom rule</h2>
         <p>For mixed constraints, use <strong>Custom → Custom rule</strong>. Keep related width and clearance clauses together. Edit <strong>Rule source</strong>, choose <strong>Check Syntax</strong>, correct any highlighted line and repeat <strong>Show Matches</strong>. Use the complete source for repeated names or expressions the form cannot represent.</p>
         <aside class="warning"><strong>Review inherited exceptions.</strong> Compare older <code>.kicad_dru</code> files with a known good revision. Lines starting with <code>#</code> are comments. An active <code>(severity ignore)</code> can suppress a check. Inspect the actual saved file and any imported rules before relying on the result.</aside>
       `, "PCB rules"),
@@ -560,22 +583,25 @@
       `, "Virtual Lab"),
       page("solidcraft", "Build a PCB assembly in SolidCraft",
         "Start with the saved PCB, build parts around it and check each revision. The enclosure is optional.",
-        "SolidCraft mechanical case enclosure linked update refresh lid slot alignment clearance overlap opening sensor tray wall position ZIP model .sc 3D", `
+        "SolidCraft assembly rectangular part box mounting bracket review mechanical case enclosure linked update refresh lid slot alignment clearance overlap opening sensor tray wall position ZIP model .sc 3D", `
         <h2>Build around a saved board</h2>
         <ol>
           <li>Check your <a href="#board-shape">closed outline</a>, component models and thickness. Choose <strong>Save All</strong> and press <kbd>5</kbd> or choose <strong>SolidCraft</strong>.</li>
           <li>Leave <strong>Include a tray and lid</strong> clear. Choose <strong>Start PCB assembly</strong>. The board opens inside ViaCraft as the first part. Create components, brackets or panels around it. Keep the original board link.</li>
           <li>Save the assembly in SolidCraft before changing the PCB. Use <strong>Back to PCB</strong> to keep it open. With <strong>Auto-update after PCB saves</strong> on, saving a board change creates a separate revision. Check placement and fit again.</li>
         </ol>
+        <h2>Add a mounting rail</h2>
+        <p>In a PCB assembly without a generated tray, save your work in SolidCraft. Open <strong>Options → New rectangular part</strong>. Name the part <code>LeftRail</code>. Enter the minimum X, Y and Z coordinates in the assembly, then the length along X, width along Y and height along Z. All six values use millimetres.</p>
+        <p>Choose <strong>Add part</strong>. If prompted, review and accept the proposed change. Open <strong>Parameters</strong> in SolidCraft to adjust <code>LeftRailLength</code>, <code>LeftRailWidth</code> or <code>LeftRailHeight</code>. Check for interference with components and connectors. The name must start with a letter. Use letters, digits and underscores, up to 32 characters.</p>
         <p>To change the colors of both editors, choose <strong>Theme</strong> at the bottom of ViaCraft. SolidCraft follows the change while it runs here. Your usual standalone SolidCraft theme stays separate.</p>
         <h2>Start with a tray and lid</h2>
         <p>Before creating the link, check <strong>Include a tray and lid</strong>. Enter clearance per side and wall thickness in millimetres and choose <strong>Start with enclosure</strong>. For a linked tray, edit <code>Gap</code>, <code>Wall</code> or <code>Lift</code> in SolidCraft. Leave the <code>ViaMin</code> and <code>ViaSize</code> values under ViaCraft’s control.</p>
         <h2>Start without a PCB</h2>
         <p>Choose <strong>Open without PCB</strong> to work independently. Save and close that design before starting a linked assembly. From Projects, <strong>Mechanical model</strong> can create a new <code>.sc</code> file or open a trusted existing design separately.</p>
-        <p>Use <strong>Options</strong> for refresh, revisions and archives. <strong>Detach editor</strong> pauses automatic updates. <strong>Reattach SolidCraft</strong> brings the same editor back. Check the update switch before the next PCB change.</p>
+        <p>Use <strong>Options</strong> for refresh, revisions and archives. <strong>Detach editor</strong> pauses automatic updates. <strong>Reattach SolidCraft</strong> brings the same editor back and restores your previous auto-update choice.</p>
         <h2>Refresh after a board change</h2>
         <p>With <strong>Auto-update after PCB saves</strong> enabled, save the board and wait for the new revision. If a case edit is pending, finish and save that first. Choose <strong>Close editor</strong>, then <strong>Refresh from saves</strong> as needed. Refresh manually after a model-only change.</p>
-        <p>If prompted, open <strong>Review changes</strong>. Check mounts, connectors, openings, moved bodies and ambiguous references. Choose <strong>Accept and update</strong> only when the revision is correct. Recheck the result in <strong>Revision folder → Mechanical.txt</strong>. Updates do not automatically retarget cutouts.</p>
+        <p>If prompted, open <strong>Review changes</strong> in the Options panel. Choose <strong>Cancel review</strong> to keep the existing revision while checking the details. Check mounts, connectors, openings, moved bodies and ambiguous references. Choose <strong>Accept and update</strong> only when the revision is correct. Recheck the result in <strong>Revision folder → Mechanical.txt</strong>. Updates do not automatically retarget cutouts.</p>
         <h2>Interpret the clearance values</h2>
         <p>Try <strong>Projects → Try enclosure fit</strong> with 44 mm, then 47 mm. The case stays fixed. The right gap changes from +1.5 mm to −1.5 mm. A negative number means the assembly extends past a nominal cavity boundary. Zero means contact. Check the lid, floor and all four walls.</p>
         <p>A connector can extend through a deliberate opening. A support inside the case can collide even with positive wall gaps. Check solid overlaps and any omitted bodies. Missing models, meshes and tolerances need separate review.</p>
@@ -586,7 +612,7 @@
           <li>Enter field of view and allowable shift, confirm the closed lid and upward sensor, then choose <strong>Check opening</strong>. A dot clears all sampled shifts. A diamond risks the rim. A cross is blocked at the current position.</li>
           <li>Use <strong>Copy dimensions → Open Virtual Lab</strong> and paste in Lid clearance to try another opening. The lab uses lens-to-opening offsets with Y up. Its 64 rays sample geometry only.</li>
         </ol>
-        <p>For an independent snapshot use <strong>Save case ZIP</strong> and extract the entire archive on restore. For a working link on another PC, use <a href="#travel">Prepare travel ZIP</a>.</p>
+        <p>For an independent snapshot save the assembly, choose <strong>Close editor</strong>, then use <strong>Options → Save ZIP</strong> and extract the entire archive on restore. For a working link on another PC, use <a href="#travel">Prepare travel ZIP</a>.</p>
       `, "SolidCraft enclosures")
     ]},
     { name: "Output and sharing", icon: "output", pages: [
@@ -620,9 +646,21 @@
       `, "Print, PDF and 3D export"),
       page("plots", "Prepare fabrication files",
         "Plot copper, mask, legends and the profile. Add drill and assembly data from the same saved revision.",
-        "make a board PCB production manufacturing gerber gerbers pcb plot files machine fabrication DFM BOM bill of materials Excellon drill PTH NPTH IPC-D-356 assembly pick and place centroid positions CSV stencil", `
+        "make a board PCB production manufacturing gerber gerbers pcb plot files machine fabrication DFM BOM bill of materials Excellon drill PTH NPTH IPC-D-356 assembly pick and place centroid positions CSV stencil compare fabrication CAM overlay ZIP raw nominal holes", `
         <h2>Choose the revision and layer set</h2>
         <p>Confirm the board revision, physical stack, variant, units and origin expected by the fabricator and assembler. Finish <a href="#update-pcb">Update PCB</a>, inspect the <a href="#board-shape">closed outline</a>, repour, save and <a href="#checks">run ERC and DRC</a>. Resolve any unexplained errors, warnings, exclusions or conversion gaps before relying on the output.</p>
+        <h2>Compare a saved board with issued files</h2>
+        <ol>
+          <li>Choose <strong>Reports → Compare Manufacturing Outputs</strong> on the PCB tab, or <strong>Print &amp; Export → Compare manufacturing outputs</strong>. Use <strong>Issued</strong> for the reference ZIP or folder. A ZIP can contain subfolders. A folder uses its top level only.</li>
+          <li>Under <strong>Current</strong>, select the new set or choose <strong>Plot PCB</strong>. Plot PCB writes a fresh, dated folder beside the saved project. It uses the saved zone fills and plot origin, all copper layers, both masks, paste and legends, the outline and separate metric drill programs. It includes a <code>Board.d356</code> electrical netlist for separate review. Repour and save before plotting. Keep one revision in each set.</li>
+          <li>To compare assembly coordinates, include a metric placement CSV in the issued set and check <strong>Placement review</strong> before choosing <strong>Plot PCB</strong>. This option requires a saved drill/place origin. It checks the native footprint positions on both sides, skips parts marked DNP or excluded from placement, and calculates the midpoint between the outermost pad centres. The file <code>Board-pickup-review.csv</code> is for comparison only. Confirm the actual pickup point and rotation with your assembler.</li>
+          <li>Choose <strong>Compare</strong>. Select a layer. Orange marks artwork found only in the issued set and cyan marks artwork found only in the current set. Switch between <strong>Overlay</strong>, <strong>Changes</strong>, <strong>Issued</strong> and <strong>Current</strong>. Choose <strong>Next</strong> to centre a marked difference, scroll to zoom, drag to pan and choose <strong>Fit</strong> to reset.</li>
+          <li>If <strong>Board profile</strong> says <strong>Pen differs</strong>, check both plot widths. The centreline controls the intended outline. On a fresh <strong>Plot PCB</strong> set, <strong>Match pen</strong> can reproduce the issued stroke in a new folder when both sets use identical closed, straight, non-plated segments and one width each. It checks the new profile and runs the comparison again. The PCB and both earlier sets stay unchanged. Review arcs, custom apertures and differing cutouts separately.</li>
+          <li>Review the drill hits, slot widths and both slot ends. Check the drawing for plating and layer spans. A profile pen change can alter the plotted area even when every straight centreline segment matches. Confirm cutouts, corners, tool paths and finish tolerances with the fabricator.</li>
+          <li>For placement checks, include one CSV per set with Designator, Center-X(mm), Center-Y(mm), Layer and Rotation, or Side and Rotation(deg). <strong>Rounding</strong> flags centres within half a step of the less precise printed coordinate. Review angles, pin 1, DNP and assembly variant independently.</li>
+          <li>Choose <strong>Save report</strong> for a new local JSON file with the compared snapshot IDs, differences and unresolved checks. Rerun after changing either set. The report covers files on disk.</li>
+        </ol>
+        <aside>The reader pairs layers by Gerber X2 file function and compares approximate image areas in mm². It keeps the original differences even when a second measurement excludes matching nominal non-plated holes. Unsupported commands, conflicting roles, missing layers and empty files need review. Check the actual artwork and drill data independently before ordering.</aside>
         <h2>Plot the Gerbers</h2>
         <ol>
           <li>On the PCB tab, open <strong>File → Fabrication Outputs → Gerbers (.gbr)…</strong>. Alternatively open <strong>File → Plot</strong> and choose <strong>Gerber</strong>. Pick an empty output folder for this revision.</li>
@@ -636,6 +674,8 @@
           <li>For separate plated and non-plated Excellon files, leave <strong>PTH and NPTH in single file</strong> clear. Review the slot settings. Generate the files and check the messages.</li>
           <li>Load the drill data over the copper and outline in an independent CAM viewer. Check the locations, plating groups, drill sizes, slots and mounting holes. An offset across all holes usually calls for an origin and units check.</li>
         </ol>
+        <h2>Inspect the test data</h2>
+        <p>Compare the IPC-D-356 records against the saved pin list, netlist, and mask plots. The comparison flags zero-size surface records and lists example line numbers in the saved JSON. An extra copper shape can share a terminal with a real pad. Exclude zero-size anchors from probe lists. Confirm the available probe diameter, opening, component access and fixture clearance separately.</p>
         <h2>Prepare the assembly list</h2>
         <p>In Schematic, choose <strong>Tools → Generate Bill of Materials</strong>. Review references, values, exact orderable part numbers, fitted quantity and variant. In PCB, choose <strong>File → Assembly Outputs → Component Placement</strong>. You can also reach Component Placement from <strong>Fabrication Outputs</strong>. Confirm the requested format, sides, units, origin and exclusions.</p>
         <p>Match every fitted row against the BOM. Check the pickup centre, rotation, lower-side convention and pin 1 against the assembly drawing. A footprint’s editing origin can differ from the pickup point. Check omitted parts and stencil openings separately.</p>
@@ -791,6 +831,17 @@
       page("limits", "Known limits and privacy",
         "Know which copy each tool reads, what can leave the computer and which results still need independent review.",
         "scope compatibility unsupported formats beta limits known issues privacy sign out data account user sharing network access plan account portal send share", `
+        <h2 id="check-your-build">Check your build</h2>
+        <p>The guide describes the Windows development build tested on 28 December 2026. A private beta installer can contain an earlier set of tools. Check the commands below in a practice project before following a workflow. The public guide can update independently of an installed copy.</p>
+        <table><thead><tr><th>Where to look</th><th>What you should see in this build</th></tr></thead><tbody>
+          <tr><td><a href="#workspace">Workspace</a></td><td>Press 1 for Schematic, 2 for Layout, 3 for 3D, 4 for Stackup and 5 for SolidCraft with the editor focused. Leave text fields first.</td></tr>
+          <tr><td><a href="#projects">Projects</a></td><td>Use + Sheet to add a page. In a supported Altium project, the variant tree can preview omitted parts for an export.</td></tr>
+          <tr><td><a href="#libraries">Components → Imported</a></td><td>All imports searches saved part numbers and footprints even before placement.</td></tr>
+          <tr><td><a href="#rules">Design → Rules → Rule wizard</a></td><td>Differential pair profile has an Add mate button and separate width and gap limits.</td></tr>
+          <tr><td><a href="#solidcraft">SolidCraft</a></td><td>Start PCB assembly links a saved board. The tray and lid are optional. The editor needs a compatible SolidCraft installation.</td></tr>
+          <tr><td><a href="#plots">Reports → Compare Manufacturing Outputs</a></td><td>Plot PCB creates files for review. Matching one layer or a drill report cannot certify an entire fabrication package.</td></tr>
+        </tbody></table>
+        <p>If a command is missing, check the editor tab, selection and saved project first. Use the help bundled with your copy for its exact controls. For support, include the build or installer name and the command you expected. Remove private paths and project details from screenshots.</p>
         <h2>Identify the version being read</h2>
         <table><thead><tr><th>Tool</th><th>Source</th></tr></thead><tbody>
           <tr><td>PCB, Schematic and live tools</td><td>The open documents can include unsaved changes. A hidden editor can still hold a selection.</td></tr>

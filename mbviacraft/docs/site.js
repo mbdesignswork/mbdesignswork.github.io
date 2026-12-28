@@ -209,7 +209,7 @@
         <a class="example" href="#filter/timer555"><span><strong>Find five ground pads</strong><small>Use PCB Filter on the Timer555 board, then narrow the search to U1.</small></span>${icon("next")}</a>
         <a class="example" href="#lab/proberc"><span><strong>Miss a reading by 1 ms</strong><small>Run two sensor traces on ProbeRC and compare the output at 315 ms.</small></span>${icon("next")}</a>
       </div>
-      <footer>This guide covers ViaCraft for Windows. Press <kbd>/</kbd> to search offline or browse the <a href="#shortcuts">keyboard shortcuts</a>. If a command is missing, see <a href="#troubleshooting">Troubleshooting</a>.</footer>
+      <footer>Windows development build · 28 December 2026. <a href="#limits/check-your-build">Check your build</a>. Press <kbd>/</kbd> to search offline or browse the <a href="#shortcuts">keyboard shortcuts</a>.</footer>
     </div>`;
   }
 
