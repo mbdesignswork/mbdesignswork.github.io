@@ -6,6 +6,53 @@
   const root = document.documentElement;
   const reader = $("#reader");
   const search = $("#search");
+
+  // Fixed 8 mm example. Keep the public demo independent of files and editor access.
+  function mountTraceExample() {
+    const box = reader.querySelector("[data-trace-demo]");
+    if (!box) return;
+    const get = id => box.querySelector("#trace-" + id);
+    const amps = get("amps"), width = get("width"), copper = get("thickness");
+    const apply = get("apply");
+    let requestedWidth;
+    function update() {
+      const a = Number(amps.value), mm = Number(width.value), um = Number(copper.value);
+      const section = (mm / 0.0254) * (um / 25.4);
+      const factor = 0.048 * section ** 0.725;
+      const rise = (a / factor) ** (1 / 0.44);
+      const drop = a * 1.7241e-8 * (1 + 0.00393 * 5) * 0.008 / (mm * 1e-3 * um * 1e-6);
+      const required = (a / (0.048 * 10 ** 0.44)) ** (1 / 0.725) * 0.0254 * 25.4 / um;
+      requestedWidth = Math.ceil(required * 100) / 100;
+      get("current-value").textContent = a.toFixed(1) + " A";
+      get("width-value").textContent = mm.toFixed(2) + " mm";
+      amps.setAttribute("aria-valuetext", get("current-value").textContent);
+      width.setAttribute("aria-valuetext", get("width-value").textContent);
+      get("strip").setAttribute("stroke-width", String(36 * mm));
+      get("strip").setAttribute("stroke", rise > 10 ? "#f6b45c" : "#80d9c7");
+      get("temp").textContent = rise > 100 ? "Outside model" : (25 + rise).toFixed(1) + " °C";
+      get("drop").textContent = (1000 * drop).toFixed(2) + " mV";
+      get("target").textContent = requestedWidth.toFixed(2) + " mm";
+      const outside = requestedWidth > Number(width.max);
+      apply.disabled = outside;
+      apply.textContent = outside ? "Target exceeds slider range" : requestedWidth < Number(width.min) ? "Try 0.10 mm" : "Try target width";
+      get("verdict").textContent = rise > 100 ? "Above the model range" :
+        rise > 10 ? "Above the 35 °C target" : "At or below the 35 °C target in this example";
+    }
+    box.addEventListener("input", update);
+    apply.addEventListener("click", () => {
+      width.value = String(Math.max(requestedWidth, Number(width.min)));
+      update();
+    });
+    get("reset").addEventListener("click", () => {
+      amps.value = amps.defaultValue;
+      width.value = width.defaultValue;
+      copper.value = "35";
+      update();
+    });
+    update();
+  }
+
+
   const browse = $("#browse");
   const query = $("#query");
   const matches = $("#matches");
@@ -144,7 +191,7 @@
       ["board-shape", "outline", "Define a board outline", "Set the perimeter and check the finished edge."],
       ["routing", "route", "Route tracks and vias", "Set a width, change layers and check copper."],
       ["checks", "check", "Run ERC and DRC", "Find open connections and rule violations."],
-      ["solidcraft", "box", "Fit a case in SolidCraft", "Link a board and measure the available space."],
+      ["solidcraft", "box", "Design around a PCB", "Start an assembly or check a case in SolidCraft."],
       ["plots", "output", "Prepare fabrication files", "Plot Gerbers, drills and assembly positions."]
     ];
     return `<div class="home">
@@ -214,6 +261,7 @@
       displayed = key;
       document.title = page ? page.title + " · ViaCraft user guide" : "ViaCraft user guide";
       reader.innerHTML = page ? article(page) : home();
+      mountTraceExample();
       for (const link of document.querySelectorAll("nav a")) {
         if (link.hash === "#" + key) link.setAttribute("aria-current", "page");
         else link.removeAttribute("aria-current");

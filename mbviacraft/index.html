@@ -108,7 +108,7 @@
             <p class="intro-fallback" hidden>The intro is unavailable. You can still explore the editor features below.</p>
           </div>
           <p class="via-subtitle">Schematic and PCB design for Windows.</p>
-          <p class="hero-text">Edit native KiCad files in one window. Simulate your circuit, route the board and check how it fits inside an enclosure with the optional SolidCraft connection.</p>
+          <p class="hero-text">Edit native KiCad files, route your PCB and inspect it in 3D in one window. Add SolidCraft to build an assembly around the board.</p>
           <div class="hero-buttons">
             <a href="#join-beta" class="btn btn-primary">Join the Beta <svg width="20" height="20" aria-hidden="true"><use href="/assets/icons.svg#ArrowRight"></use></svg></a>
             <a href="https://viacraft.mbdesignswork.com/" class="btn btn-secondary">Sign in or register</a>
@@ -118,8 +118,9 @@
             </a>
           </div>
           <div class="via-jumps">
-            <a class="tour-link" href="#features">Try the editor tour <span aria-hidden="true">↓</span></a>
-            <a class="tour-link" href="#enclosure">Test the enclosure fit <span aria-hidden="true">↓</span></a>
+            <a class="tour-link" href="#features">Editor tour <span aria-hidden="true">↓</span></a>
+            <a class="tour-link" href="/mbviacraft/docs/#trace-current">Trace calculator <span aria-hidden="true">→</span></a>
+            <a class="tour-link" href="#enclosure">Enclosure fit <span aria-hidden="true">↓</span></a>
           </div>
         </div>
         <figure class="via-demo">
@@ -452,8 +453,9 @@
       <div class="case-copy">
         <p class="eyebrow">MB SolidCraft · Optional integration</p>
         <h2 id="case-heading">Does the board still fit?</h2>
-        <p>Link a saved PCB to a tray and lid. With auto-update on, ViaCraft refreshes the linked board after a save. The existing case and board origin stay in place.</p>
-        <p>Try the two saved versions of this timer board. The right edge moves by 3 mm. Watch what happens to the clearance at the wall.</p>
+        <p>Start with just the PCB in the SolidCraft tab. Build your own brackets or panels, or choose a tray and lid. With auto-update on, a PCB save refreshes the board while the case and board origin stay in place.</p>
+        <p>Switch between the two timer boards. The right edge moves 3 mm. Watch what happens at the wall.</p>
+        <a class="tour-link" href="/mbviacraft/docs/#solidcraft">Build around the PCB <span aria-hidden="true">→</span></a>
         <p class="case-note">Requires a separate SolidCraft 0.68.0 installation on Windows x64. Check cutouts, tolerances and any missing component models before building a case.</p>
       </div>
       <fieldset class="via-compare case-compare">
@@ -508,8 +510,10 @@
         <dd>Built on the open-source KiCad 10.0.6 editor. Local editing works without an account. Beta access is by invitation.</dd>
         <dt>KiCad files</dt>
         <dd>Open and edit native KiCad schematics (<code>.kicad_sch</code>) and boards (<code>.kicad_pcb</code>) in the same window.</dd>
+        <dt>Board analysis</dt>
+        <dd>In the development build, open <strong>Reports → Board Analysis</strong> to check saved traces, locate narrow sections and estimate voltage drop. Try an <a href="/mbviacraft/docs/#trace-current">8 mm trace in your browser</a>. The estimates help you plan measurements under load.</dd>
         <dt>Altium imports</dt>
-        <dd>Import supported Altium projects, schematics and boards into separate copies. Compare symbols, nets, copper pours and rules with the originals. Keep the originals for native revisions. Round-trip compatibility with Altium is not guaranteed.</dd>
+        <dd>Search a local project for a sheet or board. Import supported Altium designs into separate copies. Compare symbols, nets, copper pours and rules with the originals. Keep the originals for native revisions. Round-trip compatibility with Altium is not guaranteed.</dd>
         <dt>PDF reviews</dt>
         <dd>Preview your saved design in Print &amp; Export. Export schematic and PCB PDFs, including selected assembly views and board layers.</dd>
         <dt>GLB and STEP</dt>

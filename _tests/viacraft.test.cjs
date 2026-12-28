@@ -109,3 +109,15 @@ test('ViaCraft distinguishes beta access, local work and optional sharing', () =
     assert.equal(png.readUInt32BE(20), Number(height));
   }
 });
+
+test('the public calculator and assembly links resolve to bundled guide topics', () => {
+  const topics = read('docs/topics.js');
+  for (const id of ['trace-current', 'solidcraft']) {
+    assert.ok(page.includes('href="/mbviacraft/docs/#' + id + '"'));
+    assert.ok(topics.includes('page("' + id + '",'));
+  }
+  assert.ok(topics.includes('data-trace-demo'));
+  assert.ok(read('docs/site.js').includes('mountTraceExample();'));
+  assert.ok(page.includes('href="/mbviacraft/docs/"'));
+  assert.ok(read('docs/index.html').includes('href="https://mbdesignswork.com/mbviacraft/"'));
+});

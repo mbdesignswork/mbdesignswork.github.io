@@ -70,7 +70,8 @@
           <li>To keep a panel open, click its pin again or select the panel under <strong>Panels → Keep Pinned</strong>. A floating panel needs to be docked first. Pin choices are stored locally.</li>
           <li>Choose <strong>Window → Focus on Canvas</strong> to hide the panels for more space. Use <strong>Window → Panels</strong> to bring back a single panel or <strong>Design Layout</strong> to restore the main set.</li>
         </ol>
-        <p>For the PCB command icons, choose <strong>View → Quick Toolbar</strong>. Use an arrow or right-click an icon to see related commands. Open <strong>Help → Board Shape Guide</strong> for the <a href="#board-shape">outline tools</a>.</p>
+        <p>To change tasks, open <strong>Panels → Panel Layouts</strong>. Choose <strong>Layout and Routing</strong> or <strong>Schematic Editing</strong>, <strong>Component Placement</strong>, <strong>Design Review</strong> or <strong>Hide Docked Panels</strong>. Floating windows stay in place. An unpinned panel stays on its edge tab. In PCB Design Review, open <strong>PCB Violations</strong> to locate findings from your last check.</p>
+        <p>Open <strong>View → Quick Toolbar</strong> in the PCB editor. <strong>Pinned above canvas</strong> keeps the routing icons visible. <strong>Floating over canvas</strong> puts them over the drawing. Choose <strong>Hidden</strong> to turn them off. ViaCraft remembers your choice. Use an arrow or right-click an icon to see related commands. Open <strong>Help → Board Shape Guide</strong> for the <a href="#board-shape">outline tools</a>.</p>
         <h2>Move around the drawing</h2>
         <p>Point at a detail and use <kbd>Ctrl</kbd> with the mouse wheel to zoom. You can also drag vertically with the middle button or with <kbd>Ctrl</kbd> and the right button. Right-drag to pan. Choose <strong>Fit</strong> to bring the document back into view.</p>
         <p>Finish the current tool before switching tabs. Press <kbd>Ctrl+Tab</kbd> to switch between the schematic and PCB. From a project tool such as Inspect or Simulation, press <kbd>Esc</kbd> to return to the last editor. A part still attached to the pointer needs a click to place it.</p>
@@ -81,7 +82,11 @@
           <li>For a different project, choose <strong>New window</strong> or <kbd>Ctrl+Alt+N</kbd>. In a narrow window, look under <strong>Open / Recent</strong>. The second window has its own settings and library registrations. Opening the same project twice for editing is blocked.</li>
         </ul>
         <h2>Change the display</h2>
-        <p>Use <kbd>Ctrl+T</kbd> in Projects or the editor’s lower-left theme picker to choose <strong>ViaCraft Dark</strong> or <strong>Christmas</strong>. PCB layer colours and plots stay the same. On a blank schematic selection in Properties, choose <strong>Fast</strong> or <strong>Sharp</strong> to change line smoothing. Sharp uses more graphics memory.</p>
+        <p>Use <kbd>Ctrl+T</kbd> in Projects or <strong>Theme</strong> at the editor’s lower left. Pick a palette, then turn on <strong>PCB background</strong> or <strong>Schematic background</strong> to show a picture in the editor. Both start off. <strong>Choose background image…</strong> accepts a local PNG or JPEG up to 20 MB. Use <strong>Rotate background</strong> to turn a personal picture left, right or upside down. Reset rotation restores its original orientation without changing the file.</p>
+        <p>For a see-through board, enable <strong>PCB background</strong> and select <strong>Theme → PCB transparency</strong>. Choose opaque, 25%, 50%, 75% or fully transparent. Only the board interior fades. The grid, traces, pads and outline remain visible. The setting applies to the 2D OpenGL workspace and stays separate from the schematic, plots and fabrication files.</p>
+        <p>Turn on <strong>Schematic background</strong> first. Open <strong>Theme → Schematic page transparency</strong>. Start with 25% to keep text legible, try 50% or 75% to see more of the picture, or choose <strong>Fully transparent</strong> for a faint grid over the image. <strong>Opaque</strong> keeps the picture outside the page. The setting is saved on this computer. It changes only the editor view.</p>
+        <p>Choose <strong>Use theme artwork</strong> to switch back to the built-in scenes. Each theme has a standard and a panoramic view. ViaCraft fits the picture to the drawing area when you resize the window or open panels. Some edges may be cropped. These OpenGL backgrounds stay out of design files and plots.</p>
+        <p> On a blank schematic selection in Properties, choose <strong>Fast</strong> or <strong>Sharp</strong> to change line smoothing. Sharp uses more graphics memory.</p>
         <p>The sun or moon at the top of this guide changes only the documentation. Press <kbd>/</kbd> to search the guide and <kbd>Esc</kbd> to close the results.</p>
       `, "Workspace and display"),
       page("defaults", "Paper and title blocks",
@@ -106,7 +111,7 @@
         <h2>Choose the starting point</h2>
         <p>For a native KiCad design, <a href="#projects">open the project directly</a>. For an imported design, preserve a complete source copy first. Include the project index, sheet hierarchy, PCB, libraries, templates, variants and output settings. Keep dated netlists, bills of materials, placements, layer plots and drill files for comparison.</p>
         <ol>
-          <li>Use <strong>Open project</strong> on the local <code>.PrjPcb</code>. Choose the sheet or PCB from its document list. You can also open a supported binary <code>.SchDoc</code> or <code>.PcbDoc</code> on its own.</li>
+          <li>Use <strong>Open project</strong> on the local <code>.PrjPcb</code>. Type part of a filename in <strong>Filter project</strong>, select a sheet or PCB under <strong>Source Documents</strong> and check the selected path. <strong>Clear</strong> brings back the full list. Selecting a variant in the tree shows information. Choose the build during conversion. You can also open a supported binary <code>.SchDoc</code> or <code>.PcbDoc</code> on its own.</li>
           <li>For a separate source-format project, use the copy command in the project list. <strong>Copy indexed project</strong> keeps the original index and supported listed files. <strong>Copy design files only</strong> creates a new basic index. It leaves original variants and output jobs behind.</li>
           <li>For linked editing, use the complete project conversion below. <strong>Save as KiCad</strong> inside a single document exports that document only. It can include unsaved edits but loses project context.</li>
         </ol>
@@ -137,6 +142,9 @@
           <li>Review <strong>Symbol</strong>, <strong>Footprint</strong> and <strong>3D</strong>. The symbol defines electrical pins. The footprint defines the copper pads and holes. The model represents the physical body. A missing model can leave the part out of a render.</li>
           <li>For a multi-unit symbol, select a gate and check <strong>Place Unit</strong>. Press <kbd>Enter</kbd> or double-click a result. Click the sheet to place the symbol. Press <kbd>Esc</kbd> to cancel or stop repeating.</li>
         </ol>
+        <h2>Replace a component</h2>
+        <p>Select one symbol and choose <strong>Replace Component…</strong> in Properties. For a package change on the board, select its footprint and use <strong>Replace Footprint…</strong>. You can also start in <strong>Edit</strong>. Check which references the dialog will change.</p>
+        <p>If the symbol pin comparison shows a difference, use <strong>Go Back</strong> and compare the pin functions and package with the datasheet. Even when pin numbers match, confirm the replacement’s ratings, orientation, land pattern and connected nets. Update both documents, then run ERC and DRC.</p>
         <p>A standalone footprint opens in the footprint editor. To create a linked part, place a symbol and assign its footprint before <a href="#update-pcb">updating the board</a>.</p>
         <h2 id="samacsys">Search SamacSys</h2>
         <ol>
@@ -248,7 +256,7 @@
           <tr><td>Board Outline</td><td><code>Edge.Cuts</code> defines the <a href="#board-shape">finished profile and cutouts</a>.</td></tr>
         </tbody></table>
         <h2>Inspect the stack</h2>
-        <p>Press <kbd>1</kbd> for <strong>Stackup</strong>. Read copper order and listed dielectric layers. In Layout, choose <strong>Design → Layer Stack Manager</strong> for the physical stack or <strong>Design → Manage Board Layers</strong> for the enabled layers. Verify the specified thicknesses and materials against the board requirements. Colour alone does not tell you a layer’s purpose.</p>
+        <p>Press <kbd>4</kbd> for <strong>Stackup</strong>. Read copper order and listed dielectric layers. In Layout, choose <strong>Design → Layer Stack Manager</strong> for the physical stack or <strong>Design → Manage Board Layers</strong> for the enabled layers. Verify the specified thicknesses and materials against the board requirements. Colour alone does not tell you a layer’s purpose.</p>
         <p>Under <strong>View Configuration → Objects</strong> turn the drawing sheet on if you need its frame. Open <strong>View → Grid and Units</strong> for unit and grid commands. With nothing selected, use <strong>Properties → General</strong> to choose a snap grid. Visible Grid changes the appearance of dots, lines and crosses. The spacing you see can change with zoom while snap stays fixed.</p>
         <h2>Check the other side in 3D</h2>
         <ol>
@@ -394,7 +402,9 @@
         <p>The last matching width rule wins. Finish any edit and clear the search. Select a width rule and move it with the arrows or drag it into place. Save the order. Confirm the checker uses the intended limit on a matching track and leaves the other net’s limit intact.</p>
         <p><strong>Show Matches</strong> identifies objects in scope. Use the checker to find violations. If a rules file changed in another editor, reopen the project before changing it again.</p>
         <h2>Use a wizard or a custom expression</h2>
-        <p>Open <strong>Rule wizard…</strong> to select routed nets, one recognised pair or a board-wide check. Clear the search to review every selected net. Inspect the generated expression before saving. Routed length and delay are different measurements.</p>
+        <p>Under <strong>Design → Rules</strong>, choose <strong>Rule wizard…</strong>. You can enter a rule name and leave severity at <strong>Default</strong> or set it to <strong>Error</strong> or <strong>Warning</strong>. For a single net, pick <strong>Track width range</strong>, enter minimum and maximum widths in millimetres and check the net. Copper clearance, copper to board edge and via diameter can also target nets before routing. Copper clearance applies if either object is on a selected net. For a routed pair, select both members. Routed length and delay are different measurements.</p>
+        <p>For a supply net, select <strong>Copper clearance</strong>. Choose one or more exact net names and enter the minimum edge gap to other copper. Check the generated rule, refill pours and run DRC. Check each side of the boundary with a known passing and failing example. Pad copper is included. Set component-body or courtyard spacing separately.</p>
+        <p>Filtering keeps checked nets selected. Watch the hidden count or use <strong>Clear nets</strong> to start over. Choose <strong>Review rule</strong> to inspect the generated condition, then <strong>Save rules</strong> and run DRC. For practice on a copy, a 0.40 mm minimum should flag a 0.32 mm track on the chosen net.</p>
         <p>For mixed constraints, use <strong>Custom → Custom rule</strong>. Keep related width and clearance clauses together. Edit <strong>Rule source</strong>, choose <strong>Check Syntax</strong>, correct any highlighted line and repeat <strong>Show Matches</strong>. Use the complete source for repeated names or expressions the form cannot represent.</p>
         <aside class="warning"><strong>Review inherited exceptions.</strong> Compare older <code>.kicad_dru</code> files with a known good revision. Lines starting with <code>#</code> are comments. An active <code>(severity ignore)</code> can suppress a check. Inspect the actual saved file and any imported rules before relying on the result.</aside>
       `, "PCB rules"),
@@ -415,10 +425,61 @@
           <li>Inspect every affected layer at each location. Correct the design or the rule after checking the intended requirement. Save and rerun after edits. A previous report can remain on disk after a failed check.</li>
         </ol>
         <h2>Find one issue and save the evidence</h2>
+        <p>Use the severity dropdown in the checker to see just errors, warnings or exclusions. Close the checker, then open <strong>Panels → PCB Violations</strong>. Search by message or net and click a result to centre the board on it. In the search box, press <kbd>Enter</kbd> to locate a match or <kbd>F3</kbd> to step through matches. The panel shows up to 1,000 board markers at once. Narrow the filter to see more. After edits, use <strong>Run DRC</strong> to reopen the checker and start another check. An empty panel alone does not establish a pass.</p>
         <p>Use <strong>Type</strong> or <strong>Rule</strong> to narrow the results. Press <kbd>Ctrl+F</kbd> inside results and enter a net or reference. <kbd>F3</kbd> goes forward and <kbd>Shift+F3</kbd> goes back. <strong>Matches only</strong> hides unrelated rows. <strong>Reset</strong> restores the list. <strong>Save report</strong> keeps the complete check.</p>
         <p>For saved files, choose <strong>Save All → Print &amp; Export</strong> and run the relevant report. Keep the full HTML and JSON together. Use <strong>Inspect → Open export…</strong> for the JSON. Inspect reads a previously generated report. Rerun checks if the board, rules or schematic have changed.</p>
         <aside>A clean result covers the checks that actually ran. Confirm component functions, mechanical fit, return paths, manufacturing limits and plotted output separately.</aside>
       `, "ERC and DRC"),
+      page("trace-current", "Check trace width and temperature",
+        "Find the narrowest part of a saved net, estimate voltage drop and see which sections need a closer look.",
+        "reports board analysis current amperage conductor heat hot spot trace routing thermal IPC-2221 temperature resistance voltage drop copper weight oz loss clearance via stitching impedance protel netlist", `
+        <h2>Try a trace in your browser</h2>
+        <p>What happens when the same current goes through a narrower trace? Try this 8 mm outer-layer example at 25 °C ambient. The target is 35 °C, a rise of 10 °C. Nothing connects to a project.</p>
+        <div class="trace-demo" data-trace-demo>
+          <div class="trace-picture">
+            <svg viewBox="0 0 480 112" role="img" aria-label="An eight millimetre trace between two pads. The trace changes width with the slider.">
+              <defs>
+                <pattern id="trace-dot" x="0" y="0" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".8" fill="#425976"/></pattern>
+                <linearGradient id="trace-copper" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffdaa5"/><stop offset=".5" stop-color="#ebae6a"/><stop offset="1" stop-color="#c57a4a"/></linearGradient>
+              </defs>
+              <path fill="url(#trace-dot)" d="M0 0h480v112H0z"/>
+              <g fill="none" stroke="#97b5cc" stroke-width="1.2"><path d="M96 24v12M384 24v12M96 30H208M272 30H384"/></g>
+              <text x="240" y="36" text-anchor="middle" font-size="17" fill="#dceeff">8 mm</text>
+              <path id="trace-strip" d="M96 70H384" stroke="#80d9c7" stroke-width="11.52"/>
+              <g fill="url(#trace-copper)" stroke="#fbe3b7" stroke-width="1.4"><rect x="49" y="43" rx="9" width="47" height="54"/><rect x="384" y="43" rx="9" width="47" height="54"/></g>
+            </svg>
+            <output id="trace-verdict" role="status" aria-live="polite"></output>
+          </div>
+          <div class="trace-inputs">
+            <label for="trace-amps">Load <b id="trace-current-value"></b><input id="trace-amps" type="range" min="0.1" max="4" step="0.1" value="1.7"></label>
+            <label for="trace-width">Width <b id="trace-width-value"></b><input id="trace-width" type="range" min="0.1" max="1.5" step="0.01" value="0.32"></label>
+            <label for="trace-thickness">Finished copper<select id="trace-thickness"><option value="18">18 µm</option><option value="35" selected>35 µm</option><option value="70">70 µm</option></select></label>
+          </div>
+          <div class="trace-metrics">
+            <div>Copper temperature<strong id="trace-temp"></strong></div>
+            <div>Drop at 25 °C<strong id="trace-drop"></strong></div>
+            <div>Target width<strong id="trace-target"></strong></div>
+          </div>
+          <div class="trace-actions"><button type="button" id="trace-apply">Try target width</button><button type="button" id="trace-reset">Reset example</button></div>
+        </div>
+        <p>The example uses the legacy IPC-2221 trace equation and a copper resistance estimate. It rounds the target width <em>up</em> to the nearest 0.01 mm slider step. An estimate above 100 °C rise is outside the screen. The editor shows finer width increments.</p>
+        <aside>These are estimates for a single isolated trace. Cooling, copper planes, nearby heat sources and return paths can change the actual temperature. Verify the layout, finished dimensions and temperature under load before using a current rating.</aside>
+        <h2>Check a net in ViaCraft</h2>
+        <p>In the current Windows development build, choose <strong>Save All</strong> and open <strong>Reports → Board Analysis → Current and Heat</strong> in PCB Layout. You can also open <strong>AI connections → Board analysis</strong> without connecting an AI client. Earlier beta builds may have fewer options.</p>
+        <ol>
+          <li>Enter the exact net name, the current you expect and the ambient temperature. To find a name, choose <strong>Connections</strong> and double-click a connected pad.</li>
+          <li>Enter either <strong>Allowed rise</strong> or <strong>Max copper</strong>. Filling one clears the other.</li>
+          <li>Leave both copper inputs blank to read the saved stack. Entering either thickness in µm or weight in oz overrides <em>all</em> layers. A nominal ounce uses 34.8 µm. Prefer the fabricator’s finished thickness. Use width loss and thickness loss for the tolerances you want to test.</li>
+          <li>Choose <strong>Run check</strong>. The saved PCB identifier helps you spot revision changes. Look at the narrowest trace, the number over target and any sections outside the model. A narrow inner trace can behave differently from an equally wide outer one.</li>
+          <li>Click a trace in the map or select a row to locate it. Amber marks a section over target. Grey means an estimate is unavailable. Clear <strong>Show board edges</strong> to zoom to the displayed traces. Use <strong>Next</strong> for additional rows.</li>
+        </ol>
+        <p>The map shows only the current page and supported board edge graphics. It cannot confirm a closed outline. Each section is evaluated at the full load. ViaCraft only sums trace loss for a simple chain it can identify. If it withholds the total, check for branches, pads, vias, overlaps or zones. Never add the rows of a branched net as though all traces were in series.</p>
+        <h2>Review the return path</h2>
+        <p>Choose <strong>Stitching Vias</strong>. Enter the signal net, the reference net and a search radius in mm. The nearest candidate must span the signal via’s layer transition. Check the actual plane contacts after repouring. Distance alone cannot tell you whether a return path is continuous.</p>
+        <p>Use <strong>Impedance</strong> for an outer-layer estimate with your fabricator’s dielectric thickness and Dk. Enter a positive gap and a differential target for a pair. Leaving the target blank uses 50 Ω for a single trace or 100 Ω for a pair. Confirm the geometry with the fabricator and run <a href="#checks">design checks</a> before export.</p>
+        <h2>Save a Protel netlist</h2>
+        <p>Choose <strong>Reports → Board Analysis → Protel Netlist</strong>. Select <strong>Review netlist</strong> and check the counts. Use <strong>Save Protel netlist</strong> with a new filename. If the PCB changes, review it again. A <code>.net</code> file describes component and pin connections. It contains no PCB layout or fabrication artwork.</p>
+      `, "Trace current and heat"),
       page("inspect", "Inspect saved designs",
         "Read the last saved files and compare an earlier PCB with the current revision.",
         "compare changes revisions board diff differences net search parity missing inspected saved check parts pads nets model Inspect saved zone fills", `
@@ -497,18 +558,21 @@
         </ol>
         <aside>The browser models an example scene and controller. It cannot verify a connected sheet, actual lens, hardware or firmware timing. Use <a href="#solidcraft/opening">saved lid geometry</a> for a separate clearance check.</aside>
       `, "Virtual Lab"),
-      page("solidcraft", "Fit an enclosure in SolidCraft",
-        "Create an independent mechanical model or link a case to the saved PCB and review changes after each save.",
+      page("solidcraft", "Build a PCB assembly in SolidCraft",
+        "Start with the saved PCB, build parts around it and check each revision. The enclosure is optional.",
         "SolidCraft mechanical case enclosure linked update refresh lid slot alignment clearance overlap opening sensor tray wall position ZIP model .sc 3D", `
-        <h2>Start without a PCB</h2>
-        <p>In <strong>Projects → Mechanical model</strong>, choose <strong>New model…</strong> and an unused <code>.sc</code> name, or select a trusted existing model. <strong>Start SolidCraft</strong> opens the separate editor and may restore its last design. For a live board link, start in the Enclosure tab.</p>
-        <h2>Create a linked tray and lid</h2>
+        <h2>Build around a saved board</h2>
         <ol>
-          <li>Open the project, check the <a href="#board-shape">outline</a>, model positions and thickness, then choose <strong>Save All → Enclosure</strong>. The link reads the saved PCB.</li>
-          <li>Set clearance per side and wall thickness in millimetres. Leave <strong>Include a tray and lid</strong> on, or clear it for the board alone. Choose <strong>Create link</strong>.</li>
-          <li>Choose <strong>Edit here</strong>. Under <strong>Parameters</strong>, adjust <code>Gap</code>, <code>Wall</code> or <code>Lift</code>. Keep the original PCB link and the six <code>ViaMin</code> and <code>ViaSize</code> values. Save the case in SolidCraft.</li>
-          <li>Use <strong>Back to PCB</strong> to continue layout. <strong>Detach editor</strong> moves the model to a separate window and pauses automatic updates.</li>
+          <li>Check your <a href="#board-shape">closed outline</a>, component models and thickness. Choose <strong>Save All</strong> and press <kbd>5</kbd> or choose <strong>SolidCraft</strong>.</li>
+          <li>Leave <strong>Include a tray and lid</strong> clear. Choose <strong>Start PCB assembly</strong>. The board opens inside ViaCraft as the first part. Create components, brackets or panels around it. Keep the original board link.</li>
+          <li>Save the assembly in SolidCraft before changing the PCB. Use <strong>Back to PCB</strong> to keep it open. With <strong>Auto-update after PCB saves</strong> on, saving a board change creates a separate revision. Check placement and fit again.</li>
         </ol>
+        <p>To change the colors of both editors, choose <strong>Theme</strong> at the bottom of ViaCraft. SolidCraft follows the change while it runs here. Your usual standalone SolidCraft theme stays separate.</p>
+        <h2>Start with a tray and lid</h2>
+        <p>Before creating the link, check <strong>Include a tray and lid</strong>. Enter clearance per side and wall thickness in millimetres and choose <strong>Start with enclosure</strong>. For a linked tray, edit <code>Gap</code>, <code>Wall</code> or <code>Lift</code> in SolidCraft. Leave the <code>ViaMin</code> and <code>ViaSize</code> values under ViaCraft’s control.</p>
+        <h2>Start without a PCB</h2>
+        <p>Choose <strong>Open without PCB</strong> to work independently. Save and close that design before starting a linked assembly. From Projects, <strong>Mechanical model</strong> can create a new <code>.sc</code> file or open a trusted existing design separately.</p>
+        <p>Use <strong>Options</strong> for refresh, revisions and archives. <strong>Detach editor</strong> pauses automatic updates. <strong>Reattach SolidCraft</strong> brings the same editor back. Check the update switch before the next PCB change.</p>
         <h2>Refresh after a board change</h2>
         <p>With <strong>Auto-update after PCB saves</strong> enabled, save the board and wait for the new revision. If a case edit is pending, finish and save that first. Choose <strong>Close editor</strong>, then <strong>Refresh from saves</strong> as needed. Refresh manually after a model-only change.</p>
         <p>If prompted, open <strong>Review changes</strong>. Check mounts, connectors, openings, moved bodies and ambiguous references. Choose <strong>Accept and update</strong> only when the revision is correct. Recheck the result in <strong>Revision folder → Mechanical.txt</strong>. Updates do not automatically retarget cutouts.</p>
@@ -592,7 +656,7 @@
         <p>Keep approved local models and libraries under the project and use project-relative paths where supported. Global libraries need separate handling. Inspect the actual files and confirm permission to copy them. The review cannot verify model geometry or detect every sensitive field.</p>
         <h2>Create a travel folder</h2>
         <ol>
-          <li>For a linked case, save it and choose <strong>Close editor</strong>. In <strong>Enclosure</strong>, choose <strong>Refresh from saves</strong>, finish any review and select <strong>Prepare travel ZIP</strong>. Repeat after changes to the case, board or models.</li>
+          <li>For a linked case, save it and choose <strong>Close editor</strong>. In <strong>SolidCraft → Options</strong>, choose <strong>Refresh from saves</strong>, finish any review and select <strong>Prepare travel ZIP</strong>. Repeat after changes to the case, board or models.</li>
           <li>In <strong>Projects → Travel copy</strong>, select the saved <code>.kicad_pro</code>. Turn on <strong>Include the saved enclosure ZIP</strong> if required.</li>
           <li>Review each relative path, file size and dependency. Selected library tables and symbol libraries can contain unused entries. Confirm permission for every included file.</li>
           <li>Choose <strong>Copy to folder…</strong> and select a private folder outside the project on a fixed local drive. Wait for <strong>Copy verified</strong>. For a case, keep the transfer code separately before leaving the screen.</li>
@@ -603,7 +667,7 @@
         <ol>
           <li>Under <strong>Projects → Travel copy</strong>, select the received project and choose <strong>Link a received enclosure…</strong>.</li>
           <li>Enter the transfer code obtained through a separate trusted channel. Choose <strong>Make editable copy</strong>. Review the fit warnings and select <strong>Open copy</strong>.</li>
-          <li>Check <strong>Enclosure</strong>, sheets, models and library links in the new editable folder. Keep the original transfer untouched until the review is complete.</li>
+          <li>Check <strong>SolidCraft</strong>, sheets, models and library links in the new editable folder. Keep the original transfer untouched until the review is complete.</li>
         </ol>
         <aside>An enclosure referencing embedded board models can require a separate manual review. Preserve the ZIP and project together. Opening the original project directly leaves the case detached. Verify the complete transfer on the receiving machine.</aside>
       `, "Travel copy"),
@@ -684,7 +748,8 @@
         <p>During power port placement, press <kbd>Tab</kbd> to edit the name and style. During wiring, <kbd>Space</kbd> reverses the bend.</p>
         <h2>Idle PCB layout</h2>
         <table><thead><tr><th>Key</th><th>Action</th></tr></thead><tbody>
-          <tr><td><kbd>1</kbd> / <kbd>2</kbd> / <kbd>3</kbd></td><td>Stackup / Layout / 3D</td></tr>
+          <tr><td><kbd>1</kbd> / <kbd>2</kbd> / <kbd>3</kbd></td><td>Schematic / PCB layout / 3D</td></tr>
+          <tr><td><kbd>4</kbd> / <kbd>5</kbd></td><td>Stackup / SolidCraft. Use the number row or numpad over an idle editor. Finish the current tool or leave a text field first. In the SolidCraft modelling area use the ViaCraft tabs.</td></tr>
           <tr><td><kbd>Ctrl+F</kbd></td><td>View the opposite side without moving parts.</td></tr>
           <tr><td><kbd>Ctrl+Shift</kbd> + wheel</td><td>Step through enabled copper layers.</td></tr>
           <tr><td><kbd>F12</kbd></td><td>Show or hide <a href="#filter">PCB Filter</a>. Esc releases matches.</td></tr>
@@ -729,7 +794,7 @@
         <h2>Identify the version being read</h2>
         <table><thead><tr><th>Tool</th><th>Source</th></tr></thead><tbody>
           <tr><td>PCB, Schematic and live tools</td><td>The open documents can include unsaved changes. A hidden editor can still hold a selection.</td></tr>
-          <tr><td>Inspect, Print &amp; Export, Enclosure and Travel copy</td><td>Saved project data. Save first and refresh after changes to external models or sheets.</td></tr>
+          <tr><td>Inspect, Print &amp; Export, SolidCraft and Travel copy</td><td>Saved project data. Save first and refresh after changes to external models or sheets.</td></tr>
           <tr><td>Simulation</td><td>The selected active-sheet models or the chosen example. Review missing devices, omitted pins, sources and loads.</td></tr>
           <tr><td>Direct binary editing</td><td>A subset of supported records. Verify edits and missing geometry in the originating application.</td></tr>
         </tbody></table>

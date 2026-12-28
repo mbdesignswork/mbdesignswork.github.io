@@ -11,6 +11,8 @@ const pages = new Map(routes.map(route => [route, read(route + 'index.html')]));
 const home = pages.get('/');
 // The offline guide is also served as a standalone app outside the marketing sitemap.
 const guideRoute = '/mbviacraft/docs/';
+// The offline reader mounts article IDs from its bundled topic registry.
+const guideTopics = new Set(Array.from(read(guideRoute + 'topics.js').matchAll(/^\s*page\("([a-z0-9-]+)",/gm), m => m[1]));
 const destinations = new Map([...pages, [guideRoute, read(guideRoute + 'index.html')]]);
 
 test('the ViaCraft product page and the standalone guide link to one another', () => {
@@ -46,7 +48,11 @@ test('service links resolve and each sitemap page has a canonical URL and struct
       const { origin, pathname, hash } = new URL(target, site + route);
       if (origin !== site) continue;
       assert.ok(destinations.has(pathname), target);
-      if (hash) assert.ok(destinations.get(pathname).includes('id="' + hash.slice(1) + '"'), target);
+      if (hash) {
+        const fragment = hash.slice(1);
+        const article = pathname === guideRoute && guideTopics.has(fragment);
+        assert.ok(article || destinations.get(pathname).includes('id="' + fragment + '"'), target);
+      }
     }
   }
 });

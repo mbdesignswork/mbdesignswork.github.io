@@ -272,3 +272,28 @@ dialog::backdrop { background: #08193580; backdrop-filter: blur(3px) }
   h1, h2, h3 { break-after: avoid }
   li, tr, aside, figure, .task, .example { break-inside: avoid }
 }
+
+/* The trace example also works from the installed, offline guide. */
+.trace-demo { border: 1px solid var(--line); border-radius: 14px; background: var(--panel); overflow: hidden; margin: 1.4rem 0; font-size: .94rem; font-variant-numeric: tabular-nums; }
+.trace-picture { color: #edf6ff; text-align: center; background: #112235; padding: .75rem 1rem 1rem; }
+.trace-picture svg { display: block; max-width: 100%; width: 30rem; margin: auto; }
+.trace-picture output { display: block; margin-top: .4rem; font-weight: 600; }
+.trace-inputs, .trace-metrics { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1.1rem; padding: 1.1rem; }
+.trace-inputs label { display: block; color: var(--ink); font-weight: 600; }
+.trace-inputs b { float: right; color: var(--blue); }
+.trace-inputs input, .trace-inputs select { appearance: auto; display: block; width: 100%; margin: .4rem 0 0; height: 2.25rem; accent-color: var(--blue); }
+.trace-inputs select { color: var(--ink); background: var(--paper); font: inherit; border: 1px solid var(--pin); padding: 0 .55rem; border-radius: .45rem; }
+.trace-metrics { border-top: 1px solid var(--line); color: var(--quiet); }
+.trace-metrics strong { display: block; color: var(--ink); font-size: 1.27rem; line-height: 1.3; margin-top: .22rem; }
+.trace-actions { padding: 0 1.1rem 1.2rem; display: flex; flex-wrap: wrap; gap: .55rem; }
+.trace-actions button { background: var(--paper); color: var(--blue); border: 1px solid var(--pin); padding: .45rem .95rem; border-radius: .5rem; font-weight: 600; min-height: 42px; }
+.trace-actions button:first-child { background: var(--blue); border-color: var(--blue); color: var(--paper); }
+.trace-actions button:hover { box-shadow: inset 0 0 0 1px currentColor; }
+.trace-actions button:disabled { background: var(--hover); color: var(--quiet); border-color: var(--line); cursor: default; }
+@media (max-width: 720px) {
+  .trace-inputs, .trace-metrics { grid-template-columns: minmax(0,1fr); gap: .7rem; }
+  .trace-metrics { padding-top: .8rem; }
+  .trace-metrics div { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .2rem; }
+  .trace-metrics strong { font-size: 1.06rem; margin: 0; }
+}
+@media print { .trace-actions, .trace-inputs input { display: none; } .trace-picture { print-color-adjust: exact; } }
