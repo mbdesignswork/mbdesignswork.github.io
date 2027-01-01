@@ -58,6 +58,18 @@ test('service links resolve and each sitemap page has a canonical URL and struct
   }
 });
 
+test('PCB service pages explain KiCad review, native handoff and Altium layout', () => {
+  for (const route of ['/', '/pcb-design/']) {
+    const service = pages.get(route).match(/<main[^>]*>([\s\S]*?)<\/main>/)[1];
+    assert.match(service, /KiCad 9[^.]*PDFs/);
+    assert.match(service, /MB ViaCraft[\s\S]{0,120}native KiCad/);
+    assert.match(service, /Altium Designer/);
+  }
+  assert.ok(home.includes('href="/pcb-design/#file-formats"'));
+  const formats = pages.get('/pcb-design/').match(/<section [^>]*id="file-formats">([\s\S]*?)<\/section>/)[1];
+  for (const term of ['.kicad_sch', '.kicad_pcb', 'KiCad version']) assert.ok(formats.includes(term));
+});
+
 test('every page links to the MB ViaCraft development preview', () => {
   const route = '/mbviacraft/';
   assert.ok(pages.has(route));
