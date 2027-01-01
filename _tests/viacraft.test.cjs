@@ -95,6 +95,9 @@ test('ViaCraft distinguishes beta access, local work and optional sharing', () =
     'Automatic telemetry is off by default', '1.5 mm overlap', '1.5 mm clear']) {
     assert.ok(tour.includes(claim), claim);
   }
+  assert.ok(tour.includes('SolidCraft 0.68.0, an independent CAD editor'));
+  assert.ok(page.includes('Commercial seats cover MB ViaCraft.'));
+  assert.ok(!page.includes('MB SolidCraft'));
   for (const group of ['case-width', 'project-theme']) {
     const inputs = [...tour.matchAll(new RegExp('<input type="radio" name="' + group + '" id="([^"]+)"([^>]*)>', 'g'))];
     assert.equal(inputs.length, 2);
